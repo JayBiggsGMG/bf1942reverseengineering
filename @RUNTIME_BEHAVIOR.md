@@ -15,7 +15,10 @@
 - `+0x18`: WorldPos.y (Float)
 - `+0x1C`: WorldPos.z (Float)
 - `+0x4C`: ClassIdentityPtr (Pointer to ID object)
-- `+0x70`: InputMapPtr (Pointer to current input floats)
+- `+0x70`: InputMapPtr (Pointer- Damage is **deferred**. Collsions do not apply damage immediately; they populate a **Hit Queue** in the `EngineInterface` (+0x2C).
+- The `Match_TickDispatcher` (`004B3260`) triggers the `DamageProcessor` (`004B1160`) at the end of the simulation tick to process this queue.
+- Final health subtraction and death logic occur in `004B0330`.
+ floats)
 
 ### ClassIdentity
 - `+0x0C`: ClassID (Numeric)
@@ -25,6 +28,14 @@
 ### Soldier (Gameplay State)
 - `+0xC0`: CurrentHealth (Float)
 - `+0xA9`: LifeState (Byte: 0=Alive, 1=Dead/Invulnerable)
+
+### Weapon (Combat State)
+- `+0x2D8`: ProjectileTemplate (String)
+- `+0x370`: MuzzleOffset.x (Float)
+- `+0x4E0`: MuzzleVelocity (Float)
+- `+0x4E4`: FiringForce (Float)
+- `+0x4CC`: InputFireID (Integer, Default=8)
+- `+0x4E8`: FireDeviation (Float spread)
 
 ### Player (Meta State)
 - `+0xAC`: TeamID (Integer)
@@ -36,7 +47,11 @@
 - **MaterialObject:**
   - `+0x14`: Resistance (Float multiplier for damage)
 - **InputMap:**
-  - Array of floats indexed by Logical Input ID (0=Yaw, 3=Throttle, etc.)
+  - Array of floats indexed by Logical Input ID.
+  - `0`: PIYaw
+  - `3`: PIThrottle
+  - `4`: MouseLookX
+  - `8`: PIFire (Weapon firing trigger)
 
 ## [OPEN QUESTIONS]
 - **BaseHealth (`+0x17C`)**: Does this represent the unit's max health or armor coefficient?

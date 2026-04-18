@@ -13,7 +13,9 @@ This document outlines stable points of interception organized by their modding 
 
 ## [CONFIRMED] Combat & Simulation Hooks
 - **Material Interaction Logger**: `MaterialManager_Logger` (`004BAAB0`). Intercepts damage/physics coefficients for all weapon hits.
-- **Internal Health Subtraction**: `DamageProcessor_Conquest + 0x165` (approx). The specific write to `[ent + 0xC0]`.
+- **Internal Health Subtraction**: `004b1160` (DamageProcessor_Conquest): Entry for processing the Hit Queue.
+- **DamageHandler_Core**: `004b0330`. Individual damage application logic. Best for God Mode or Insta-kill.
+- **WeaponFire_Core**: `0053cdb0`. Entry for custom firing/ballistics logic.
 - **Proximity/Splash Detection**: `0071DBF0`. Entry for calculating radius-based damage (grenades/explosions).
 
 ## [INFERRED] Auxiliary Hooks
