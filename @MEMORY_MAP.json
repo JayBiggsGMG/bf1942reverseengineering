@@ -1,0 +1,37 @@
+{
+  "function_behavioral_profiles": {
+    "006bf840": {
+      "profile": "property_key_value_dispatcher",
+      "confidence": "high",
+      "description": "Tests string keys from config to assign values to objects."
+    },
+    "0069a0f3": {
+      "profile": "multi_field_stream_deserializer",
+      "confidence": "high",
+      "description": "Bulk read of multiple fields from a stream into an object struct."
+    },
+    "004b1160": {
+      "profile": "damage_processor_conquest",
+      "confidence": "high",
+      "description": "Primary health subtraction logic (*(float*)(ent + 0xC0) -= damage)."
+    }
+  },
+  "confirmed_addresses": {
+    "0097d764": "EngineInterface_RootPtr",
+    "0095fa30": "ConsoleCommand_RegistryRoot",
+    "0097a0d8": "RoundManager_Ptr",
+    "008c41ac": "Global_DeltaTime",
+    "00738cf0": "SimUpdate_Root",
+    "007fc3d0": "SimUpdate_EntityLoop",
+    "004b1160": "DamageProcessor_Conquest",
+    "004b3260": "Match_TickDispatcher",
+    "004baab0": "MaterialManager_Logger",
+    "008dcd10": "ClassID_Soldier",
+    "008dcd3c": "ClassID_Projectile"
+  },
+  "inferred_regions": {
+    "0069/006B": "Config_Parsing_Traffic",
+    "007A": "Physics_Collision_Cluster",
+    "0047/0048": "Network_Allocation_Cluster"
+  }
+}

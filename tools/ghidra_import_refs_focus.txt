@@ -1,0 +1,123 @@
+PROGRAM=BF1942.exe
+
+D3D8.DLL!Direct3DCreate8 import_addr=EXTERNAL:000001b0 refs=2
+  008c3720 -> <no_func>
+  0081f9b8 -> Direct3DCreate8@0081f9b8
+
+DINPUT8.DLL!DirectInput8Create import_addr=EXTERNAL:000001af refs=2
+  008c3314 -> <no_func>
+  00805180 -> DirectInput8Create@00805180
+
+DSOUND.DLL!DirectSoundCreate8 import_addr=EXTERNAL:000001ae refs=2
+  008c331c -> <no_func>
+  0080517a -> DirectSoundCreate8@0080517a
+
+USER32.DLL!DispatchMessageA import_addr=EXTERNAL:00000067 refs=2
+  008c3650 -> <no_func>
+  0044471d -> FUN_00444670@00444670
+
+USER32.DLL!GetAsyncKeyState import_addr=EXTERNAL:0000006c refs=2
+  008c3664 -> <no_func>
+  00443f90 -> FUN_00443f80@00443f80
+
+USER32.DLL!GetKeyboardLayout import_addr=EXTERNAL:00000045 refs=2
+  008c35c8 -> <no_func>
+  0066f80a -> FUN_0066f7f0@0066f7f0
+
+USER32.DLL!GetKeyboardState import_addr=EXTERNAL:00000046 refs=2
+  008c35cc -> <no_func>
+  0066f81a -> FUN_0066f7f0@0066f7f0
+
+KERNEL32.DLL!GetTickCount import_addr=EXTERNAL:00000035 refs=3
+  008c3414 -> <no_func>
+  00476ff0 -> GetTickCount@00476ff0
+  00804957 -> FUN_00804590@00804590
+
+USER32.DLL!PeekMessageA import_addr=EXTERNAL:00000065 refs=3
+  008c3648 -> <no_func>
+  00444696 -> FUN_00444670@00444670
+  0044472c -> FUN_00444670@00444670
+
+KERNEL32.DLL!QueryPerformanceCounter import_addr=EXTERNAL:00000036 refs=32
+  008c3418 -> <no_func>
+  0060f288 -> FUN_0060f260@0060f260
+  0060b66b -> FUN_0060b660@0060b660
+  0060b61b -> FUN_0060b610@0060b610
+  0060f9c4 -> FUN_0060f7d0@0060f7d0
+  0060f8aa -> FUN_0060f7d0@0060f7d0
+  0060e93e -> FUN_0060e920@0060e920
+  0060e982 -> FUN_0060e920@0060e920
+  005aab02 -> FUN_005aaab0@005aaab0
+  00736cb9 -> FUN_00736c70@00736c70
+  00736560 -> FUN_00736390@00736390
+  00581945 -> FUN_00581940@00581940
+  00581968 -> FUN_00581960@00581960
+  005a9a35 -> FUN_005a9a00@005a9a00
+  00835e48 -> FUN_00835e40@00835e40
+  006693e0 -> FUN_00669330@00669330
+  0060d4d6 -> FUN_0060d4c0@0060d4c0
+  0060d621 -> FUN_0060d4c0@0060d4c0
+  00669798 -> FUN_00669730@00669730
+  0060cf18 -> FUN_0060cb90@0060cb90
+
+KERNEL32.DLL!QueryPerformanceFrequency import_addr=EXTERNAL:0000003a refs=14
+  008c3428 -> <no_func>
+  0060f8b4 -> FUN_0060f7d0@0060f7d0
+  00736cc3 -> FUN_00736c70@00736c70
+  0073656a -> FUN_00736390@00736390
+  00581950 -> FUN_00581940@00581940
+  00835e0b -> FUN_00835e00@00835e00
+  00582140 -> FUN_00581f90@00581f90
+  006693ea -> FUN_00669330@00669330
+  006697a2 -> FUN_00669730@00669730
+  00738f1d -> FUN_00738cf0@00738cf0
+  0060ecb0 -> FUN_0060ec00@0060ec00
+  0060dbed -> <no_func>
+  0060fee6 -> FUN_0060fe90@0060fe90
+  00856f58 -> <no_func>
+
+USER32.DLL!ShowCursor import_addr=EXTERNAL:0000004e refs=2
+  008c35ec -> <no_func>
+  00632601 -> <no_func>
+
+KERNEL32.DLL!Sleep import_addr=EXTERNAL:0000001c refs=12
+  008c33b0 -> <no_func>
+  0044af9e -> FUN_0044abc0@0044abc0
+  005819a1 -> FUN_005819a0@005819a0
+  00609266 -> FUN_00609240@00609240
+  004653a2 -> FUN_00465300@00465300
+  00444efd -> FUN_00444e70@00444e70
+  0045d464 -> <no_func>
+  0045d4ad -> <no_func>
+  00443e89 -> <no_func>
+  00610bf8 -> <no_func>
+  00455304 -> FUN_00454dd0@00454dd0
+  0045513c -> FUN_00454dd0@00454dd0
+
+KERNEL32.DLL!SleepEx import_addr=EXTERNAL:00000024 refs=3
+  008c33d0 -> <no_func>
+  0063fe77 -> <no_func>
+  0063ffa0 -> <no_func>
+
+USER32.DLL!TranslateMessage import_addr=EXTERNAL:00000066 refs=2
+  008c364c -> <no_func>
+  00444716 -> FUN_00444670@00444670
+
+WINMM.DLL!timeGetTime import_addr=EXTERNAL:00000002 refs=3
+  008c3674 -> <no_func>
+  00581d98 -> FUN_00581d90@00581d90
+  00581fb8 -> FUN_00581f90@00581f90
+
+WINMM.DLL!timeKillEvent import_addr=EXTERNAL:00000001 refs=5
+  008c3670 -> <no_func>
+  004590fe -> <no_func>
+  0045917c -> <no_func>
+  00647492 -> <no_func>
+  00459091 -> FUN_00459080@00459080
+
+WINMM.DLL!timeSetEvent import_addr=EXTERNAL:00000003 refs=4
+  008c3678 -> <no_func>
+  0045911e -> <no_func>
+  00647424 -> <no_func>
+  004590b6 -> FUN_00459080@00459080
+

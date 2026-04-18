@@ -1,0 +1,118 @@
+Battlefield 1942 - Likely Main Loop Map (Ghidra Initial Survey)
+Generated: 2026-04-15
+Target: F:\Battlefield 1942\BF1942.exe
+Project: F:\Battlefield 1942\tools\ghidra_projects\BF1942Auto
+
+Scope note:
+- This is a high-level mapping from import usage + caller/callsite evidence.
+- No full system reconstruction or deep decompilation assumptions.
+
+==================================================
+1) LIKELY INITIALIZATION PATH
+==================================================
+
+Observed DirectX/input/audio initialization imports and concrete call sites:
+- DINPUT8.DLL!DirectInput8Create
+  - 00805180 -> DirectInput8Create@00805180
+- DSOUND.DLL!DirectSoundCreate8
+  - 0080517A -> DirectSoundCreate8@0080517A
+- D3D8.DLL!Direct3DCreate8
+  - 0081F9B8 -> Direct3DCreate8@0081F9B8
+
+Interpretation:
+- These low-frequency setup-style imports are consistent with early startup/init.
+
+==================================================
+2) LIKELY PER-FRAME UPDATE PATH
+==================================================
+
+Strong timing anchors:
+- KERNEL32.DLL!QueryPerformanceCounter
+  - refs=32, callers=23
+- KERNEL32.DLL!QueryPerformanceFrequency
+  - refs=14, callers=11
+
+Primary timing/update candidates:
+- FUN_0060F7D0
+- FUN_0060D4C0
+- FUN_0060E920
+
+Additional timing-related candidates:
+- FUN_00581F90
+- FUN_00581940
+- FUN_00736C70
+- FUN_00736390
+- FUN_0060EC00
+- FUN_0060FE90
+- FUN_00738CF0
+
+Pacing/sleep-associated candidates:
+- FUN_00454DD0
+- FUN_0044ABC0
+- FUN_00609240
+- FUN_00444E70
+- FUN_00465300
+
+==================================================
+3) LIKELY INPUT HANDLING PATH
+==================================================
+
+Message pump style path:
+- FUN_00444670
+  - PeekMessageA callsites: 00444696, 0044472C
+  - TranslateMessage callsite: 00444716
+  - DispatchMessageA callsite: 0044471D
+
+Polling/state path:
+- FUN_00443F80
+  - GetAsyncKeyState callsite: 00443F90
+- FUN_0066F7F0
+  - GetKeyboardLayout callsite: 0066F80A
+  - GetKeyboardState callsite: 0066F81A
+
+Interpretation:
+- Evidence supports a mixed input model: message-driven handling + direct key state polling.
+
+==================================================
+4) RENDERING / UPDATE COORDINATION (LIKELY)
+==================================================
+
+Observed:
+- Direct3DCreate8 appears at init-level callsite (0081F9B8).
+- Timing APIs are heavily used in clustered internal functions.
+- Message-loop APIs are concentrated in FUN_00444670.
+
+Likely coordination model:
+1. Process/dispatch window messages (FUN_00444670)
+2. Advance timing / frame delta (QPC/QPF cluster)
+3. Perform game update work (timing-cluster callers)
+4. Render using initialized D3D interfaces (likely COM/vtable dispatch, not direct import names)
+5. Apply pacing/sleep as needed
+
+==================================================
+5) PROMISING ENTRY POINTS FOR OBSERVATION
+==================================================
+
+Input/message focused:
+- FUN_00444670
+- FUN_00443F80
+- FUN_0066F7F0
+
+Frame/update timing focused:
+- FUN_0060F7D0
+- FUN_0060D4C0
+- FUN_0060E920
+- FUN_00581F90
+
+Initialization anchors:
+- 00805180 (DirectInput8Create wrapper/call site)
+- 0080517A (DirectSoundCreate8 wrapper/call site)
+- 0081F9B8 (Direct3DCreate8 wrapper/call site)
+
+==================================================
+6) SUPPORTING REPORTS
+==================================================
+
+- F:\Battlefield 1942\tools\ghidra_import_survey.txt
+- F:\Battlefield 1942\tools\ghidra_import_refs_focus.txt
+- F:\Battlefield 1942\GHIDRA_IMPORT_SURVEY.txt

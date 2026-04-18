@@ -1,0 +1,187 @@
+PROGRAM=BF1942.exe
+TOTAL_EXTERNAL_SYMBOLS=447
+
+[LIBRARIES]
+MSVCR70.DLL symbols=86
+KERNEL32.DLL symbols=65
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> symbols=61
+USER32.DLL symbols=41
+std symbols=37
+WSOCK32.DLL symbols=26
+basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_> symbols=23
+basic_istream<char,struct_std::char_traits<char>_> symbols=13
+BINKW32.DLL symbols=12
+basic_ostream<char,struct_std::char_traits<char>_> symbols=10
+GDI32.DLL symbols=8
+basic_streambuf<char,struct_std::char_traits<char>_> symbols=8
+strstreambuf symbols=7
+ADVAPI32.DLL symbols=7
+exception symbols=4
+basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_> symbols=4
+OLE32.DLL symbols=3
+basic_ostringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_> symbols=3
+WINMM.DLL symbols=3
+basic_stringstream<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_> symbols=3
+basic_istringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_> symbols=2
+SHELL32.DLL symbols=2
+ios_base symbols=2
+basic_ios<char,struct_std::char_traits<char>_> symbols=2
+type_info symbols=2
+basic_ifstream<char,struct_std::char_traits<char>_> symbols=2
+IMM32.DLL symbols=1
+DSOUND.DLL symbols=1
+numeric_limits<unsigned_int> symbols=1
+D3D8.DLL symbols=1
+_String_val<char,class_std::allocator<char>_> symbols=1
+_String_base symbols=1
+istrstream symbols=1
+char_traits<char> symbols=1
+DINPUT8.DLL symbols=1
+numeric_limits<float> symbols=1
+basic_ostream<unsigned_short,struct_std::char_traits<unsigned_short>_> symbols=1
+
+[TOP_IMPORTS_BY_XREF]
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> refs=18923 callers=2526 sample_from=008c311c,00657868,00657874,0050b869,00657880,006578ca
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> refs=9454 callers=793 sample_from=008c3134,006e3b32,0045f91c,0062b982,0062b991,0045faa6
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> refs=6023 callers=747 sample_from=008c3114,00633866,006bf92b,006bf8e8,00613857,007ffa2b
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> refs=5077 callers=592 sample_from=008c3244,00617864,0061786d,00617876,0061787f,005b7885
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!operator= refs=4586 callers=367 sample_from=008c3138,006bf857,006bf88f,006bf93b,0045398d,0045434a
+basic_istringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>!basic_istringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_> refs=2443 callers=3 sample_from=008c31f0,00523942,004cfec2,004ef462,00703662,004ce1e2
+basic_istringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>!`vbase_destructor' refs=2391 callers=3 sample_from=008c31e8,00523965,004cfee5,004ef485,00703682,004ce205
+std!operator<< refs=2102 callers=313 sample_from=008c31a4,0062b9c7,0057b901,00453f4d,00454413,0066bd0f
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!c_str refs=1143 callers=250 sample_from=008c30dc,006bf952,0069b82e,0069b85b,0069b90e,0069b943
+std!operator== refs=1134 callers=96 sample_from=008c313c,0053b9ea,0053ba08,00458171,0045812e,00458108
+basic_istream<char,struct_std::char_traits<char>_>!operator>> refs=651 callers=9 sample_from=008c31f8,0069a15d,0069a4c7,0069a588,0069a590,0069a598
+basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_>!~basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_> refs=577 callers=118 sample_from=008c3178,006a7876,006a78d7,006cf9b3,006cf9bf,006cf9cb
+basic_ostream<char,struct_std::char_traits<char>_>!operator<< refs=560 callers=45 sample_from=008c31bc,0040b15c,0040b17a,0040b1b7,0040b1f0,0040b235
+basic_istream<char,struct_std::char_traits<char>_>!operator>> refs=438 callers=3 sample_from=008c31f4,0069a5a0,0051dad8,00415681,004129d9,00412d21
+basic_istream<char,struct_std::char_traits<char>_>!operator>> refs=418 callers=2 sample_from=008c31ec,005bc874,00522571,00526631,005104a1,0051c49e
+basic_ostream<char,struct_std::char_traits<char>_>!operator<< refs=408 callers=34 sample_from=008c31d4,0043b8dc,0043b8f6,0043b90a,0043b91c,0040b986
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!operator= refs=364 callers=106 sample_from=008c3158,007ff918,007ff927,007ff936,007ff948,007ff95a
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!compare refs=258 callers=19 sample_from=008c30f0,006ebcd9,006eb1d9,006c2962,006c29ad,006c29d9
+basic_ostream<char,struct_std::char_traits<char>_>!operator<< refs=192 callers=58 sample_from=008c31cc,0066bd25,00407e32,00484458,0040b1e2,0040b218
+MSVCR70.DLL!_stricmp refs=178 callers=72 sample_from=008c3470,006bfaa4,004479c1,006bfdfb,006bfe23,006bfe48
+basic_ostringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>!`vbase_destructor' refs=159 callers=33 sample_from=008c31b0,006a7d59,00582394,005be157,004523d6,0040d93f
+MSVCR70.DLL!sprintf refs=156 callers=63 sample_from=008c3520,0047789d,004778d6,00473b7c,00473d00,00477bd2
+std!operator<< refs=152 callers=28 sample_from=008c31d0,0043b8e9,0043b8fd,0043b911,0041ac89,0041ac9d
+basic_ostringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>!basic_ostringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_> refs=151 callers=33 sample_from=008c31c4,006a7d0f,005821d3,005bde27,00451afb,0040d781
+basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_>!basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_> refs=148 callers=80 sample_from=008c3170,0069b986,006d7ab5,006cfa62,006cfa72,006b3e6b
+basic_ostringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>!str refs=148 callers=32 sample_from=008c31b4,006a7d3b,00582350,005be117,00451b3a,0040d8c7
+MSVCR70.DLL!free refs=146 callers=20 sample_from=008c34d8,004771f6,00637388,004820bb,00482184,0047a41b
+basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>!`vbase_destructor' refs=136 callers=59 sample_from=008c3144,0040bc31,005ac40d,00737c38,00737c45,00737c52
+basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>!str refs=134 callers=57 sample_from=008c319c,0040bc0b,005ac3d5,007378df,00737ab4,00737b95
+basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_>!operator= refs=128 callers=59 sample_from=008c30cc,006a783f,006a78a2,006a790f,006a7d99,006b3e79
+basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>!basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_> refs=128 callers=57 sample_from=008c31a8,0040b11b,005ab61f,007377aa,0073787d,00737913
+exception!_Raise refs=127 callers=125 sample_from=008c3198,0078bd3a,0044bd81,00633e38,0046fde1,00470041
+basic_ostream<char,struct_std::char_traits<char>_>!operator<< refs=124 callers=45 sample_from=008c31c8,0062b9c0,00407e40,00693f8d,00694048,006940d6
+basic_istream<char,struct_std::char_traits<char>_>!operator>> refs=123 callers=6 sample_from=008c3200,0069a0f3,0069a138,0069a149,0069a487,0069a53a
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!length refs=106 callers=20 sample_from=008c305c,0069bfd7,0069c056,0069c0f8,0069c175,0069c19d
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!substr refs=106 callers=52 sample_from=008c3164,0069c10e,0069c136,0069ed25,0069ed59,0069ed74
+basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_>!c_str refs=100 callers=51 sample_from=008c3028,006a7851,0069b917,006a78b2,0069b972,006a7921
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!size refs=95 callers=56 sample_from=008c30d4,0060b9e3,004b369f,004b3663,004b3891,004b379f
+exception!~exception refs=95 callers=93 sample_from=008c30e0,0078bd56,00633e50,00837090,007432d6,00497270
+exception!exception refs=95 callers=93 sample_from=008c310c,0078bd11,00633e0e,0083704e,00743291,0049722e
+MSVCR70.DLL!floor refs=95 callers=22 sample_from=008c351c,005bb8a7,005bb8ca,007ded03,007ded22,007decba
+std!operator< refs=93 callers=65 sample_from=008c3188,00403d05,00403d10,0060bdd5,0072310d,0072316d
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!operator+= refs=87 callers=35 sample_from=008c31dc,0069ff5b,0069ff95,0069ffcf,006a0020,006a005a
+basic_ostream<char,struct_std::char_traits<char>_>!operator<< refs=84 callers=12 sample_from=008c31b8,0040b681,0040b7f8,0040b83e,0040b883,0040b8c8
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!find refs=76 callers=27 sample_from=008c3060,006caad9,00612fc2,00612fdb,006c6099,0069e3ee
+KERNEL32.DLL!OutputDebugStringA refs=72 callers=6 sample_from=008c3434,00649ad6,00594436,00673877,006738a8,006738d4
+std!operator!= refs=69 callers=36 sample_from=008c3130,0053b99f,0050b9d5,00563bef,00547e4c,005abd2c
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!empty refs=69 callers=31 sample_from=008c328c,006bf861,006bf8a3,006bfa01,006bfa43,006a7f75
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!operator[] refs=63 callers=29 sample_from=008c3064,0060baf3,0069c0b5,0069c0c6,005f70a7,0061ac8a
+MSVCR70.DLL!atoi refs=63 callers=32 sample_from=008c3528,004580e1,004580f5,0045801e,00458030,00457fc1
+basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_>!basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_> refs=60 callers=25 sample_from=008c3184,006b3fa3,006b3fac,006a31e4,006df455,007cf5ec
+basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_>!basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_> refs=58 callers=21 sample_from=008c30d8,006a7a7f,006a7a4f,006a371b,006c28f4,006c42bb
+basic_string<unsigned_short,struct_std::char_traits<unsigned_short>,class_std::allocator<unsigned_short>_>!operator+= refs=58 callers=5 sample_from=008c317c,006d3627,006d3676,006d3e87,006d3e3e,006d3def
+std!operator== refs=57 callers=36 sample_from=008c3194,006bf840,006bf8f8,006bf9e0,006bfcdc,0044782b
+MSVCR70.DLL!malloc refs=49 callers=17 sample_from=008c3488,00473d49,00473edb,00473f1c,0047704b,0047f316
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!operator+= refs=47 callers=17 sample_from=008c315c,0069a12c,0072a2df,0072a31c,0072e617,006c1d53
+MSVCR70.DLL!strncpy refs=45 callers=22 sample_from=008c34e4,0060b9fa,0060ba86,0047fb3b,0047fbfa,00473e4f
+MSVCR70.DLL!sscanf refs=42 callers=12 sample_from=008c34f4,0045f9be,0045fbd5,004571a5,005ff2a9,006cab82
+MSVCR70.DLL!rand refs=42 callers=16 sample_from=008c3510,00613bc7,00473cb4,00613dd8,00613d35,004afd00
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!append refs=41 callers=19 sample_from=008c30c8,0067a9a8,0064997e,00725388,00724ad8,00724f8a
+MSVCR70.DLL!_finite refs=40 callers=8 sample_from=008c34b4,0053f960,0053f972,0053f984,0053f9dd,0053f9f3
+USER32.DLL!MessageBoxA refs=39 callers=4 sample_from=008c3608,0069b7ee,00479bd1,00441e1d,00445285,006d7c2e
+std!operator>> refs=36 callers=11 sample_from=008c31fc,0069a0ff,0051dadf,0043b9c3,0043b9e1,0043ba00
+KERNEL32.DLL!WaitForSingleObject refs=34 callers=24 sample_from=008c338c,007fba1e,007fbae5,0060fbf7,0060f06a,0060f147
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!operator[] refs=33 callers=15 sample_from=008c306c,004b36ba,004b3683,004b37c5,004b38b5,004b3785
+std!operator!= refs=33 callers=14 sample_from=008c3140,00447cc8,006bfc86,007fe883,007fa110,006d5ccf
+KERNEL32.DLL!QueryPerformanceCounter refs=32 callers=23 sample_from=008c3418,0060f288,0060b66b,0060b61b,0060f9c4,0060f8aa
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!find refs=31 callers=13 sample_from=008c3154,0045fa75,0045fa15,007debdb,0044da81,00458a6e
+MSVCR70.DLL!_strnicmp refs=31 callers=15 sample_from=008c3538,005ff25f,00401511,0040153b,005a8c16,00580fa4
+KERNEL32.DLL!FreeLibrary refs=30 callers=9 sample_from=008c33a8,0045b8d5,0045b7b9,0045b81a,0046ee4c,0044d78e
+numeric_limits<float>!max refs=30 callers=11 sample_from=008c3050,0074aa13,005463b5,007aa4f4,007cdf40,007b17fe
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!compare refs=30 callers=19 sample_from=008c31ac,0046f88e,0046f83e,0046face,0046fb9e,0046fb2e
+KERNEL32.DLL!CloseHandle refs=27 callers=12 sample_from=008c3360,00837424,0064756e,00647630,0060f69e,006351df
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!erase refs=27 callers=17 sample_from=008c3044,0057ba90,0057bbd0,0067ad9a,0061aca7,0067adfd
+KERNEL32.DLL!ReleaseMutex refs=25 callers=18 sample_from=008c344c,007fba6d,007fbb00,0060fc2d,0060f096,0060f170
+MSVCR70.DLL!atof refs=24 callers=10 sample_from=008c34dc,0067b3f9,0067b427,0067b465,007fe2ee,007fe1f2
+MSVCR70.DLL!realloc refs=23 callers=9 sample_from=008c34a0,00637454,004825c6,0047e6ec,004826e9,00480b62
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!rfind refs=22 callers=7 sample_from=008c302c,00582299,005822c2,0059423d,00594254,00594285
+MSVCR70.DLL!_chmod refs=22 callers=5 sample_from=008c34fc,0044351f,0044355b,00443597,004435d4,00443a4b
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>!rfind refs=21 callers=10 sample_from=008c3260,007fa29a,007fa2b6,006424af,00642492,006800ee
+
+[DIRECTX_IMPORTS]
+DSOUND.DLL!DirectSoundCreate8 refs=2 callers=1
+DINPUT8.DLL!DirectInput8Create refs=2 callers=1
+D3D8.DLL!Direct3DCreate8 refs=2 callers=1
+
+[INPUT_IMPORTS]
+USER32.DLL!GetKeyboardLayout refs=2 callers=1
+USER32.DLL!GetKeyboardState refs=2 callers=1
+USER32.DLL!ShowCursor refs=2 callers=0
+USER32.DLL!GetAsyncKeyState refs=2 callers=1
+DINPUT8.DLL!DirectInput8Create refs=2 callers=1
+
+[TIMING_IMPORTS]
+KERNEL32.DLL!QueryPerformanceCounter refs=32 callers=23
+KERNEL32.DLL!QueryPerformanceFrequency refs=14 callers=11
+KERNEL32.DLL!Sleep refs=12 callers=6
+WINMM.DLL!timeGetTime refs=3 callers=2
+KERNEL32.DLL!SleepEx refs=3 callers=0
+KERNEL32.DLL!GetTickCount refs=3 callers=2
+
+[MEMORY_IMPORTS]
+
+[PROMISING_CALLER_FUNCTIONS]
+FUN_00444670 @ 00444670 input_refs=0 frame_refs=4 directx_refs=0 distinct_imports=4
+FUN_0060f7d0 @ 0060f7d0 input_refs=0 frame_refs=3 directx_refs=0 distinct_imports=5
+FUN_0060d4c0 @ 0060d4c0 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=4
+FUN_0066f7f0 @ 0066f7f0 input_refs=2 frame_refs=0 directx_refs=0 distinct_imports=4
+FUN_0060e920 @ 0060e920 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=3
+FUN_00736c70 @ 00736c70 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=2
+FUN_0060ec00 @ 0060ec00 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=3
+FUN_00581940 @ 00581940 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=2
+FUN_00454dd0 @ 00454dd0 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=17
+FUN_00581f90 @ 00581f90 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=4
+FUN_00669730 @ 00669730 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=4
+FUN_0060cb90 @ 0060cb90 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=5
+FUN_00738cf0 @ 00738cf0 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=3
+FUN_00736390 @ 00736390 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=2
+FUN_006105e0 @ 006105e0 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=4
+FUN_0060fe90 @ 0060fe90 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=3
+FUN_00669330 @ 00669330 input_refs=0 frame_refs=2 directx_refs=0 distinct_imports=2
+DirectInput8Create @ 00805180 input_refs=1 frame_refs=0 directx_refs=1 distinct_imports=1
+FUN_00443f80 @ 00443f80 input_refs=1 frame_refs=0 directx_refs=0 distinct_imports=2
+FUN_0044abc0 @ 0044abc0 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=4
+FUN_0060f260 @ 0060f260 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_00581d90 @ 00581d90 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_00581960 @ 00581960 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_00804590 @ 00804590 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_005a9a00 @ 005a9a00 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=4
+FUN_005819a0 @ 005819a0 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_00735af0 @ 00735af0 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+GetTickCount @ 00476ff0 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_005a9020 @ 005a9020 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_00609240 @ 00609240 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_00444e70 @ 00444e70 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=4
+FUN_005aaab0 @ 005aaab0 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=4
+FUN_00835e40 @ 00835e40 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_00835e00 @ 00835e00 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_0080a6aa @ 0080a6aa input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=2
+FUN_0060b610 @ 0060b610 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_00465300 @ 00465300 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=4
+FUN_0060b660 @ 0060b660 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=1
+FUN_005a88d0 @ 005a88d0 input_refs=0 frame_refs=1 directx_refs=0 distinct_imports=5
+DirectSoundCreate8 @ 0080517a input_refs=0 frame_refs=0 directx_refs=1 distinct_imports=1

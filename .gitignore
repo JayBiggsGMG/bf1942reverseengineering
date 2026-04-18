@@ -1,0 +1,27 @@
+# Battlefield 1942 Reverse Engineering .gitignore
+
+# Game Assets and Runtime Folders
+bf1942/
+cache/
+eReg/
+logs/
+Mods/
+Movies/
+pb/
+ScreenShots/
+unins/
+
+# Tools and Large Binaries
+tools/ghidra_12.0.4_PUBLIC/
+tools/ghidra_12.0.4_PUBLIC_20260303.zip
+
+# Runtime Dependencies and Executables
+bfcprt.dll
+bfdist.vlu
+binkw32.dll
+BlackScreen.exe
+lexiconDS.dat
+mfc70.dll
+msvcr70.dll
+Uninstall.exe
+updatestatus.txt

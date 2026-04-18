@@ -1,0 +1,16 @@
+// Function: FUN_006259c0
+// Address: 006259c0
+
+
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> * __thiscall
+FUN_006259c0(basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *param_1,
+            basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *param_2)
+
+{
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(param_1,param_2);
+  FUN_0075e100(param_2 + 0x1c);
+  return param_1;
+}
+
+

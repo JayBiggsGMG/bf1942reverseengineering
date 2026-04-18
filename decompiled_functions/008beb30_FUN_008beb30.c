@@ -1,0 +1,23 @@
+// Function: FUN_008beb30
+// Address: 008beb30
+
+
+void FUN_008beb30(void)
+
+{
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *this;
+  int iVar1;
+  
+  this = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+         &DAT_00a722e8;
+  iVar1 = 8;
+  do {
+    this = this + -0x1c;
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(this);
+    iVar1 = iVar1 + -1;
+  } while (iVar1 != 0);
+  return;
+}
+
+

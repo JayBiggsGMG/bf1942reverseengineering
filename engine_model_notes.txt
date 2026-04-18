@@ -1,0 +1,425 @@
+Battlefield 1942 Engine Understanding Map
+Created: 2026-04-15
+
+This file is cumulative. New findings are appended with timestamps.
+
+==================================================
+Baseline Model (from prior analysis)
+==================================================
+Confirmed subsystems:
+- Input/message handling
+  Key functions: FUN_00444670, FUN_00443f80, FUN_0066f7f0
+- Timing/frame pacing
+  Key functions: FUN_0060f7d0, FUN_0060d4c0, FUN_0060e920, FUN_00581f90, FUN_00581940
+- Render/audio/input initialization
+  Key functions: Direct3DCreate8@0081f9b8, DirectInput8Create@00805180, DirectSoundCreate8@0080517a
+
+Suspected subsystems (uncertain):
+- Simulation/gameplay update: FUN_00669330, FUN_00669730, FUN_0060cb90
+- Physics/movement or world-step cluster: FUN_00736390, FUN_00736c70, FUN_00738cf0
+- Background/service pacing loops: FUN_00454dd0, FUN_0044abc0, FUN_00444e70, FUN_00465300, FUN_00609240
+
+Structural insights:
+- Distributed timing model (not a single obvious scheduler)
+- Shared state coordination likely across subsystem clusters
+
+Unresolved gaps:
+- No confirmed player/world/entity structure names
+- No direct proof of a single master dispatcher
+- Render execution likely COM/vtable-driven (not direct import call names)
+
+==================================================
+Update 2026-04-15: Shared-State Focus (Non-timing-centric)
+==================================================
+New confirmed conclusions:
+- Cross-cluster shared state is likely present beyond timing-only control flow.
+- Repeated utility/runtime dependencies indicate broad shared data ownership patterns (not isolated subsystem-local state).
+
+Evidence snapshots:
+- High fan-out C++ object/string runtime usage across many callers:
+  - basic_string dtor refs=18923 callers=2526
+  - basic_string ctor refs=9454 callers=793
+  - c_str refs=1143 callers=250
+  Interpretation: shared config/text/state containers are heavily reused engine-wide.
+
+- Repeated synchronization/runtime calls across many callers:
+  - WaitForSingleObject refs=34 callers=24
+  - ReleaseMutex refs=25 callers=18
+  - CloseHandle refs=27 callers=12
+  Interpretation: shared threaded state or shared work queues are likely.
+
+- Repeated non-IAT callsite region clusters from report sample addresses:
+  Dominant prefixes: 0069, 0045, 0040, 006B, 0047, 006A, 0060, 007F, 006C
+  Interpretation: multiple subsystem code regions appear to touch common utility/state pathways.
+
+Likely shared-state accessor/coordinator candidates (by cross-domain import breadth):
+- FUN_00454dd0 (distinct_imports=17) [strong candidate]
+- FUN_0060f7d0 (distinct_imports=5)
+- FUN_0060cb90 (distinct_imports=5)
+- FUN_005a88d0 (distinct_imports=5)
+- Secondary mixed hubs: FUN_00669730, FUN_00581f90, FUN_0060d4c0, FUN_006105e0
+
+Confirmed subsystems (updated):
+- Input/message
+- Timing/frame pacing
+- Render/audio/input initialization
+- Thread/synchronization services (newly elevated to confirmed at infrastructure level)
+
+Suspected subsystems (updated, uncertain):
+- Simulation/gameplay update cluster: FUN_00669330, FUN_00669730, FUN_0060cb90
+- World/physics/AI-like periodic clusters: FUN_00736390, FUN_00736c70, FUN_00738cf0
+- Shared resource/state service layer: FUN_00454dd0 family, FUN_005a88d0, FUN_006105e0
+
+Structural insights (updated):
+- Engine appears loosely coupled via shared global/runtime state and common utility accessors.
+- Evidence favors shared ownership through common state/service layers, not fully independent subsystem state silos.
+
+Unresolved gaps:
+- No concrete global variable offsets or struct-field maps surfaced in current logs.
+- No explicit labels for world state / entity container / player object yet.
+- Need data-reference-level extraction (globals/offsets) to move from inference to confirmation.
+
+==================================================
+Update 2026-04-15: Semantic Engine Subsystem Map (Cluster-Based)
+==================================================
+Goal:
+- Best-fit mapping of observed function clusters to engine-level subsystem roles.
+- No loop reconstruction in this section.
+
+Cluster: 0045xxxx
+Likely role:
+- Shared engine service/control layer; possible resource/session/service orchestration
+Confidence:
+- Medium
+Key evidence:
+- FUN_00454dd0 has highest cross-domain breadth (distinct_imports=17).
+- Uses Sleep-related pacing paths and appears in frame-associated candidate list.
+- High address-density in global sample callsite clusters (non-IAT).
+Notes:
+- Strong bridge candidate between subsystem-specific work and engine services.
+
+Cluster: 0060xxxx
+Likely role:
+- Core runtime timing + simulation/service coordination layer (engine core candidate)
+Confidence:
+- High
+Key evidence:
+- Dense concentration of QPC/QPF users (FUN_0060f7d0, FUN_0060d4c0, FUN_0060e920, FUN_0060cb90, FUN_0060f260, FUN_0060b610/660, FUN_0060ec00, FUN_0060fe90).
+- Repeated appearance across timing and frame-related caller sets.
+- Mixed timing + utility behavior suggests cross-subsystem coordination.
+Notes:
+- Most likely shared engine core/runtime utility stratum.
+
+Cluster: 0066xxxx
+Likely role:
+- Input/state interface layer (keyboard/layout/input-state handling)
+Confidence:
+- High
+Key evidence:
+- FUN_0066f7f0 references GetKeyboardLayout and GetKeyboardState.
+- Nearby input-related usage seen with GetAsyncKeyState in adjacent cluster functions.
+Notes:
+- Appears subsystem-specific, but may feed central state consumed elsewhere.
+
+Cluster: 0069xxxx
+Likely role:
+- Data/config/content parsing and state text handling layer
+Confidence:
+- Medium
+Key evidence:
+- Highest non-IAT sample concentration in import survey sampling.
+- Heavy std::string / stream / parsing operator usage patterns across nearby samples.
+Notes:
+- Likely bridge between resource/config pipelines and gameplay/runtime state.
+
+Cluster: 0073xxxx
+Likely role:
+- World/simulation periodic update family (possibly physics/AI/world-step)
+Confidence:
+- Medium
+Key evidence:
+- FUN_00736390, FUN_00736c70, FUN_00738cf0 all tied to QPC/QPF timing usage.
+- Grouped address family with repeated frame-related timing references.
+Notes:
+- Domain specifics (physics vs AI vs world logic) remain unresolved.
+
+Cluster: 0080xxxx
+Likely role:
+- Platform integration and subsystem initialization boundary (render/input/audio bootstrap)
+Confidence:
+- High
+Key evidence:
+- DirectInput8Create callsite at 00805180.
+- DirectSoundCreate8 callsite at 0080517a.
+- GetTickCount-related caller FUN_00804590 and timing-linked 00835e00/00835e40 nearby families.
+Notes:
+- Acts as external API boundary and probable subsystem bootstrap layer.
+
+Cross-cutting subsystem inferences
+- Rendering subsystem: present via D3D8 initialization (Direct3DCreate8 at 0081f9b8), render execution likely COM/vtable indirect.
+  Confidence: Medium
+- Audio subsystem: present via DirectSoundCreate8 path.
+  Confidence: High
+- Networking subsystem: present globally via WSOCK32 imports; direct mapping into the identified timing clusters remains unconfirmed.
+  Confidence: Medium (presence), Low (cluster placement)
+- Threading/service layer: strongly present via WaitForSingleObject/ReleaseMutex/CloseHandle patterns.
+  Confidence: High
+- Scripting/config/resource-text handling: strongly implied by massive string/stream call density.
+  Confidence: Medium
+
+Shared engine core / runtime utility layer
+- Best candidate cluster: 0060xxxx
+- Supporting bridge cluster: 0045xxxx
+
+Bridge clusters (multi-subsystem coupling candidates)
+- 0045xxxx: high import breadth and pacing/service-like behavior.
+- 0060xxxx: timing core reused by multiple families.
+- 0069xxxx: likely data/config bridge feeding other subsystems.
+
+Unresolved gaps (semantic map)
+- No direct named world/entity/player structures confirmed from current outputs.
+- No concrete ownership boundaries for AI vs physics vs gameplay objects.
+- Networking ownership cluster not yet isolated despite import presence.
+
+==================================================
+Update 2026-04-15: Game Object Model Reconstruction (Data-Pattern Focus)
+==================================================
+Focus shift:
+- Prioritize shared memory access patterns and object ownership clues.
+- Avoid loop/layer classification in this section.
+
+Observed structure-like memory/access patterns
+1) High-frequency object-like lifecycle activity (strong evidence)
+- basic_string dtor refs=18923 callers=2526
+- basic_string ctor refs=9454 callers=793
+- basic_string operator= refs=4586 callers=367
+- basic_string c_str refs=1143 callers=250
+Interpretation:
+- Widespread construction/destruction/copy access implies heavy ownership transfer and mutable object state across many systems.
+- This pattern is consistent with shared object fields and metadata records being frequently copied/normalized.
+
+2) Container/record parsing behavior (strong evidence)
+- basic_istringstream ctor refs=2443 callers=3 (very concentrated high reuse)
+- basic_stringstream::str refs=134 callers=57
+- frequent std comparison/search ops (operator==/!=/<, find/compare/substr)
+Interpretation:
+- Suggests centralized parsing/serialization-style routines that feed many object updates.
+- Concentrated callers with huge reuse indicate a few core data ingestion/access routines touching broad state.
+
+3) Allocator lifecycle signatures (medium-high evidence)
+- malloc refs=49 callers=17 (sample regions: 00473d49, 00473edb, 00473f1c, 0047704b, 0047f316)
+- free refs=146 callers=20 (sample regions: 004771f6, 0047a41b, 004820bb, 00482184, 00637388)
+- realloc refs=23 callers=9 (sample regions: 0047e6ec, 004825c6, 004826e9, 00480b62, 00637454)
+Interpretation:
+- Strong create/grow/release object lifecycle activity in 0047xxxx/0048xxxx and 00637xxx regions.
+- Likely dynamic arrays/lists or variable-sized records (container-like behavior), not only fixed structs.
+
+4) Repeated address-family convergence (medium evidence)
+- Non-IAT sample hotspots include 0069xxxx, 006Bxxxx, 006Axxxx, 0045xxxx, 0047xxxx, 0060xxxx, 0073xxxx.
+Interpretation:
+- Multiple families appear to touch common data utilities/state transforms.
+- Supports shared ownership through common data pathways, not isolated object domains.
+
+Candidate shared data ownership hubs (data-centric, not control-flow)
+- 0047xxxx/0048xxxx region: strongest allocator lifecycle footprint (create/resize/free activity)
+- 00637xxx region: appears in free/realloc samples and timing/service references; possible shared runtime object pool/service state
+- 0069xxxx/006Bxxxx/006Axxxx region: strong string/lookup/parse-style traffic; likely object metadata/config/state text backbone
+
+Possible game-object model hints (uncertain)
+- Likely presence of:
+  - dynamic object containers (vector/list-like growth + release behavior)
+  - shared record/string-backed metadata (names/keys/tokens/config fields)
+  - centralized parse/transform routines that populate runtime objects
+- Not yet confirmed:
+  - explicit player/world/entity/vehicle struct boundaries
+  - concrete field offsets shared by named object types
+
+Current ownership-model assessment
+- Best fit: shared runtime state with dynamic container ownership and high-frequency string-backed record mutation.
+- Coupling style: loosely coupled function families over common data services and allocators.
+
+Unresolved gaps (data model)
+- No direct global offset map available from current artifacts.
+- No confirmed struct layouts or vtable/class identity for gameplay objects.
+- Need data-reference extraction (global writes/reads, repeated offset usage per function family) for stronger object-model confirmation.
+
+==================================================
+Update 2026-04-15: Action-Based Trace (Entity Update Tick)
+==================================================
+Selected action type:
+- entity update tick (frame update -> world/entity state change)
+Reason selected:
+- strongest direct cross-reference evidence in current logs (QPC/QPF/time callsites to concrete internal functions).
+
+Evidence-only trace (no speculative call edges beyond observed refs)
+1) Source trigger
+- KERNEL32.DLL!QueryPerformanceCounter import refs include:
+  - 0060f9c4 -> FUN_0060f7d0@0060f7d0
+  - 0060f8aa -> FUN_0060f7d0@0060f7d0
+  - 0060d4d6 / 0060d621 -> FUN_0060d4c0@0060d4c0
+  - 0060e93e / 0060e982 -> FUN_0060e920@0060e920
+  - 006693e0 -> FUN_00669330@00669330
+  - 00669798 -> FUN_00669730@00669730
+  - 00736560 -> FUN_00736390@00736390
+  - 00736cb9 -> FUN_00736c70@00736c70
+
+- KERNEL32.DLL!QueryPerformanceFrequency import refs include:
+  - 0060f8b4 -> FUN_0060f7d0@0060f7d0
+  - 006693ea -> FUN_00669330@00669330
+  - 006697a2 -> FUN_00669730@00669730
+  - 0073656a -> FUN_00736390@00736390
+  - 00736cc3 -> FUN_00736c70@00736c70
+  - 00738f1d -> FUN_00738cf0@00738cf0
+
+2) Initial handler functions (timing ingress points)
+- FUN_0060f7d0
+- FUN_0060d4c0
+- FUN_0060e920
+These are directly evidenced timing-ingress handlers by repeated QPC/QPF callsites.
+
+3) Intermediate processing / transformation functions
+From the same timing xref set, additional timing-consumer functions participating in the tick path:
+- FUN_00669330
+- FUN_00669730
+- FUN_00736390
+- FUN_00736c70
+- FUN_00738cf0
+- FUN_0060cb90 (QPC at 0060cf18)
+- FUN_0060ec00 (QPF at 0060ecb0)
+- FUN_0060fe90 (QPF at 0060fee6)
+- FUN_00581940 (QPC/QPF)
+- FUN_00581f90 (QPF + timeGetTime)
+
+4) Core simulation/state mutation points (best-evidence candidates)
+- FUN_00669330 and FUN_00669730: both directly tied to QPC and QPF, suggesting core state-step participation.
+- FUN_00736390 / FUN_00736c70 / FUN_00738cf0: timed periodic functions likely operating on mutable world/entity state.
+- Shared-state hint in this chain:
+  - heavy string/container and allocator lifecycle signals engine-wide (malloc/free/realloc, string ctor/dtor/assign) imply tick path likely reads/writes shared object containers, but exact struct offsets are not resolved in current logs.
+
+5) Rendering/output side effects (observable portion)
+- Direct render-method calls are not exposed in current import refs (D3D8 COM methods likely indirect/vtable).
+- Observable end of chain (evidence only): timing-controlled update functions above execute per tick; explicit render handoff function is opaque in current logs.
+
+Chain breakpoints / opaque links
+- No confirmed direct call graph edge from FUN_0060f7d0 -> FUN_00669330/00669730/0073xxxx in current exported logs; relation is via shared timing import cross-references.
+- No confirmed named world/entity struct offsets in current artifacts.
+- No direct D3D device method call trace available from current import-only outputs.
+
+Trace confidence (evidence-grounded)
+- Timing trigger and ingress: High
+- Intermediate timed processing set: Medium-High
+- Core state mutation localization: Medium
+- Render/output handoff localization: Low
+
+==================================================
+Update 2026-04-15: Persistent Shared Game Data Objects (Memory-Pattern Focus)
+==================================================
+Scope:
+- Shared data ownership and long-lived object evidence only.
+- No subsystem clustering or execution-flow claims in this section.
+
+Key evidence from existing outputs
+1) Long-lived/shared object mutation signals
+- basic_string dtor refs=18923 callers=2526
+- basic_string ctor/operator= high broad usage
+- c_str/find/compare/substr/operator[] widely reused
+Interpretation:
+- Strong indication of persistent shared records/objects with frequent field/string updates.
+
+2) Concentrated container/record access routines
+- basic_istringstream ctor refs=2443 with only 3 callers
+- basic_stringstream::str refs=134 with 57 callers
+Interpretation:
+- A small set of routines likely parses/transforms shared data repeatedly, feeding many object updates.
+
+3) Allocator-heavy persistent storage regions
+- malloc sample regions: 00473d49, 00473edb, 00473f1c, 0047704b, 0047f316
+- free sample regions: 004771f6, 0047a41b, 004820bb, 00482184, 00637388
+- realloc sample regions: 0047e6ec, 004825c6, 004826e9, 00480b62, 00637454
+Interpretation:
+- 0047xxxx/0048xxxx + 00637xxx strongly suggest dynamic containers/object stores with create-grow-destroy lifecycle.
+
+4) Cross-domain shared-data overlap by memory region prefixes
+(derived from existing callsite/sample addresses)
+- timing regions (full): 0060, 0058, 0073, 0066, 0045, 0044, ...
+- allocator regions: 0047, 0048, 0063
+- string/container regions: 006B, 0069, 0065, 0073, 0045, ...
+Observed overlaps:
+- 0045 appears in timing + string/container
+- 0073 appears in timing + string/container
+- 005A appears in timing + string/container
+- 0047 appears in timing + allocator (notably close to allocator hotspots)
+Interpretation:
+- These overlaps support shared persistent state accessed by different functional families.
+
+Persistent shared object candidates (data-ownership oriented)
+- Candidate A: Dynamic object registry/container store in 0047xxxx/0048xxxx.
+  Evidence: dense malloc/free/realloc activity concentrated in these ranges.
+- Candidate B: Shared runtime object/record state in 0069/006B/0065 families.
+  Evidence: very high string/container transform traffic.
+- Candidate C: Long-lived tick-visible state in 0073xxxx and 0045xxxx ranges.
+  Evidence: timing + string overlap suggests repeatedly updated state records.
+
+Container-like structure hypotheses (explicitly uncertain)
+- Dynamic arrays/lists backed by realloc/free patterns (medium confidence).
+- Shared registries/object pools around 0047/0048/00637 regions (medium confidence).
+- Repeatedly iterated records likely represented with string-backed fields/tokens (medium confidence).
+
+What is NOT visible in current logs
+- No concrete struct offsets (e.g., +0x10/+0x34 field maps) are exposed.
+- No direct named object identities (player/world/entity/vehicle/AI agent classes).
+- No direct proof of exact ownership boundaries per object type.
+
+Current data-ownership conclusion
+- Best-fit model: persistent shared game state is maintained in dynamic container-backed stores,
+  with frequent string/record mutation and allocator lifecycle churn.
+- Shared object access appears cross-family and long-lived, not short-lived/local-only.
+
+==================================================
+Update 2026-04-15: Callsite Cross-Reference Clustering (Function Behavioral Profiles)
+==================================================
+Method:
+- Clustered sample_from callsite addresses from ghidra_import_survey.txt by proximity.
+- Grouped addresses that fall within plausible single-function ranges.
+- Profiled each address cluster by which import operations appear within it.
+
+Identified function regions (ranked by persistent-object confidence):
+
+1) Property Dispatcher at ~006bf840 (HIGH confidence)
+   - Span: 006bf840-006bfe48 (~0x608 bytes)
+   - Operations: 4x operator==, 4x _stricmp, 3x operator=, 4x empty, 2x copy ctor, 1x c_str, 1x operator!=
+   - Interpretation: Tests many string keys then assigns string values. Classic named-property setter.
+
+2) Stream Deserializer at ~0069a0f3 (HIGH confidence)
+   - Span: 0069a0f3-0069a5a0 (~0x4AD bytes)
+   - Operations: 12+ sequential operator>> calls, 1x operator+=
+   - Interpretation: Bulk reads typed fields from a stream into an object. Object loading function.
+
+3) Config Value Reader at ~00457fc1 (HIGH confidence)
+   - Span: 00457fc1-00458171 (~0x1B0 bytes)
+   - Operations: 5x atoi, 3x operator==
+   - Interpretation: Compares key names then converts string values to integers.
+
+4) Multi-Field String Initializer at ~007ff918 (MEDIUM-HIGH confidence)
+   - Span: 007ff918-007ff95a (~0x42 bytes)
+   - Operations: 5x consecutive basic_string::operator=
+   - Interpretation: Writes 5 string fields to a single struct in rapid succession.
+
+5) Wide-String Object Manipulator at ~006a783f (MEDIUM confidence)
+   - Span: 006a783f-006a7d99 (~0x55A bytes)
+   - Operations: 4x wide operator=, 3x wide c_str, 2x wide dtor, 2x wide ctor, ostringstream cycle
+   - Interpretation: Repeated assign/read/destroy on wide (UTF-16) strings. Likely UI or localization object.
+
+Supporting evidence clusters:
+- String tokenizer at 0069bfd7-0069c19d: length/substr/operator[] pattern.
+- Simulation string builder at 007377aa-00737c52: creates 3 stringstreams, extracts, destroys.
+- String concat builder at 0069ff5b-006a005a: 5x operator+= (path/identifier building).
+
+Relationship to prior analysis:
+- Regions 1 and 2 fall within the 006B/0069 families already identified as string/parse traffic.
+- Region 3 falls within the 0045xxxx shared service/control cluster.
+- These function profiles refine the earlier region-level inference to specific function boundaries.
+
+What is still needed:
+- Ghidra decompiler output for regions 1-5 would reveal base pointer registers and concrete field offsets.
+- Until decompiler output is available, these remain behavioral-profile candidates, not confirmed struct maps.

@@ -1,0 +1,35 @@
+// Function: FUN_00546af0
+// Address: 00546af0
+
+
+undefined4 __thiscall FUN_00546af0(int param_1,undefined4 param_2)
+
+{
+  int *piVar1;
+  int *piVar2;
+  basic_ostream<char,struct_std::char_traits<char>_> *this;
+  _func_basic_ostream<char,struct_std::char_traits<char>_>_ptr_basic_ostream<char,struct_std::char_traits<char>_>_ptr
+  *p_Var3;
+  basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_88 [8];
+  basic_ostream<char,struct_std::char_traits<char>_> local_80 [128];
+  
+  std::basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_88,3);
+  piVar1 = *(int **)(param_1 + 0x208);
+  piVar2 = (int *)*piVar1;
+  while (piVar2 != piVar1) {
+    p_Var3 = endl_exref;
+    this = std::operator<<(local_80,(basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+                                     *)(piVar2 + 4));
+    std::basic_ostream<char,struct_std::char_traits<char>_>::operator<<(this,p_Var3);
+    FUN_006022e0();
+    piVar1 = *(int **)(param_1 + 0x208);
+  }
+  std::basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>::str
+            (local_88);
+  std::basic_stringstream<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  _vbase_destructor_(local_88);
+  return param_2;
+}
+
+

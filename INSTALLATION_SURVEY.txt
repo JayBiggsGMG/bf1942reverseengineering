@@ -1,0 +1,99 @@
+Battlefield 1942 Installation Survey
+Generated: 2026-04-15
+Root: F:\Battlefield 1942
+
+==================================================
+1) EXECUTABLES AND DLLS
+==================================================
+
+Executable files (.exe) [7]
+- F:\Battlefield 1942\BF1942.exe
+- F:\Battlefield 1942\BlackScreen.exe
+- F:\Battlefield 1942\Uninstall.exe
+- F:\Battlefield 1942\eReg\Battlefield 1942_Code.exe
+- F:\Battlefield 1942\pb\pbsvc.exe
+- F:\Battlefield 1942\pb\PnkBstrB.exe
+- F:\Battlefield 1942\unins\unins000.exe
+
+DLL files (.dll) [15]
+- F:\Battlefield 1942\bfcprt.dll
+- F:\Battlefield 1942\binkw32.dll
+- F:\Battlefield 1942\dsound.dll
+- F:\Battlefield 1942\dxgi.dll
+- F:\Battlefield 1942\mfc70.dll
+- F:\Battlefield 1942\msvcr70.dll
+- F:\Battlefield 1942\Mods\bf1942\Mod.dll
+- F:\Battlefield 1942\pb\pbag.dll
+- F:\Battlefield 1942\pb\pbags.dll
+- F:\Battlefield 1942\pb\pbcl.dll
+- F:\Battlefield 1942\pb\pbcls.dll
+- F:\Battlefield 1942\pb\pbsv.dll
+- F:\Battlefield 1942\pb\dll\wa001331.dll
+- F:\Battlefield 1942\pb\dll\wc002110.dll
+- F:\Battlefield 1942\pb\dll\ws001457.dll
+
+Likely main entry point
+- F:\Battlefield 1942\BF1942.exe
+Reasoning (filesystem-level only): root-level executable with primary game name.
+
+==================================================
+2) FOLDER CATEGORIZATION
+==================================================
+
+- Mods: assets + mod configs/content
+  Notable: .con, .rfa, .bik, .dat, Mod.dll
+
+- bf1942: content/add-on data
+  Notable: levels\..., .dat
+
+- Movies: video assets
+  Notable: .bik
+
+- ScreenShots: captured image output
+  Notable: .tga
+
+- cache: runtime cache/data
+  Notable: .dat
+
+- logs: runtime logging output
+  Notable: .log
+
+- pb: support binaries/data/docs
+  Notable: .dll, .exe, .sys, .db, .htm
+
+- eReg: registration/support utility files
+  Notable: .exe, .txt
+
+- unins: uninstall payload files
+  Notable: unins000.exe, unins000.dat
+
+- Root folder: main launcher + runtime libraries/config/status files
+  Notable: BF1942.exe, .dll, .ini, .pid, .log
+
+==================================================
+3) FILE TYPES AND LIKELY PURPOSE
+==================================================
+
+- .exe: executable programs
+- .dll: dynamic libraries/modules
+- .con: configuration/script-style text files
+- .rfa: packaged game asset archives
+- .bik: video files
+- .tga: image files (screenshots/assets)
+- .dat: data blobs
+- .ini: configuration files
+- .log: log output
+- .pid: process/status marker
+- .sys: system driver component
+- .htm: local documentation/reference pages
+- .db: local data store
+- .vlu: auxiliary data table file
+- .lnk: Windows shortcut
+- .txt: plaintext readme/status
+
+==================================================
+4) SCAN NOTES
+==================================================
+
+- Scope: filesystem survey only.
+- Explicitly excluded: reverse engineering and internal system analysis.

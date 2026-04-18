@@ -1,0 +1,35 @@
+// Function: FUN_00602340
+// Address: 00602340
+
+
+undefined4 * __thiscall
+FUN_00602340(int param_1,
+            basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *param_2)
+
+{
+  char cVar1;
+  undefined4 *puVar2;
+  bool bVar3;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  
+  puVar5 = *(undefined4 **)(param_1 + 4);
+  cVar1 = *(char *)((int)puVar5[1] + 0x2d);
+  puVar2 = (undefined4 *)puVar5[1];
+  while (cVar1 == '\0') {
+    bVar3 = std::operator<(param_2,(basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+                                    *)(puVar2 + 3));
+    if (bVar3) {
+      puVar4 = (undefined4 *)*puVar2;
+      puVar5 = puVar2;
+    }
+    else {
+      puVar4 = (undefined4 *)puVar2[2];
+    }
+    puVar2 = puVar4;
+    cVar1 = *(char *)((int)puVar4 + 0x2d);
+  }
+  return puVar5;
+}
+
+

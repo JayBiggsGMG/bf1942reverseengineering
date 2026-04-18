@@ -1,0 +1,110 @@
+// Function: FUN_006ce660
+// Address: 006ce660
+
+
+undefined4 FUN_006ce660(undefined4 param_1)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = 0xffffffff;
+  switch(param_1) {
+  case 0:
+    return 7;
+  case 1:
+    return 8;
+  case 2:
+    return 9;
+  case 3:
+    return 10;
+  case 4:
+    return 0xb;
+  case 5:
+    return 0xc;
+  case 6:
+    return 0xd;
+  case 7:
+    return 0xe;
+  case 8:
+    return 0xf;
+  case 9:
+    return 0x10;
+  case 10:
+    return 0x11;
+  case 0xb:
+    return 0x12;
+  case 0xc:
+    return 0x13;
+  case 0xd:
+    return 0x14;
+  case 0xe:
+    return 0x15;
+  case 0xf:
+    return 0x38;
+  case 0x10:
+    return 0x1f;
+  case 0x11:
+    return 0x20;
+  case 0x12:
+    return 0x21;
+  case 0x13:
+    return 0x22;
+  case 0x14:
+    return 0x23;
+  case 0x15:
+    return 0x24;
+  case 0x16:
+    return 0x27;
+  case 0x17:
+    return 0x28;
+  case 0x18:
+    return 0x29;
+  case 0x19:
+    return 0x2a;
+  case 0x1a:
+    return 0x2b;
+  case 0x1b:
+    return 0x2c;
+  case 0x1c:
+    return 0x36;
+  case 0x1d:
+    return 0x2d;
+  case 0x1e:
+    return 0x2e;
+  case 0x1f:
+    return 0x2f;
+  case 0x20:
+    return 0x30;
+  case 0x21:
+    return 0x31;
+  case 0x22:
+    return 0x32;
+  case 0x23:
+    return 0x33;
+  case 0x24:
+    return 0x34;
+  case 0x25:
+    return 0x35;
+  case 0x26:
+    return 0x39;
+  case 0x27:
+    return 0x3a;
+  case 0x28:
+    return 0x3b;
+  case 0x29:
+    return 0x3c;
+  case 0x2a:
+    return 0x3d;
+  case 0x2b:
+    return 0x3e;
+  case 0x2c:
+    return 0x3f;
+  case 0x2d:
+    return 0x40;
+  case 0x2e:
+    uVar1 = 0x41;
+  }
+  return uVar1;
+}
+
+

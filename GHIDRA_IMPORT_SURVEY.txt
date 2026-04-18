@@ -1,0 +1,130 @@
+Battlefield 1942 Ghidra Import Survey (Initial)
+Generated: 2026-04-15
+Target: F:\Battlefield 1942\BF1942.exe
+Project: F:\Battlefield 1942\tools\ghidra_projects\BF1942Auto
+
+==================================================
+1) MAJOR EXTERNAL LIBRARIES
+==================================================
+
+Core/runtime:
+- KERNEL32.DLL
+- USER32.DLL
+- MSVCR70.DLL
+
+Graphics/Input/Audio:
+- D3D8.DLL
+- DINPUT8.DLL
+- DSOUND.DLL
+
+Timing/Multimedia:
+- WINMM.DLL
+
+Other notable:
+- WSOCK32.DLL
+- GDI32.DLL
+- ADVAPI32.DLL
+- IMM32.DLL
+- OLE32.DLL
+- BINKW32.DLL
+
+==================================================
+2) MAJOR WINDOWS API IMPORTS BY ROLE
+==================================================
+
+Input/window-message related:
+- USER32.DLL!GetAsyncKeyState
+- USER32.DLL!GetKeyboardState
+- USER32.DLL!GetKeyboardLayout
+- USER32.DLL!PeekMessageA
+- USER32.DLL!TranslateMessage
+- USER32.DLL!DispatchMessageA
+- USER32.DLL!ShowCursor
+
+DirectX-related:
+- D3D8.DLL!Direct3DCreate8
+- DINPUT8.DLL!DirectInput8Create
+- DSOUND.DLL!DirectSoundCreate8
+
+Timing/frame-related:
+- KERNEL32.DLL!QueryPerformanceCounter
+- KERNEL32.DLL!QueryPerformanceFrequency
+- KERNEL32.DLL!Sleep
+- KERNEL32.DLL!GetTickCount
+- WINMM.DLL!timeGetTime
+- WINMM.DLL!timeSetEvent
+- WINMM.DLL!timeKillEvent
+
+Memory/runtime related (CRT-heavy):
+- MSVCR70.DLL!malloc
+- MSVCR70.DLL!free
+- MSVCR70.DLL!realloc
+- Plus many parse/string/math runtime calls (sprintf, sscanf, atoi, etc.)
+
+==================================================
+3) DIRECTX + INPUT IMPORT REFERENCE LOCATIONS
+==================================================
+
+DirectX init imports and callsites:
+- D3D8.DLL!Direct3DCreate8
+  - 0081F9B8 -> Direct3DCreate8@0081F9B8
+- DINPUT8.DLL!DirectInput8Create
+  - 00805180 -> DirectInput8Create@00805180
+- DSOUND.DLL!DirectSoundCreate8
+  - 0080517A -> DirectSoundCreate8@0080517A
+
+Input/message imports and callsites:
+- USER32.DLL!PeekMessageA
+  - 00444696 -> FUN_00444670@00444670
+  - 0044472C -> FUN_00444670@00444670
+- USER32.DLL!TranslateMessage
+  - 00444716 -> FUN_00444670@00444670
+- USER32.DLL!DispatchMessageA
+  - 0044471D -> FUN_00444670@00444670
+- USER32.DLL!GetAsyncKeyState
+  - 00443F90 -> FUN_00443F80@00443F80
+- USER32.DLL!GetKeyboardLayout
+  - 0066F80A -> FUN_0066F7F0@0066F7F0
+- USER32.DLL!GetKeyboardState
+  - 0066F81A -> FUN_0066F7F0@0066F7F0
+
+Timing-related callsite examples:
+- KERNEL32.DLL!QueryPerformanceCounter
+  - 0060F9C4, 0060F8AA -> FUN_0060F7D0
+  - 0060E93E, 0060E982 -> FUN_0060E920
+  - 0060D4D6, 0060D621 -> FUN_0060D4C0
+  - 00736CB9 -> FUN_00736C70
+  - 00581945 -> FUN_00581940
+- KERNEL32.DLL!QueryPerformanceFrequency
+  - 0060F8B4 -> FUN_0060F7D0
+  - 0060ECB0 -> FUN_0060EC00
+  - 0060FEE6 -> FUN_0060FE90
+  - 00738F1D -> FUN_00738CF0
+  - 00582140 -> FUN_00581F90
+- WINMM.DLL!timeGetTime
+  - 00581D98 -> FUN_00581D90
+  - 00581FB8 -> FUN_00581F90
+
+==================================================
+4) SMALL SUBSET OF PROMISING ENTRY POINTS FOR OBSERVATION
+==================================================
+
+- FUN_00444670  (message-pump style: PeekMessageA/TranslateMessage/DispatchMessageA)
+- FUN_00443F80  (GetAsyncKeyState usage)
+- FUN_0066F7F0  (GetKeyboardState/GetKeyboardLayout usage)
+- FUN_0060F7D0  (high-frequency timing via QueryPerformanceCounter/Frequency)
+- FUN_0060D4C0  (timing-related)
+- FUN_0060E920  (timing-related)
+- FUN_00581F90  (mixed timeGetTime + QueryPerformanceFrequency)
+
+==================================================
+5) SCOPE NOTE
+==================================================
+
+- This is an initial import and reference survey only.
+- No full system reconstruction performed.
+- No behavior modification attempted.
+
+Raw supporting reports:
+- F:\Battlefield 1942\tools\ghidra_import_survey.txt
+- F:\Battlefield 1942\tools\ghidra_import_refs_focus.txt

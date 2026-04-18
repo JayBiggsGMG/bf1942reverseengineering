@@ -1,0 +1,16 @@
+// Function: FUN_007e6430
+// Address: 007e6430
+
+
+undefined4 * __thiscall FUN_007e6430(undefined4 *param_1,byte param_2)
+
+{
+  *param_1 = &PTR_FUN_00941b78;
+  FUN_007ec560();
+  if ((param_2 & 1) != 0) {
+    thunk_FUN_0045bb60(param_1);
+  }
+  return param_1;
+}
+
+

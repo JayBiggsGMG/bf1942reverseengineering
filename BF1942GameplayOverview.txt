@@ -1,0 +1,180 @@
+Here is a consolidated, functionality-focused technical overview of Battlefield 1942, written as a single reference-style document.
+
+---
+
+Battlefield 1942 is a large-scale, server-based combined arms FPS built around a capture-point and ticket depletion system. The entire game is structured around the interaction of four core systems: infantry classes, vehicle entities, capture zones, and a reinforcement (ticket) economy. Everything else in the game supports or modifies those systems through map scripting and entity rules.
+
+The match is always two opposing teams (Axis vs Allies) on a large terrain map. Each map defines its own factions, vehicles, spawns, capture zones, and reinforcement rules through scripting rather than a fully dynamic runtime system. This means gameplay behavior is largely “data-driven” at the map level rather than hardcoded per mode.
+
+---
+
+### Match Structure and Server Rules
+
+A standard multiplayer server supports up to 64 players, typically 32 per side. The server is authoritative, meaning it determines final truth for movement, hits, vehicle state, capture progress, and ticket changes. Clients predict movement locally for responsiveness but are periodically corrected by the server.
+
+Each match runs on a ticket system. Each team starts with a fixed number of tickets, and the match ends when a team’s tickets reach zero or becomes functionally unable to spawn due to map control.
+
+Tickets decrease primarily in two ways: player deaths and control-point disadvantage depending on map configuration. Some maps apply a constant bleed based on control imbalance, while others only deduct on death.
+
+---
+
+### Spawn System and Player Entry
+
+Players spawn from selectable spawn points defined by the map. These include main bases, captured control points, and occasionally vehicle spawn nodes if seats are available.
+
+A spawn point is only valid if it is:
+
+* Controlled by the player’s team
+* Active according to map logic
+* Not temporarily disabled by combat or scripting conditions
+
+The system evaluates available spawn locations and presents them or auto-selects based on server configuration.
+
+Respawning is instantaneous from a logic perspective but subject to ticket availability. If tickets reach zero, respawning ceases entirely.
+
+---
+
+### Capture Point System
+
+Capture points are spatial zones with state-based ownership logic. Each point exists in one of three states: Axis controlled, Allied controlled, or contested.
+
+Capture is determined by player presence within a radius. The system evaluates both teams’ player counts inside the zone and applies capture progress toward the majority side. If both sides are present, progress pauses or shifts depending on numerical advantage.
+
+When a point is captured, it can immediately affect:
+
+* Spawn availability
+* Vehicle spawns tied to that point
+* Ticket bleed rate (on some maps)
+* Tactical map control (forward positions unlock deeper spawns)
+
+Capture points effectively act as both spawn controllers and economic modifiers for the ticket system.
+
+---
+
+### Infantry Class System
+
+Infantry is divided into fixed roles. Each class has a predefined weapon and utility loadout that cannot be modified.
+
+Scout class uses long-range bolt-action rifles and provides reconnaissance via binocular spotting. Spotting marks enemy positions on the team’s minimap for a limited duration.
+
+Assault class provides automatic weapons and grenades for direct infantry combat.
+
+Medic class uses SMGs and deploys healing kits that restore health over time within a radius. Medics cannot revive dead players; healing only affects living players.
+
+Engineer class repairs vehicles using a repair tool and places mines or explosives. Mines are proximity-triggered and persist until detonation or removal.
+
+Anti-tank class specializes in rocket or explosive weapons designed to damage armored vehicles, with slow reload and projectile travel time.
+
+Classes are symmetrical in function across factions but differ in weapons depending on the map’s assigned army.
+
+---
+
+### Vehicle System and Multi-Crew Functionality
+
+Vehicles are central to gameplay and are implemented as entity objects with seat-based control systems.
+
+Most vehicles support multiple occupants, but each seat has strict functional roles.
+
+Tanks typically contain a driver/gunner seat controlling movement and main cannon, plus optional secondary gunner or commander positions depending on the vehicle model. Only designated seats control movement; other seats operate independent weapons if present.
+
+Transport vehicles support multiple passengers who usually cannot fire weapons unless mounted guns exist.
+
+Aircraft are divided into fighters and bombers. Fighters are single-seat only. Bombers support multiple crew positions such as pilot, bomb aimer, and defensive gunners. Each seat has isolated control over specific weapon systems.
+
+Ships support multiple players simultaneously across helm control, turret stations, anti-aircraft guns, and sometimes repair or secondary systems. These are fully independent weapon stations distributed across the vessel.
+
+Vehicle control is partitioned so that movement input is only accepted from specific seats while weapon systems operate independently per seat. The vehicle itself is a single physics entity updated by server authority.
+
+Damage is applied to a shared vehicle health pool rather than fully modular destruction. Some systems can be disabled at damage thresholds, but full component breakoff is not present in the base game.
+
+---
+
+### Vehicle Physics and Handling
+
+Vehicles use simplified physics systems. Ground vehicles simulate movement, rotation, and collision in a relatively lightweight model without modern suspension detail.
+
+Aircraft use an arcade flight model where forward thrust is constant and lift is controlled primarily through pitch adjustment rather than full aerodynamic simulation. There is no realistic stall modeling. Bomb release is implemented as a timed projectile drop with gravity influence.
+
+Sea vehicles operate on simplified buoyancy and directional movement systems with turret rotation handled independently.
+
+---
+
+### Combat and Weapon Systems
+
+Weapons are largely hitscan or fast projectile-based with simplified hit detection. Recoil is implemented as spread increase rather than full physical weapon kick.
+
+Damage is calculated server-side using hit location and weapon type. Headshots typically deal higher damage but hitbox granularity is limited compared to modern FPS systems.
+
+Reloading is timer-based per weapon with no magazine customization or attachments.
+
+---
+
+### Medic, Engineer, and Support Systems
+
+Medics deploy healing stations that continuously restore health to nearby allies. Healing is area-based and requires proximity. No revival mechanic exists.
+
+Engineers repair vehicles by applying continuous repair interaction within close range. They can also deploy mines that trigger on enemy vehicles only.
+
+Anti-tank weapons use projectile physics with travel time and limited splash effects.
+
+Scouts use binoculars to apply temporary enemy markers on the team interface, functioning as a time-limited information overlay rather than persistent tracking.
+
+---
+
+### Artillery and Indirect Systems
+
+Some maps include artillery systems that convert map coordinates into projectile spawns. Spotting systems or player input designate target areas, and shells are spawned with ballistic trajectories and delayed impact.
+
+This system effectively converts spatial input into timed projectile events on the server.
+
+---
+
+### Map and World System
+
+Maps are not static environments but scripted gameplay containers. Each map defines:
+
+* Spawn points and conditions
+* Vehicle spawn queues and timers
+* Capture zones and ownership rules
+* Ticket rules and bleed behavior
+* Faction assignments and equipment sets
+* Environmental triggers such as bridges, locked areas, or destructible objects
+
+Maps behave like rule graphs controlling entity behavior rather than passive levels.
+
+---
+
+### Vehicle Spawning Logic
+
+Vehicles are spawned via timed queues or capture point ownership triggers. Most vehicles exist as limited global instances per team or per map region.
+
+When destroyed, a vehicle triggers a respawn timer before reappearing at its defined spawn location. Some vehicles are permanently tied to specific control points and only become available when that point is held.
+
+---
+
+### Networking Model
+
+The game uses a client-server architecture where the server maintains authoritative state. Clients send input commands, and the server resolves movement, combat, and object interactions.
+
+Clients predict movement locally to maintain responsiveness, especially for vehicles, but periodically receive correction packets from the server.
+
+All critical systems (tickets, capture points, damage, spawns) are server-controlled.
+
+---
+
+### Core Functional Summary
+
+At a system level, Battlefield 1942 operates as a networked simulation built on:
+
+* Entity-based world simulation (players, vehicles, projectiles, zones)
+* Seat-based multi-entity vehicle control
+* Tick-driven capture point evaluation
+* Server-authoritative state reconciliation with client prediction
+* Map-scripted rule systems defining nearly all gameplay behavior
+* Ticket-based reinforcement economy tied directly to map control
+
+The gameplay experience emerges from interactions between these systems rather than from complex individual mechanics.
+
+---
+
+If you want next-level reverse engineering detail, I can break this into things like likely entity class structures, update loops, or how packet-level replication probably maps to vehicles, capture points, and player state.
