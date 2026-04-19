@@ -14,6 +14,91 @@
       "profile": "damage_processor_conquest",
       "confidence": "high",
       "description": "Primary health subtraction logic (*(float*)(ent + 0xC0) -= damage)."
+    },
+    "0053b950": {
+      "profile": "projectile_spawn_initializer",
+      "confidence": "high",
+      "description": "Constructs client projectile list entries and stores count in param_1+0x210."
+    },
+    "0053c810": {
+      "profile": "projectile_handler_init",
+      "confidence": "high",
+      "description": "Initializes projectile handler state and invokes projectile spawn setup."
+    },
+    "00539b80": {
+      "profile": "projectile_process_loop",
+      "confidence": "high",
+      "description": "Iterates active projectile handles from param_1+0x204 using count param_1+0x210."
+    },
+    "00539c00": {
+      "profile": "projectile_activation_loop",
+      "confidence": "high",
+      "description": "Processes stored projectiles and activates each via FUN_005427b0."
+    },
+    "00541f50": {
+      "profile": "projectile_object_activate",
+      "confidence": "high",
+      "description": "Finalizes projectile object activation and triggers engine-side projectile effect callbacks."
+    },
+    "00542500": {
+      "profile": "projectile_effect_dispatch",
+      "confidence": "high",
+      "description": "Uses projectile position and state to dispatch effect/update work to the engine."
+    },
+    "00461260": {
+      "profile": "client_rect_reader",
+      "confidence": "high",
+      "description": "Reads client rect from renderer state at param_1 + 0x18."
+    },
+    "0063f000": {
+      "profile": "d3d_initialization_logger",
+      "confidence": "high",
+      "description": "Direct3D initialization function that logs backbuffer width and height."
+    },
+    "0063e9e0": {
+      "profile": "render_object_creator",
+      "confidence": "high",
+      "description": "Consumes screen dimensions for render object creation."
+    },
+    "00672040": {
+      "profile": "render_object_factory",
+      "confidence": "high",
+      "description": "Creates render objects with width and height parameters."
+    },
+    "00693b30": {
+      "profile": "buffer_size_computer",
+      "confidence": "high",
+      "description": "Stores width/height and computes buffer size using screen dimensions."
+    },
+    "004611d0": {
+      "profile": "text_rendering_dispatcher",
+      "confidence": "high",
+      "description": "Handles text rendering with pixel offsets or float callbacks for coordinate transformation."
+    },
+    "004650d0": {
+      "profile": "hdc_setup_for_text",
+      "confidence": "high",
+      "description": "Sets up HDC (device context) for text drawing operations."
+    },
+    "006819a0": {
+      "profile": "aspect_ratio_computer",
+      "confidence": "high",
+      "description": "Computes aspect ratios from display dimensions and stores in renderer state, but ratios not used for UI scaling."
+    },
+    "00459400": {
+      "profile": "debug_text_renderer",
+      "confidence": "high",
+      "description": "Renders debug stats with hardcoded pixel coordinates (e.g., x=100, y=355), no scaling applied."
+    },
+    "00461400": {
+      "profile": "message_text_renderer",
+      "confidence": "high",
+      "description": "Renders chat/messages with hardcoded x positions (0 or 680), calculated y positions."
+    },
+    "00461e50": {
+      "profile": "network_stats_renderer",
+      "confidence": "high",
+      "description": "Renders network statistics with hardcoded pixel coordinates, no resolution scaling."
     }
   },
   "confirmed_addresses": {
@@ -39,6 +124,12 @@
     "004b6450": "FUN_004b6450",
     "004b2ef0": "FUN_004b2ef0",
     "0053cdb0": "WeaponFire_Core",
+    "0053c810": "ProjectileHandler_Init",
+    "0053b950": "ProjectileSpawn_Core",
+    "00539b80": "ProjectileProcess_Loop",
+    "00539c00": "ProjectileActivate_Loop",
+    "00541f50": "Projectile_ObjectActivate",
+    "00542500": "Projectile_EffectDispatch",
     "009582a8": "Recoil_RandomLookUpTable",
     "004baab0": "MaterialManager_Logger",
     "008dcd10": "ClassID_Soldier",

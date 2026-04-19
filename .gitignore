@@ -14,6 +14,7 @@ unins/
 # Tools and Large Binaries
 tools/ghidra_12.0.4_PUBLIC/
 tools/ghidra_12.0.4_PUBLIC_20260303.zip
+BF1942-Extraction-Readout-Scripts-main/
 
 # Runtime Dependencies and Executables
 bfcprt.dll

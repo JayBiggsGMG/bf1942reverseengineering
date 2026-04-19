@@ -18,6 +18,18 @@
 - **Weapon Firing Pipeline:**
   1. `0053CDB0` (WeaponFire_Core): Spawns projectile via Object Factory (`*0095F8D4 + 0x48`).
   2. `00541F50` (Projectile Init): Assigns initial velocity/state.
+- **Client Projectile Subsystem:**
+  - `0053C810` (ProjectileHandler_Init): Initializes client projectile handler state and invokes projectile spawn setup.
+  - `0053B950` (ProjectileSpawn_Core): Builds client projectile list entries, stores projectile handles at `param_1 + 0x204`, and writes active count to `param_1 + 0x210`.
+  - `00539B80` (ProjectileProcess_Loop): Iterates active projectile handles using the count at `param_1 + 0x210` and dispatches each handle through engine callback `*DAT_0095F8D4 + 0x54`.
+  - `00539C00` (ProjectileActivate_Loop): Iterates stored projectiles and calls `FUN_005427B0` for each one.
+  - `00541F50` (Projectile Object Activate): Sets projectile activation flags and triggers engine-side projectile effect callbacks.
+  - `00542500` (Projectile Effect Dispatch): Uses projectile position from the object vtable method `0x34` and emits a projectile effect/update call via engine callback `*DAT_0095F8D4 + 0x38`.
+  - Projectile storage fields confirmed:
+    - `param_1 + 0x204`: projectile object handle array
+    - `param_1 + 0x210`: active projectile count
+    - `param_1 + 0x214`: current projectile list index / cyclic iterator
+    - `param_1 + 0x218`: previous index or backup index used during projectile cycling
   [LINK PENDING]: Projectile collision detection -> `EngineInterface + 2C` push.
 - **Material Management:** `004baab0` manages material interaction lookups (multipliers for damage, friction, resistance).
 - **Subsystem Initialization:**
@@ -66,6 +78,25 @@ Direct call edges confirmed through decompiled function analysis (no inference):
 - **Entry Point:** FUN_004b6cb0 has no direct callers found in decompiled_functions/*.c. This represents the boundary of the observable decompiled dataset.
 - **Implication:** FUN_004b6cb0 is invoked through either indirect dispatch, external non-decompiled code, or assembly-level mechanisms outside the current analysis scope.
 
-## [GLOBAL STATE]
-- **DAT_0097d76c**: Global pointer used as vtable root (accessed via offsets like `+ 0x14`, `+ 0x20`, `+ 0x2c`, `+ 0x50`). Used by 20+ functions for vtable dispatch. No assignment location found in decompiled functions.
-- **FUN_004b3260 State Source**: Mode determination comes from `*(int *)(param_1 + 0x58)` (parameter-based mode storage).
+## [CONFIRMED] UI Scaling and Coordinate Transformation
+- **Global UI State Structures:**
+  - Screen width stored at renderer state + 0x2f (param_1[0x2f])
+  - Screen height stored at renderer state + 0x30 (param_1[0x30])
+  - Client rect stored at renderer state + 0x18
+  - Render object width at param_1 + 0x38
+  - Render object height at param_1 + 0x3c
+- **Key Functions:**
+  - `FUN_00461260`: Reads client rect from renderer state
+  - `FUN_0063f000`: Direct3D initialization, logs backbuffer width/height
+  - `FUN_0063e9e0`: Consumes screen dimensions for render object creation
+  - `FUN_00672040`: Creates render objects with width/height parameters
+  - `FUN_00693b30`: Stores width/height, computes buffer size (e.g., (uVar2 >> 3) * width * height)
+  - `FUN_004611d0`: Text rendering with pixel offsets or float callbacks for coordinate transformation
+  - `FUN_004650d0`: Sets up HDC for text drawing
+  - `FUN_006819a0`: Computes aspect ratios from display dimensions (e.g., ratios from param_1[0x30])
+- **Aspect Ratio Computations:** In `FUN_006819a0`, aspect ratios are computed and stored in renderer state (param_1[0x31], param_1[0x33], param_1[0x34]) but not used for UI coordinate transformation.
+- **UI Coordinate Calculation Path:**
+  - UI state: Hardcoded pixel coordinates (e.g., x=100, y=355 in debug text rendering)
+  - Coordinate calculation: No scaling or transformation applied; positions remain fixed in pixels
+  - Draw call: Direct rendering with fixed coordinates (e.g., TextOutA with hardcoded x/y)
+- **Resolution Handling Issue:** UI elements are designed for fixed resolution (likely 800x600 or 4:3 aspect ratio) with no dynamic scaling. Aspect ratios are computed for 3D rendering but bypassed for UI, resulting in non-scaling HUD elements on different resolutions.
