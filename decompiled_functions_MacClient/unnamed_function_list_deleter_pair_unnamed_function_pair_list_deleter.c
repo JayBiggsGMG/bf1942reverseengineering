@@ -1,0 +1,26 @@
+/*
+ * Program: Battlefield 1942
+ * Function: std::__list_deleter<std::pair<int,int>,std::allocator<std::pair<int,int>>>::__list_deleter
+ * Entry: 00858018
+ * Naming: semantic
+ */
+
+
+/* std::__list_deleter<std::pair<int, int>, std::allocator<std::pair<int, int> > >::__list_deleter()
+    */
+
+void __thiscall
+std::__list_deleter<std::pair<int,int>,std::allocator<std::pair<int,int>>>::__list_deleter
+          (__list_deleter<std::pair<int,int>,std::allocator<std::pair<int,int>>> *this)
+
+{
+  __list_deleter<std::pair<int,int>,std::allocator<std::pair<int,int>>> *p_Var1;
+  
+  *(undefined4 *)this = 0;
+  p_Var1 = this + 4;
+  *(__list_deleter<std::pair<int,int>,std::allocator<std::pair<int,int>>> **)(this + 8) = p_Var1;
+  *(__list_deleter<std::pair<int,int>,std::allocator<std::pair<int,int>>> **)p_Var1 = p_Var1;
+  return;
+}
+
+

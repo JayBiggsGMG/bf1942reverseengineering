@@ -2,6 +2,13 @@
 
 This document outlines stable points of interception organized by their modding utility.
 
+Decompiler reference note:
+All available Battlefield 1942 decompiled functions in this workspace are rooted in these four folders and should be searched first when validating hook targets:
+- decompiled_functions_bf1942exeWinPC
+- decompiled_functions_bf42linuxServer
+- decompiled_functions_bf1942Debugger
+- decompiled_functions_MacClient
+
 ## [CONFIRMED] Top-Level Flow Hooks
 - **Frame Start / Timing Ingress**: `0060F7D0`. Useful for ticking custom logic once per frame.
 - **Engine Root Update**: `*EngineInterface_RootPtr + 0x18`. Primary high-level subsystem update call.

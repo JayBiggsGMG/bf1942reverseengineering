@@ -1,0 +1,41 @@
+/*
+ * Program: Battlefield 1942
+ * Function: dice::ref2::world::AnimatedBundle::~AnimatedBundle
+ * Entry: 000c5040
+ * Naming: semantic
+ */
+
+
+/* dice::ref2::world::AnimatedBundle::~AnimatedBundle() */
+
+void __thiscall dice::ref2::world::AnimatedBundle::~AnimatedBundle(AnimatedBundle *this)
+
+{
+  Skeleton *this_00;
+  AnimationStateMachineInstance *this_01;
+  
+  *(undefined ***)this = &PTR_addRef_008fb720;
+  *(undefined ***)(this + 0x6c) = &PTR_addRef_008fb7e0;
+  *(undefined ***)(this + 0x10c) = &PTR_addRef_008fb838;
+  this_00 = *(Skeleton **)(this + 0x11c);
+  if (this_00 != (Skeleton *)0x0) {
+    anim::Skeleton::~Skeleton(this_00);
+    (**(code **)(*anim::Skeleton::m_skeletonMemoryPool + 0x10))
+              (anim::Skeleton::m_skeletonMemoryPool,this_00);
+  }
+  this_01 = *(AnimationStateMachineInstance **)(this + 0x114);
+  if (this_01 != (AnimationStateMachineInstance *)0x0) {
+    anim::AnimationStateMachineInstance::~AnimationStateMachineInstance(this_01);
+    operator_delete(this_01);
+  }
+  std::
+  __vec_deleter<dice::ref2::world::internalAnimatedBundle::ChildToSkeleton,std::allocator<dice::ref2::world::internalAnimatedBundle::ChildToSkeleton>>
+  ::~__vec_deleter((__vec_deleter<dice::ref2::world::internalAnimatedBundle::ChildToSkeleton,std::allocator<dice::ref2::world::internalAnimatedBundle::ChildToSkeleton>>
+                    *)(this + 0x120));
+  *(undefined ***)this = &PTR_addRef_009092e8;
+  *(undefined ***)(this + 0x6c) = &PTR_addRef_009093a8;
+  SimpleObject::~SimpleObject((SimpleObject *)this);
+  return;
+}
+
+

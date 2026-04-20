@@ -1,0 +1,20 @@
+/*
+ * Program: Battlefield 1942
+ * Function: dice::meme::AnyKeyEvent::kill
+ * Entry: 008c0588
+ * Naming: semantic
+ */
+
+
+/* dice::meme::AnyKeyEvent::kill() */
+
+void __thiscall dice::meme::AnyKeyEvent::kill(AnyKeyEvent *this)
+
+{
+  if (this != (AnyKeyEvent *)0x0) {
+    (**(code **)(*(int *)this + 4))();
+  }
+  return;
+}
+
+

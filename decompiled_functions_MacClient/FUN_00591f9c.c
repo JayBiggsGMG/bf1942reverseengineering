@@ -1,0 +1,15 @@
+/*
+ * Program: Battlefield 1942
+ * Function: FUN_00591f9c
+ * Entry: 00591f9c
+ * Naming: address-based
+ */
+
+
+ulonglong FUN_00591f9c(void)
+
+{
+  return ((-(ulonglong)dice::bf::setup | (ulonglong)dice::bf::setup) << 0x20) >> 0x3f;
+}
+
+

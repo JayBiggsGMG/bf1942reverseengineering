@@ -1,0 +1,17 @@
+/*
+ * Program: Battlefield 1942
+ * Function: __ZN4dice4ref24geom25@unnamed@Module_Geom_cpp@15ConsoleClass232D1Ev
+ * Entry: 0033abe4
+ * Naming: semantic
+ */
+
+
+void __ZN4dice4ref24geom25_unnamed_Module_Geom_cpp_15ConsoleClass232D1Ev(undefined4 *param_1)
+
+{
+  *param_1 = &PTR___ZN4dice4ref24geom25_unnamed_Module_Geom_cpp_15ConsoleClass232D1Ev_00921b10;
+  *param_1 = &PTR__ConsoleObject_00967348;
+  return;
+}
+
+

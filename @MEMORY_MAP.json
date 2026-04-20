@@ -140,6 +140,13 @@
     "007A": "Physics_Collision_Cluster",
     "0047/0048": "Network_Allocation_Cluster"
   },
+  "decompiled_function_roots": {
+    "note": "All currently available Battlefield 1942 decompiled function corpora in this workspace are located in these four root folders and should be checked first during reverse engineering.",
+    "windows_pc_client": "decompiled_functions_bf1942exeWinPC",
+    "linux_dedicated_server": "decompiled_functions_bf42linuxServer",
+    "windows_debugger_build": "decompiled_functions_bf1942Debugger",
+    "mac_client": "decompiled_functions_MacClient"
+  },
   "linux_server_export_runs": [
     {
       "date": "2026-04-19",

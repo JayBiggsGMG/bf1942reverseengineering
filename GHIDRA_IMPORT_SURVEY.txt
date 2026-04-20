@@ -3,6 +3,13 @@ Generated: 2026-04-15
 Target: F:\Battlefield 1942\BF1942.exe
 Project: F:\Battlefield 1942\tools\ghidra_projects\BF1942Auto
 
+Decompiler corpus reference:
+- All available Battlefield 1942 decompiled functions for this workspace are stored in these four root folders:
+  - decompiled_functions_bf1942exeWinPC
+  - decompiled_functions_bf42linuxServer
+  - decompiled_functions_bf1942Debugger
+  - decompiled_functions_MacClient
+
 ==================================================
 1) MAJOR EXTERNAL LIBRARIES
 ==================================================

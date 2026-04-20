@@ -1,0 +1,8 @@
+EXPORT SUMMARY
+Program: Battlefield 1942
+OutputDir: F:\Battlefield 1942\decompiled_functions_MacClient
+Total functions detected: 38619
+Total exported: 38619
+Total failed: 5
+Named functions: 33181
+Unnamed functions: 5438

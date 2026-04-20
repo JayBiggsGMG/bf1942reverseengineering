@@ -1,5 +1,13 @@
 # Battlefield 1942 Engine Knowledge Base
 
+## [REFERENCE] Canonical Decompiled Function Corpus Locations
+All currently available Battlefield 1942 decompiled function outputs in this workspace are stored in the four root-level folders listed below. Future reverse engineering work should check these locations first when looking for function bodies, call chains, or subsystem evidence.
+
+- Windows PC client: decompiled_functions_bf1942exeWinPC
+- Linux dedicated server: decompiled_functions_bf42linuxServer
+- Windows debugger build: decompiled_functions_bf1942Debugger
+- Mac client: decompiled_functions_MacClient
+
 ## [CONFIRMED] Engine Architecture
 - **Main Loop:** `FUN_0044abc0` handles the Windows message pump, subsystem timing, and simulation dispatch.
 - **Simulation Root:** `FUN_00738CF0` is the entry point for the world update cycle.

@@ -3,6 +3,14 @@ Created: 2026-04-15
 
 This file is cumulative. New findings are appended with timestamps.
 
+Decompiler corpus reference:
+- All currently available Battlefield 1942 decompiled function bodies in this workspace are located in the four root folders below.
+- Check these first for future reverse engineering work:
+  - decompiled_functions_bf1942exeWinPC
+  - decompiled_functions_bf42linuxServer
+  - decompiled_functions_bf1942Debugger
+  - decompiled_functions_MacClient
+
 ==================================================
 Baseline Model (from prior analysis)
 ==================================================

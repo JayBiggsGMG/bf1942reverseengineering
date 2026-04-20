@@ -1,5 +1,12 @@
 # Battlefield 1942 Runtime Behavior Map
 
+## [REFERENCE] Decompiled Function Lookup Locations
+For any runtime investigation that needs decompiled code, the canonical Battlefield 1942 function corpora for this workspace are in these four root folders:
+- decompiled_functions_bf1942exeWinPC
+- decompiled_functions_bf42linuxServer
+- decompiled_functions_bf1942Debugger
+- decompiled_functions_MacClient
+
 ## [CONFIRMED] Execution Pipeline
 1. **Frame Entry:** `FUN_0044abc0` (Windows Pump -> Timing -> Update).
 2. **Simulation Update:** `SimUpdate_Root` (`00738CF0`).

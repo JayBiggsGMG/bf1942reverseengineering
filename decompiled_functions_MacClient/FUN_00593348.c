@@ -1,0 +1,22 @@
+/*
+ * Program: Battlefield 1942
+ * Function: FUN_00593348
+ * Entry: 00593348
+ * Naming: address-based
+ */
+
+
+undefined8 FUN_00593348(int param_1)
+
+{
+  int iVar1;
+  
+  if (*(int *)(param_1 + 0x1c) == 1) {
+    iVar1 = **(int **)(param_1 + 0x20);
+    *(undefined1 *)(param_1 + 0xa0) = 0;
+    dice::bf::Setup::goToInterface(dice::bf::setup,iVar1);
+  }
+  return 0;
+}
+
+

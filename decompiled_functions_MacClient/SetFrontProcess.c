@@ -1,0 +1,18 @@
+/*
+ * Program: Battlefield 1942
+ * Function: _SetFrontProcess
+ * Entry: 007ac7f0
+ * Naming: semantic
+ */
+
+
+void _SetFrontProcess(void)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x007ac810. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)PTR_LAB_00950e08)();
+  return;
+}
+
+
