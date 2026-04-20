@@ -1,0 +1,21 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_00aedafa
+ * Entry: 00aedafa
+ * Naming: address-based
+ */
+
+
+void FUN_00aedafa(void)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00aedaff. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            ((basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             &DAT_00d0e71c);
+  return;
+}
+
+

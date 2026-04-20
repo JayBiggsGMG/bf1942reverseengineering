@@ -1,0 +1,18 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_004a9194
+ * Entry: 004a9194
+ * Naming: address-based
+ */
+
+
+float10 FUN_004a9194(float param_1,float param_2)
+
+{
+  double dVar1;
+  
+  dVar1 = pow((double)param_1,(double)param_2);
+  return (float10)dVar1;
+}
+
+

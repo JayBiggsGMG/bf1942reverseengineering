@@ -1,0 +1,68 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_004deef7
+ * Entry: 004deef7
+ * Naming: address-based
+ */
+
+
+void FUN_004deef7(int param_1,uint param_2)
+
+{
+  uint uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int in_ECX;
+  
+  uVar1 = FUN_004da252();
+  if (param_2 != 0) {
+    iVar2 = FUN_004da0ca();
+    if (0x1fffffffU - iVar2 < param_2) {
+      FUN_004da4cd();
+    }
+    else {
+      iVar2 = FUN_004da0ca();
+      if (uVar1 < iVar2 + param_2) {
+        if (0x1fffffff - (uVar1 >> 1) < uVar1) {
+          uVar1 = 0;
+        }
+        else {
+          uVar1 = uVar1 + (uVar1 >> 1);
+        }
+        iVar2 = FUN_004da0ca();
+        if (uVar1 < iVar2 + param_2) {
+          iVar2 = FUN_004da0ca();
+          uVar1 = iVar2 + param_2;
+        }
+        iVar2 = thunk_FUN_00494e6c();
+        uVar3 = FUN_004dd335(*(undefined4 *)(in_ECX + 4));
+        FUN_004deb07(uVar3);
+        FUN_004dd335(param_1);
+        iVar4 = FUN_004da0ca();
+        if (*(int *)(in_ECX + 4) != 0) {
+          thunk_FUN_00494f3a();
+        }
+        *(uint *)(in_ECX + 0xc) = uVar1 * 8 + iVar2;
+        *(uint *)(in_ECX + 8) = iVar2 + (param_2 + iVar4) * 8;
+        *(int *)(in_ECX + 4) = iVar2;
+      }
+      else {
+        if ((uint)(*(int *)(in_ECX + 8) - param_1 >> 3) < param_2) {
+          FUN_004dd335(param_1);
+          FUN_004deb07(*(undefined4 *)(in_ECX + 8));
+          *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + param_2 * 8;
+        }
+        else {
+          uVar3 = FUN_004dd335(*(int *)(in_ECX + 8) + param_2 * -8);
+          *(undefined4 *)(in_ECX + 8) = uVar3;
+          FUN_004dbfb3(param_1);
+        }
+        FUN_004db337();
+      }
+    }
+  }
+  return;
+}
+
+

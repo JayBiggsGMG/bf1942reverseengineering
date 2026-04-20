@@ -1,0 +1,31 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_005f3dcd
+ * Entry: 005f3dcd
+ * Naming: address-based
+ */
+
+
+void FUN_005f3dcd(void)
+
+{
+  undefined4 *in_ECX;
+  
+  in_ECX[1] = &PTR_LAB_00af4ff8;
+  *in_ECX = &PTR_LAB_00b5fae4;
+  in_ECX[1] = &PTR_LAB_00b5fad4;
+  in_ECX[2] = 1;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            ((basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             (in_ECX + 3));
+  thunk_FUN_0047b1a5(0);
+  FUN_005f34b9(0);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            ((basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             (in_ECX + 0x12));
+  return;
+}
+
+

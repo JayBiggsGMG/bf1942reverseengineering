@@ -1,0 +1,134 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_005d6a65
+ * Entry: 005d6a65
+ * Naming: address-based
+ */
+
+
+void FUN_005d6a65(int param_1,undefined4 param_2,char param_3)
+
+{
+  undefined4 *puVar1;
+  uint uVar2;
+  undefined1 uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  int iVar7;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *pbVar8;
+  int in_ECX;
+  uint uVar9;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_5c [28];
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_40 [28];
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_24 [16];
+  undefined1 local_14 [12];
+  uint local_8;
+  
+  uVar4 = FUN_00603842();
+  uVar9 = 0;
+  *(undefined4 *)(in_ECX + 0x30) = uVar4;
+  local_8 = 0;
+  if (*(char *)(in_ECX + 0x1d) != '\0') {
+    *(undefined1 *)(in_ECX + 0x1d) = 0;
+    param_3 = '\x01';
+  }
+  iVar5 = (**(code **)(**(int **)(in_ECX + 8) + 0x20))();
+  if (iVar5 == 3) {
+    param_3 = '\x01';
+  }
+  if (param_3 != '\0') {
+    *(undefined4 *)(in_ECX + 0x24) = 0;
+  }
+  if (*(int *)(in_ECX + 0x24) == 0) {
+    *(undefined4 *)(in_ECX + 0x28) = 0;
+    *(undefined4 *)(in_ECX + 0x2c) = 0;
+    *(undefined4 *)(in_ECX + 0x24) = 1;
+  }
+  else {
+    if (*(int *)(in_ECX + 0x24) == 0x10) {
+      *(uint *)(in_ECX + 0x2c) = *(int *)(in_ECX + 0x2c) + 1U & 0xf;
+      *(undefined4 *)(in_ECX + 0x24) = 0xf;
+    }
+    uVar2 = *(uint *)(in_ECX + 0x28);
+    uVar9 = uVar2 + 1 & 0xf;
+    *(int *)(in_ECX + 0x24) = *(int *)(in_ECX + 0x24) + 1;
+    *(uint *)(in_ECX + 0x28) = uVar9;
+    if (uVar2 != uVar9) {
+      memcpy((void *)(uVar9 * 0x30 + *(int *)(in_ECX + 0x4c)),
+             (void *)(uVar2 * 0x30 + *(int *)(in_ECX + 0x4c)),0x30);
+    }
+  }
+  iVar5 = uVar9 * 0x30;
+  *(undefined4 *)(iVar5 + *(int *)(in_ECX + 0x4c)) = param_2;
+  FUN_006034c9(&local_8,4);
+  if ((local_8 & 1) != 0) {
+    puVar6 = (undefined4 *)FUN_00604840(local_14);
+    puVar1 = (undefined4 *)(*(int *)(in_ECX + 0x4c) + 4 + iVar5);
+    *puVar1 = *puVar6;
+    puVar1[1] = puVar6[1];
+    puVar1[2] = puVar6[2];
+  }
+  if ((local_8 & 2) != 0) {
+    iVar7 = FUN_006039b3(0,0x100);
+    *(int *)(*(int *)(in_ECX + 0x4c) + 0x20 + iVar5) = iVar7 + -1;
+  }
+  if ((local_8 & 4) != 0) {
+    uVar3 = FUN_00603ada();
+    *(undefined1 *)(*(int *)(in_ECX + 0x4c) + 0x28 + iVar5) = uVar3;
+  }
+  if ((local_8 & 8) != 0) {
+    iVar7 = FUN_006039b3(0,8);
+    *(int *)(*(int *)(in_ECX + 0x4c) + 0x2c + iVar5) = iVar7 + -1;
+  }
+  if (*(char *)(param_1 + 0x20) != '\0') {
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40,"");
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+              (local_24,"Engine\\WorldObjTemplNetwork\\KitNetworkable.cpp");
+    iVar7 = FUN_006018db(4,local_24,0xe4,local_40);
+    pbVar8 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             FUN_00601cbf(local_5c,"error reading data");
+    std::operator<<((basic_ostream<char,struct_std::char_traits<char>_> *)(iVar7 + 0x40),pbVar8);
+    FUN_00601a5c();
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_5c);
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+    *(undefined4 *)(param_1 + 0x24) = 0;
+    *(undefined1 *)(param_1 + 0x20) = 0;
+  }
+  iVar7 = FUN_00603842();
+  DAT_00c4ca98 = DAT_00c4ca98 + (iVar7 - *(int *)(in_ECX + 0x30));
+  if (local_8 != 0) {
+    if ((local_8 & 1) != 0) {
+      uVar4 = thunk_FUN_004274dd();
+      thunk_FUN_004a0cb6(uVar4);
+      puVar1 = (undefined4 *)(*(int *)(in_ECX + 0x4c) + 4 + iVar5);
+      FUN_005d0bd3(*puVar1,puVar1[1],puVar1[2]);
+    }
+    if ((local_8 & 2) != 0) {
+      (**(code **)(*(int *)(*(int *)(in_ECX + 0x3c) + 0x11c) + 0x14))
+                (*(undefined4 *)(*(int *)(in_ECX + 0x4c) + 0x20 + iVar5));
+    }
+    if ((local_8 & 4) != 0) {
+      iVar7 = *(int *)(*(int *)(in_ECX + 0x3c) + 0x11c);
+      if (*(char *)(*(int *)(in_ECX + 0x4c) + 0x28 + iVar5) == '\0') {
+        (**(code **)(iVar7 + 0x28))();
+      }
+      else {
+        (**(code **)(iVar7 + 0x24))();
+      }
+    }
+    if ((local_8 & 8) != 0) {
+      (**(code **)(**(int **)(in_ECX + 0x3c) + 0xe0))
+                (*(undefined4 *)(*(int *)(in_ECX + 0x4c) + 0x2c + iVar5));
+    }
+  }
+  return;
+}
+
+

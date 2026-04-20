@@ -1,0 +1,21 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_0042417b
+ * Entry: 0042417b
+ * Naming: address-based
+ */
+
+
+void FUN_0042417b(void)
+
+{
+  undefined1 *in_ECX;
+  undefined1 local_1;
+  
+  local_1 = (undefined1)((uint)in_ECX >> 0x18);
+  *in_ECX = local_1;
+  thunk_FUN_0042329f();
+  return;
+}
+
+

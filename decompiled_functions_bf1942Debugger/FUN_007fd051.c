@@ -1,0 +1,19 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_007fd051
+ * Entry: 007fd051
+ * Naming: address-based
+ */
+
+
+void FUN_007fd051(void)
+
+{
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *in_ECX;
+  
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(in_ECX);
+  return;
+}
+
+

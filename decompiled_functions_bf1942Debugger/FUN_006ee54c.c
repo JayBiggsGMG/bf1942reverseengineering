@@ -1,0 +1,22 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_006ee54c
+ * Entry: 006ee54c
+ * Naming: address-based
+ */
+
+
+void FUN_006ee54c(int param_1)
+
+{
+  int *in_ECX;
+  
+  if ((int *)*in_ECX != (int *)0x0) {
+    (**(code **)(*(int *)*in_ECX + 4))();
+    *in_ECX = 0;
+  }
+  *in_ECX = param_1;
+  return;
+}
+
+

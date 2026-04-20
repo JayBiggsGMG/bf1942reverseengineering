@@ -1,0 +1,45 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_00663d27
+ * Entry: 00663d27
+ * Naming: address-based
+ */
+
+
+void FUN_00663d27(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *in_ECX;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> abStack_24 [20];
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+  
+  in_ECX[2] = DAT_00c56608;
+  in_ECX[3] = "normalmap";
+  *in_ECX = &PTR_FUN_00b6ed98;
+  uStack_c = 0x663d4c;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            ((basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             (in_ECX + 0x29));
+  *(undefined1 *)((int)in_ECX + 0xa1) = 1;
+  in_ECX[1] = 1;
+  uVar1 = DAT_00c5660c;
+  in_ECX[5] = 0;
+  *(undefined1 *)(in_ECX + 0x28) = 0;
+  in_ECX[4] = uVar1;
+  in_ECX[6] = 1;
+  in_ECX[0x13] = "std::string";
+  uStack_10 = 0x663d7d;
+  FUN_0065d3c8();
+  in_ECX[0x14] = "std::string";
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_24,"std::string");
+  uVar1 = thunk_FUN_004300cc();
+  in_ECX[0x1e] = uVar1;
+  return;
+}
+
+

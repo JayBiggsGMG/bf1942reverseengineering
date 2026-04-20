@@ -1,0 +1,97 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_006c8d21
+ * Entry: 006c8d21
+ * Naming: address-based
+ */
+
+
+void FUN_006c8d21(int *param_1,char param_2,int *param_3,undefined4 param_4)
+
+{
+  int *piVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  int in_ECX;
+  int *piVar5;
+  int *piVar6;
+  undefined **local_44 [9];
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_20 [28];
+  
+  if (0x6666664 < *(uint *)(in_ECX + 8)) {
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+              (local_20,"map/set<T> too long");
+    thunk_FUN_004179ae(local_20);
+    local_44[0] = &PTR_LAB_00af412c;
+    std::exception::_Raise((exception *)local_44);
+    local_44[0] = &PTR_LAB_00af412c;
+    thunk_FUN_004179d9();
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_20);
+  }
+  piVar2 = (int *)FUN_006c8890(*(undefined4 *)(in_ECX + 4),param_3,*(undefined4 *)(in_ECX + 4),
+                               param_4,0);
+  *(int *)(in_ECX + 8) = *(int *)(in_ECX + 8) + 1;
+  piVar6 = piVar2;
+  if (param_3 == *(int **)(in_ECX + 4)) {
+    (*(int **)(in_ECX + 4))[1] = (int)piVar2;
+    **(int **)(in_ECX + 4) = (int)piVar2;
+    iVar3 = *(int *)(in_ECX + 4);
+  }
+  else {
+    if (param_2 != '\0') {
+      *param_3 = (int)piVar2;
+      if (param_3 == (int *)**(int **)(in_ECX + 4)) {
+        **(int **)(in_ECX + 4) = (int)piVar2;
+      }
+      goto LAB_006c8e60;
+    }
+    param_3[2] = (int)piVar2;
+    iVar3 = *(int *)(in_ECX + 4);
+    if (param_3 != *(int **)(iVar3 + 8)) goto LAB_006c8e60;
+  }
+  *(int **)(iVar3 + 8) = piVar2;
+LAB_006c8e60:
+  do {
+    while( true ) {
+      piVar4 = piVar6 + 1;
+      if (*(char *)(*piVar4 + 0x34) != '\0') {
+        *(undefined1 *)(*(int *)(*(int *)(in_ECX + 4) + 4) + 0x34) = 1;
+        *param_1 = (int)piVar2;
+        return;
+      }
+      piVar1 = (int *)*piVar4;
+      piVar5 = *(int **)piVar1[1];
+      if (piVar1 != piVar5) break;
+      piVar5 = *(int **)(piVar1[1] + 8);
+      if ((char)piVar5[0xd] == '\0') {
+LAB_006c8de4:
+        *(undefined1 *)(piVar1 + 0xd) = 1;
+        *(undefined1 *)(piVar5 + 0xd) = 1;
+        *(undefined1 *)(*(int *)(*piVar4 + 4) + 0x34) = 0;
+        piVar6 = *(int **)(*piVar4 + 4);
+      }
+      else {
+        if (piVar6 == (int *)piVar1[2]) {
+          FUN_006c7c9c(piVar1);
+          piVar6 = piVar1;
+        }
+        *(undefined1 *)(piVar6[1] + 0x34) = 1;
+        *(undefined1 *)(*(int *)(piVar6[1] + 4) + 0x34) = 0;
+        FUN_006c7d0b(*(undefined4 *)(piVar6[1] + 4));
+      }
+    }
+    if ((char)piVar5[0xd] == '\0') goto LAB_006c8de4;
+    if (piVar6 == (int *)*piVar1) {
+      FUN_006c7d0b(piVar1);
+      piVar6 = piVar1;
+    }
+    *(undefined1 *)(piVar6[1] + 0x34) = 1;
+    *(undefined1 *)(*(int *)(piVar6[1] + 4) + 0x34) = 0;
+    FUN_006c7c9c(*(undefined4 *)(piVar6[1] + 4));
+  } while( true );
+}
+
+

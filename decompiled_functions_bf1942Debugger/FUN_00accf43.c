@@ -1,0 +1,202 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_00accf43
+ * Entry: 00accf43
+ * Naming: address-based
+ */
+
+
+void FUN_00accf43(void)
+
+{
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> abStack_84 [20];
+  undefined4 uStack_70;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> abStack_68 [24];
+  undefined4 uStack_50;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_40 [28];
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_24 [32];
+  
+  uStack_70 = 0xaccf5e;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(abStack_68,"");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIThrottle");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xaccf81;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xaccfa1;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(abStack_68,"");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(abStack_84,"c_PIYaw")
+  ;
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xaccfc4;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xaccfe4;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(abStack_68,"");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIPitch");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd007;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd027;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(abStack_68,"");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIRoll");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd04a;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd06f;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_68,"c_CMPushAndHold");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIAltFire");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd092;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd0b7;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_68,"c_CMNonRepetive");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIMenuSelect1");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd0da;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd0fa;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_68,"c_CMNonRepetive");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIMenuSelect2");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd11d;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd13d;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_68,"c_CMNonRepetive");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIMenuSelect3");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd160;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd180;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_68,"c_CMPushAndHold");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIFire");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd1a3;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd1c3;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_68,"c_CMPushAndHold");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIMouseLook");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd1e6;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd206;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_68,"c_CMNonRepetive");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIMenuSelect4");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd229;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd249;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_68,"c_CMNonRepetive");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIMenuSelect5");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd26c;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_70 = 0xacd28c;
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_68,"c_CMNonRepetive");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (abStack_84,"c_PIMenuSelect6");
+  thunk_FUN_0046fe98();
+  uStack_50 = 0xacd2af;
+  thunk_FUN_0046ff16();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+  uStack_50 = 0xacd2cb;
+  _atexit((_func_4879 *)&LAB_00aee6b7);
+  return;
+}
+
+
