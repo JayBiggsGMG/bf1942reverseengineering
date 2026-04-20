@@ -139,5 +139,42 @@
     "0069/006B": "Config_Parsing_Traffic",
     "007A": "Physics_Collision_Cluster",
     "0047/0048": "Network_Allocation_Cluster"
+  },
+  "linux_server_export_runs": [
+    {
+      "date": "2026-04-19",
+      "target_binary": "BF42_LinuxServer1.61/bf1942_lnxded.dynamic",
+      "export_script": "tools/ghidra_12.0.4_PUBLIC/Ghidra/Features/Base/ghidra_scripts/ExportAllFunctions.java",
+      "output_directory": "decompiled_functions_bf42linuxServer",
+      "summary": {
+        "total_functions_processed": 37783,
+        "successfully_exported": 37511,
+        "skipped_decompile_failed": 5,
+        "failed_to_export": 0
+      },
+      "skipped_decompile_entries": [
+        {
+          "function_name": "__static_initialization_and_destruction_0",
+          "address": "0806a520"
+        },
+        {
+          "function_name": "__static_initialization_and_destruction_0",
+          "address": "081b9d50"
+        },
+        {
+          "function_name": "__static_initialization_and_destruction_0",
+          "address": "081f01c0"
+        },
+        {
+          "function_name": "__static_initialization_and_destruction_0",
+          "address": "082a4080"
+        },
+        {
+          "function_name": "__static_initialization_and_destruction_0",
+          "address": "084a90c0"
+        }
+      ],
+      "failed_export_entries": []
+    }
   }
 }

@@ -100,3 +100,23 @@ Direct call edges confirmed through decompiled function analysis (no inference):
   - Coordinate calculation: No scaling or transformation applied; positions remain fixed in pixels
   - Draw call: Direct rendering with fixed coordinates (e.g., TextOutA with hardcoded x/y)
 - **Resolution Handling Issue:** UI elements are designed for fixed resolution (likely 800x600 or 4:3 aspect ratio) with no dynamic scaling. Aspect ratios are computed for 3D rendering but bypassed for UI, resulting in non-scaling HUD elements on different resolutions.
+
+## [CONFIRMED] Linux Dedicated Server Decompile Export Reference (2026-04-19)
+- **Target Binary:** `BF42_LinuxServer1.61/bf1942_lnxded.dynamic`
+- **Export Script:** `tools/ghidra_12.0.4_PUBLIC/Ghidra/Features/Base/ghidra_scripts/ExportAllFunctions.java`
+- **Output Directory:** `decompiled_functions_bf42linuxServer`
+- **Run Summary (from `decompiled_functions_bf42linuxServer/export_log.txt`):**
+  - Total functions processed: 37783
+  - Successfully exported: 37511
+  - Skipped (decompile failed): 5
+  - Failed to export: 0
+
+- **Skipped decompile entries (5):**
+  - `__static_initialization_and_destruction_0` at `0806a520`
+  - `__static_initialization_and_destruction_0` at `081b9d50`
+  - `__static_initialization_and_destruction_0` at `081f01c0`
+  - `__static_initialization_and_destruction_0` at `082a4080`
+  - `__static_initialization_and_destruction_0` at `084a90c0`
+
+- **Failed export entries:**
+  - None in final run (0).
