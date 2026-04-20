@@ -1,0 +1,22 @@
+// Original: getCell
+// Cleaned: getCell
+// Address: 0x0817C080
+
+
+/* dice::ref2::world::MaterialManager::getCell() */
+
+undefined4 __regparm1 dice::ref2::world::MaterialManager::getCell(void)
+
+{
+  undefined4 uVar1;
+  int *in_stack_00000004;
+  
+  if ((in_stack_00000004[7] == -1) || (in_stack_00000004[6] == -1)) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = (**(code **)(*in_stack_00000004 + 0x44))();
+  }
+  return uVar1;
+}
+

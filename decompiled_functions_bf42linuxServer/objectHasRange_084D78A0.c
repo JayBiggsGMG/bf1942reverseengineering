@@ -1,0 +1,13 @@
+// Original: objectHasRange
+// Cleaned: objectHasRange
+// Address: 0x084D78A0
+
+
+/* dice::bf::ai::(anonymous namespace)::ConsoleClass235::objectHasRange() const */
+
+undefined4 dice::bf::ai::(anonymous_namespace)::ConsoleClass235::objectHasRange(void)
+
+{
+  return 0;
+}
+

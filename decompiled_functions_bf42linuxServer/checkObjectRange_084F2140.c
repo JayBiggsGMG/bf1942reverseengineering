@@ -1,0 +1,13 @@
+// Original: checkObjectRange
+// Cleaned: checkObjectRange
+// Address: 0x084F2140
+
+
+/* dice::bf::ai::(anonymous namespace)::ConsoleClass381::checkObjectRange(bool) */
+
+undefined4 dice::bf::ai::(anonymous_namespace)::ConsoleClass381::checkObjectRange(bool param_1)
+
+{
+  return 0;
+}
+

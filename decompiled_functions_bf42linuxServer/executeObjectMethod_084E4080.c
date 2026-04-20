@@ -1,0 +1,23 @@
+// Original: executeObjectMethod
+// Cleaned: executeObjectMethod
+// Address: 0x084E4080
+
+
+/* dice::bf::ai::(anonymous namespace)::ConsoleClass311::executeObjectMethod() */
+
+undefined4 __thiscall
+dice::bf::ai::(anonymous_namespace)::ConsoleClass311::executeObjectMethod(ConsoleClass311 *this)
+
+{
+  bool bVar1;
+  AIMain *this_00;
+  
+  if (*(int *)(this + 0x1c) == 1) {
+    bVar1 = *(bool *)*(undefined4 *)(this + 0x20);
+    this[0xa0] = (ConsoleClass311)0x0;
+    this_00 = (AIMain *)AIConsole::getActiveAIMain();
+    AIMain::showBot(this_00,bVar1);
+  }
+  return 0;
+}
+

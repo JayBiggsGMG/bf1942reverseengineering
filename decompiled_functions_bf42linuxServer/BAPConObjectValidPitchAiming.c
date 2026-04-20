@@ -1,0 +1,20 @@
+// Original: BAPConObjectValidPitchAiming
+// Cleaned: BAPConObjectValidPitchAiming
+// Address: 0x0855A010
+
+
+/* dice::bf::ai::BAPConObjectValidPitchAiming::BAPConObjectValidPitchAiming(unsigned int,
+   dice::bf::ai::BAPVariable<bool>*, dice::bf::ai::BAPVariable<dice::ref2::Vec3>*) */
+
+void __thiscall
+dice::bf::ai::BAPConObjectValidPitchAiming::BAPConObjectValidPitchAiming
+          (BAPConObjectValidPitchAiming *this,uint param_1,BAPVariable *param_2,BAPVariable *param_3
+          )
+
+{
+  BAPConObjectValidAiming::BAPConObjectValidAiming
+            ((BAPConObjectValidAiming *)this,param_1,param_2,param_3);
+  *(undefined ***)this = &PTR_evaluate_0870c870;
+  return;
+}
+

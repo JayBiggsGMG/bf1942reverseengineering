@@ -1,0 +1,14 @@
+// Original: banPlayer
+// Cleaned: banPlayer
+// Address: 0x081515F0
+
+
+/* non-virtual thunk to dice::bf::GameServer::banPlayer(int, std::string const&) */
+
+void __thiscall dice::bf::GameServer::banPlayer(GameServer *this,int param_1,string *param_2)
+
+{
+  banPlayer(this + -0xf8,param_1,param_2);
+  return;
+}
+

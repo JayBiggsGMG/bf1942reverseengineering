@@ -1,0 +1,15 @@
+// Original: setArgFromString
+// Cleaned: setArgFromString
+// Address: 0x08456CC0
+
+
+/* dice::ref2::tool::(anonymous namespace)::ConsoleClass248::setArgFromString(int, std::string
+   const&) */
+
+void dice::ref2::tool::(anonymous_namespace)::ConsoleClass248::setArgFromString
+               (int param_1,string *param_2)
+
+{
+  return;
+}
+

@@ -1,0 +1,29 @@
+// Original: ~ConsoleClass226
+// Cleaned: ConsoleClass226
+// Address: 0x08452970
+
+
+/* dice::ref2::tool::(anonymous namespace)::ConsoleClass226::~ConsoleClass226() */
+
+void __thiscall
+dice::ref2::tool::(anonymous_namespace)::ConsoleClass226::~ConsoleClass226(ConsoleClass226 *this)
+
+{
+  int *piVar1;
+  int iVar2;
+  int iVar3;
+  
+  iVar3 = *(int *)(this + 0xa4);
+  *(undefined ***)this = &PTR__ConsoleClass226_086fb2e8;
+  LOCK();
+  piVar1 = (int *)(iVar3 + -4);
+  iVar2 = *piVar1;
+  *piVar1 = *piVar1 + -1;
+  UNLOCK();
+  if (iVar2 < 1) {
+    std::string::_Rep::_M_destroy((allocator *)(iVar3 + -0xc));
+  }
+  ConsoleObjectBaseImpl::~ConsoleObjectBaseImpl((ConsoleObjectBaseImpl *)this);
+  return;
+}
+

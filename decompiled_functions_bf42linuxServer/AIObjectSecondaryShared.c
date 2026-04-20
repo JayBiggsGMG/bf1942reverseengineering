@@ -1,0 +1,20 @@
+// Original: AIObjectSecondaryShared
+// Cleaned: AIObjectSecondaryShared
+// Address: 0x085E13E0
+
+
+/* dice::bf::ai::AIObjectSecondaryShared::AIObjectSecondaryShared(dice::bf::ai::AITemplate*, int,
+   dice::ref2::world::IObject*) */
+
+void __thiscall
+dice::bf::ai::AIObjectSecondaryShared::AIObjectSecondaryShared
+          (AIObjectSecondaryShared *this,AITemplate *param_1,int param_2,IObject *param_3)
+
+{
+  AIObjectShared::AIObjectShared((AIObjectShared *)this,param_1,param_2,param_3);
+  *(undefined ***)this = &PTR_addRef_0870ec28;
+  *(undefined4 *)(this + 0x38) = 1;
+  *(undefined4 *)(this + 0x3c) = 0;
+  return;
+}
+

@@ -1,0 +1,43 @@
+// Original: write
+// Cleaned: write
+// Address: 0x0842E630
+
+
+/* dice::ref2::io::FlatXORReadStream::write(void const*, unsigned int) */
+
+ssize_t dice::ref2::io::FlatXORReadStream::write(int __fd,void *__buf,size_t __n)
+
+{
+  int *piVar1;
+  int iVar2;
+  allocator local_13c [16];
+  int local_12c [4];
+  allocator local_11c [16];
+  int local_10c [4];
+  Debug local_fc [16];
+  ostream local_ec [224];
+  
+  std::string::string((string *)local_10c,"",local_11c);
+  std::string::string((string *)local_12c,"",local_13c);
+  Debug::Debug(local_fc,4,(string *)local_12c,0,(string *)local_10c);
+  std::operator<<(local_ec,"cant write in Read modeXORArch");
+  Debug::~Debug(local_fc);
+  LOCK();
+  piVar1 = (int *)(local_12c[0] + -4);
+  iVar2 = *piVar1;
+  *piVar1 = *piVar1 + -1;
+  UNLOCK();
+  if (iVar2 < 1) {
+    std::string::_Rep::_M_destroy((allocator *)(local_12c[0] + -0xc));
+  }
+  LOCK();
+  piVar1 = (int *)(local_10c[0] + -4);
+  iVar2 = *piVar1;
+  *piVar1 = *piVar1 + -1;
+  UNLOCK();
+  if (iVar2 < 1) {
+    std::string::_Rep::_M_destroy((allocator *)(local_10c[0] + -0xc));
+  }
+  return 0;
+}
+

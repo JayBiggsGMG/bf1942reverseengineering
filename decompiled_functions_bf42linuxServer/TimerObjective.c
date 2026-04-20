@@ -1,0 +1,25 @@
+// Original: TimerObjective
+// Cleaned: TimerObjective
+// Address: 0x0832D560
+
+
+/* dice::ref2::world::TimerObjective::TimerObjective(dice::ref2::world::TimerObjectiveTemplate
+   const*) */
+
+void __thiscall
+dice::ref2::world::TimerObjective::TimerObjective
+          (TimerObjective *this,TimerObjectiveTemplate *param_1)
+
+{
+  undefined4 *puVar1;
+  
+  Objective::Objective((Objective *)this,(ObjectiveTemplate *)param_1);
+  *(undefined ***)this = &PTR_addRef_086ed668;
+  *(undefined ***)(this + 0x6c) = &PTR_addRef_086ed770;
+  *(undefined4 *)(this + 0x11c) = 0;
+  puVar1 = operator_new(4);
+  *puVar1 = &PTR__TeamWinsAward_086ec228;
+  *(undefined4 **)(this + 0x118) = puVar1;
+  return;
+}
+

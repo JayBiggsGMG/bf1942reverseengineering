@@ -1,0 +1,13 @@
+// Original: checkObjectRange
+// Cleaned: checkObjectRange
+// Address: 0x08188F20
+
+
+/* dice::ref2::world::(anonymous namespace)::ConsoleClass350::checkObjectRange(bool) */
+
+undefined4 dice::ref2::world::(anonymous_namespace)::ConsoleClass350::checkObjectRange(bool param_1)
+
+{
+  return 0;
+}
+

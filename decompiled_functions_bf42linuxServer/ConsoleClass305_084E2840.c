@@ -1,0 +1,16 @@
+// Original: ~ConsoleClass305
+// Cleaned: ConsoleClass305
+// Address: 0x084E2840
+
+
+/* dice::bf::ai::(anonymous namespace)::ConsoleClass305::~ConsoleClass305() */
+
+void __thiscall
+dice::bf::ai::(anonymous_namespace)::ConsoleClass305::~ConsoleClass305(ConsoleClass305 *this)
+
+{
+  *(undefined ***)this = &PTR__ConsoleClass305_087058a8;
+  ref2::ConsoleObjectBaseImpl::~ConsoleObjectBaseImpl((ConsoleObjectBaseImpl *)this);
+  return;
+}
+

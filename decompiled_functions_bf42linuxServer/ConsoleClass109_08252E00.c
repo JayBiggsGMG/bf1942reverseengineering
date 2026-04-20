@@ -1,0 +1,17 @@
+// Original: ~ConsoleClass109
+// Cleaned: ConsoleClass109
+// Address: 0x08252E00
+
+
+/* dice::ref2::world::(anonymous namespace)::ConsoleClass109::~ConsoleClass109() */
+
+void __thiscall
+dice::ref2::world::(anonymous_namespace)::ConsoleClass109::~ConsoleClass109(ConsoleClass109 *this)
+
+{
+  *(undefined ***)this = &PTR__ConsoleClass109_086d9f68;
+  ConsoleObjectBaseImpl::~ConsoleObjectBaseImpl((ConsoleObjectBaseImpl *)this);
+  operator_delete(this);
+  return;
+}
+

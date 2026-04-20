@@ -1,0 +1,18 @@
+// Original: getReturnValueAsString
+// Cleaned: getReturnValueAsString
+// Address: 0x084FE0B0
+
+
+/* dice::bf::ai::(anonymous namespace)::ConsoleClass444::getReturnValueAsString() const */
+
+void __thiscall
+dice::bf::ai::(anonymous_namespace)::ConsoleClass444::getReturnValueAsString(ConsoleClass444 *this)
+
+{
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)this = &DAT_0871273c;
+  return;
+}
+
