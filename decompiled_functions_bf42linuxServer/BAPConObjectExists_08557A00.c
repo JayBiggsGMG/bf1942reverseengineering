@@ -1,0 +1,14 @@
+// Original: ~BAPConObjectExists
+// Cleaned: BAPConObjectExists
+// Address: 0x08557A00
+
+
+/* dice::bf::ai::BAPConObjectExists::~BAPConObjectExists() */
+
+void __thiscall dice::bf::ai::BAPConObjectExists::~BAPConObjectExists(BAPConObjectExists *this)
+
+{
+  *(undefined ***)this = &PTR___cxa_pure_virtual_0870afd8;
+  return;
+}
+

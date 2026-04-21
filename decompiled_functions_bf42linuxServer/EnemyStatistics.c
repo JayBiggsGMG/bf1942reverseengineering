@@ -1,0 +1,23 @@
+// Original: EnemyStatistics
+// Cleaned: EnemyStatistics
+// Address: 0x08634F50
+
+
+/* dice::bf::ai::EnemyStatistics::EnemyStatistics() */
+
+void __thiscall dice::bf::ai::EnemyStatistics::EnemyStatistics(EnemyStatistics *this)
+
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  *(undefined4 *)this = 0x3f800000;
+  *(undefined4 *)(this + 0x34) = 0;
+  do {
+    *(undefined4 *)(this + iVar1 * 4 + 4) = 0;
+    *(undefined4 *)(this + iVar1 * 4 + 0x1c) = 0;
+    iVar1 = iVar1 + 1;
+  } while (iVar1 < 6);
+  return;
+}
+

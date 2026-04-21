@@ -1,0 +1,37 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_0042106c
+ * Entry: 0042106c
+ * Naming: address-based
+ */
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_0042106c(char param_1)
+
+{
+  undefined8 uVar1;
+  int iVar2;
+  int in_ECX;
+  
+  if (param_1 == '\0') {
+    *(undefined1 *)(in_ECX + 0x188) = 0;
+    uVar1 = 0;
+  }
+  else {
+    iVar2 = thunk_FUN_00496b1e();
+    uVar1 = _DAT_00c4d080;
+    if (iVar2 == 0) {
+      return;
+    }
+    if (*(int *)(in_ECX + 0xac) != *(int *)(iVar2 + 0xac)) {
+      return;
+    }
+    *(char *)(in_ECX + 0x188) = param_1;
+  }
+  *(undefined8 *)(in_ECX + 400) = uVar1;
+  return;
+}
+
+

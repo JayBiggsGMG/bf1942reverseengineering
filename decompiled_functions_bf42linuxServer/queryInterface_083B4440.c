@@ -1,0 +1,15 @@
+// Original: queryInterface
+// Cleaned: queryInterface
+// Address: 0x083B4440
+
+
+/* non-virtual thunk to dice::ref2::geom::SimpleGeomTemplate::queryInterface(unsigned int) const */
+
+void __thiscall
+dice::ref2::geom::SimpleGeomTemplate::queryInterface(SimpleGeomTemplate *this,uint param_1)
+
+{
+  queryInterface(this + -0xc,param_1);
+  return;
+}
+

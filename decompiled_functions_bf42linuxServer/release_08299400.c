@@ -1,0 +1,20 @@
+// Original: release
+// Cleaned: release
+// Address: 0x08299400
+
+
+/* dice::ref2::world::Item::release() */
+
+int __thiscall dice::ref2::world::Item::release(Item *this)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)(this + 0x108) + -1;
+  *(int *)(this + 0x108) = iVar1;
+  if ((iVar1 == 0) && (this != (Item *)0x0)) {
+    (**(code **)(*(int *)this + 0x10))(this);
+  }
+  return iVar1;
+}
+

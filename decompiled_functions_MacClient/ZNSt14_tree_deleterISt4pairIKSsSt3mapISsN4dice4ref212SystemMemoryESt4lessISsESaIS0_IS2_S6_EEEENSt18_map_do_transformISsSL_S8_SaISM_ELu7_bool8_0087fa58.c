@@ -1,0 +1,23 @@
+/*
+ * Program: Battlefield 1942
+ * Function: __ZNSt14__tree_deleterISt4pairIKSsSt3mapISsN4dice4ref212SystemMemoryESt4lessISsESaIS0_IS2_S6_EEEENSt18__map_do_transformISsSL_S8_SaISM_ELu7__bool80EE13value_compareESaISM_EEC1ERKSR_RKSaISM_E
+ * Entry: 0087fa58
+ * Naming: semantic
+ */
+
+
+void __ZNSt14__tree_deleterISt4pairIKSsSt3mapISsN4dice4ref212SystemMemoryESt4lessISsESaIS0_IS2_S6_EEEENSt18__map_do_transformISsSL_S8_SaISM_ELu7__bool80EE13value_compareESaISM_EEC1ERKSR_RKSaISM_E
+               (undefined4 *param_1,undefined1 *param_2)
+
+{
+  undefined1 uVar1;
+  
+  uVar1 = *param_2;
+  *param_1 = 0;
+  param_1[1] = 0;
+  *(undefined1 *)(param_1 + 2) = uVar1;
+  param_1[2] = param_1 + 1;
+  return;
+}
+
+

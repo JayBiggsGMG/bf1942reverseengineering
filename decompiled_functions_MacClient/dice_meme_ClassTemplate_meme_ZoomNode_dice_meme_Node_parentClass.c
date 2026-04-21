@@ -1,0 +1,18 @@
+/*
+ * Program: Battlefield 1942
+ * Function: dice::meme::ClassTemplate<dice::meme::ZoomNode,dice::meme::Node>::parentClass
+ * Entry: 008bcf04
+ * Naming: semantic
+ */
+
+
+/* dice::meme::ClassTemplate<dice::meme::ZoomNode, dice::meme::Node>::parentClass() */
+
+void dice::meme::ClassTemplate<dice::meme::ZoomNode,dice::meme::Node>::parentClass(void)
+
+{
+  Node::absoluteClass();
+  return;
+}
+
+

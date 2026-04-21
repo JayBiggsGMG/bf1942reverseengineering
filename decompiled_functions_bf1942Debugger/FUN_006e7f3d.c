@@ -1,0 +1,19 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_006e7f3d
+ * Entry: 006e7f3d
+ * Naming: address-based
+ */
+
+
+void FUN_006e7f3d(byte param_1)
+
+{
+  FUN_006e7a2e();
+  if ((param_1 & 1) != 0) {
+    thunk_FUN_00494f3a();
+  }
+  return;
+}
+
+

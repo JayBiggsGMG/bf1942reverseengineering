@@ -1,0 +1,14 @@
+// Original: _GLOBAL__D_init
+// Cleaned: D::init
+// Address: 0x0844AF50
+
+
+/* dice::ref2::rend::MiscModule::init() */
+
+void dice::ref2::rend::MiscModule::_GLOBAL__D_init(void)
+
+{
+  ::__static_initialization_and_destruction_0(0,0xffff);
+  return;
+}
+

@@ -1,0 +1,19 @@
+// Function: FUN_00529d60
+// Address: 00529d60
+
+
+undefined4 * __fastcall FUN_00529d60(int param_1)
+
+{
+  int iVar1;
+  
+  if (*(int *)(param_1 + 0x1c) == 0) {
+    *(undefined1 *)(param_1 + 0xa0) = 1;
+    iVar1 = FUN_005091c0();
+    *(undefined4 *)(param_1 + 0xa4) = *(undefined4 *)(iVar1 + 0x200);
+    return (undefined4 *)(param_1 + 0xa4);
+  }
+  return (undefined4 *)0x0;
+}
+
+

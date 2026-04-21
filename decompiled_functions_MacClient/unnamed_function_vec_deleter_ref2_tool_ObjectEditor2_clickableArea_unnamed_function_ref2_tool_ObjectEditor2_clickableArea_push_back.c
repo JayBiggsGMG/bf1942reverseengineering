@@ -1,0 +1,43 @@
+/*
+ * Program: Battlefield 1942
+ * Function: std::__vec_deleter<dice::ref2::tool::ObjectEditor2::clickableArea,std::allocator<dice::ref2::tool::ObjectEditor2::clickableArea>>::push_back
+ * Entry: 00837be8
+ * Naming: semantic
+ */
+
+
+/* std::__vec_deleter<dice::ref2::tool::ObjectEditor2::clickableArea,
+   std::allocator<dice::ref2::tool::ObjectEditor2::clickableArea>
+   >::push_back(dice::ref2::tool::ObjectEditor2::clickableArea const&, Metrowerks::int2type<1>) */
+
+void std::
+     __vec_deleter<dice::ref2::tool::ObjectEditor2::clickableArea,std::allocator<dice::ref2::tool::ObjectEditor2::clickableArea>>
+     ::push_back(int *param_1,undefined8 *param_2)
+
+{
+  uint uVar1;
+  undefined4 uVar2;
+  undefined8 *puVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  uint local_10;
+  
+  uVar1 = param_1[1];
+  if (uVar1 < (uint)param_1[2]) {
+    uVar5 = *param_2;
+    param_1[1] = uVar1 + 1;
+    uVar4 = param_2[1];
+    uVar2 = *(undefined4 *)(param_2 + 2);
+    puVar3 = (undefined8 *)(uVar1 * 0x14 + *param_1);
+    *puVar3 = uVar5;
+    puVar3[1] = uVar4;
+    *(undefined4 *)(puVar3 + 2) = uVar2;
+  }
+  else {
+    local_10 = (uint)local_10._1_3_;
+    append_realloc(param_1,1,param_2,local_10);
+  }
+  return;
+}
+
+

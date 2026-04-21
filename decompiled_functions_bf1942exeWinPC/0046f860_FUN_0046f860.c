@@ -1,0 +1,32 @@
+// Function: FUN_0046f860
+// Address: 0046f860
+
+
+void __thiscall
+FUN_0046f860(int param_1,
+            basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *param_2)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 *puVar3;
+  
+  if (*(undefined4 **)(param_1 + 0x44) == (undefined4 *)0x0) {
+    puVar3 = (undefined4 *)0x0;
+  }
+  else {
+    puVar3 = (undefined4 *)**(undefined4 **)(param_1 + 0x44);
+  }
+  puVar1 = *(undefined4 **)(param_1 + 0x44);
+  for (; puVar3 != puVar1; puVar3 = (undefined4 *)*puVar3) {
+    if ((*(int *)(param_2 + 0x14) == 0) ||
+       (iVar2 = std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+                compare((basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+                         *)(puVar3[2] + 4),param_2), iVar2 == 0)) {
+      (**(code **)(**(int **)(puVar3[2] + 0x24) + 0xc))();
+    }
+  }
+  return;
+}
+
+

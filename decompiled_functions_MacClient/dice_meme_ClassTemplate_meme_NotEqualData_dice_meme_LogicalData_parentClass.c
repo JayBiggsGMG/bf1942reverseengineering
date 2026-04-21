@@ -1,0 +1,18 @@
+/*
+ * Program: Battlefield 1942
+ * Function: dice::meme::ClassTemplate<dice::meme::NotEqualData,dice::meme::LogicalData>::parentClass
+ * Entry: 008b2ec0
+ * Naming: semantic
+ */
+
+
+/* dice::meme::ClassTemplate<dice::meme::NotEqualData, dice::meme::LogicalData>::parentClass() */
+
+void dice::meme::ClassTemplate<dice::meme::NotEqualData,dice::meme::LogicalData>::parentClass(void)
+
+{
+  LogicalData::absoluteClass();
+  return;
+}
+
+

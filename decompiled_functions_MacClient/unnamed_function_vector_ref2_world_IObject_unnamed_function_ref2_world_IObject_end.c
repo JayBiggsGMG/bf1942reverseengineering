@@ -1,0 +1,21 @@
+/*
+ * Program: Battlefield 1942
+ * Function: std::vector<dice::ref2::world::IObject*,std::allocator<dice::ref2::world::IObject*>>::end
+ * Entry: 008c326c
+ * Naming: semantic
+ */
+
+
+/* std::vector<dice::ref2::world::IObject*, std::allocator<dice::ref2::world::IObject*> >::end() */
+
+void std::vector<dice::ref2::world::IObject*,std::allocator<dice::ref2::world::IObject*>>::end(void)
+
+{
+  int *in_r3;
+  int *in_r4;
+  
+  *in_r3 = *in_r4 + in_r4[1] * 4;
+  return;
+}
+
+

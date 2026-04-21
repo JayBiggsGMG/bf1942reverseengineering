@@ -1,0 +1,34 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_005fb94d
+ * Entry: 005fb94d
+ * Naming: address-based
+ */
+
+
+int FUN_005fb94d(int param_1)
+
+{
+  char cVar1;
+  int *piVar2;
+  int in_ECX;
+  int iVar3;
+  
+  iVar3 = 0;
+  piVar2 = (int *)0x0;
+  if (*(undefined4 **)(in_ECX + 0x10) != (undefined4 *)0x0) {
+    piVar2 = (int *)**(undefined4 **)(in_ECX + 0x10);
+  }
+  if (piVar2 != *(int **)(in_ECX + 0x10)) {
+    do {
+      cVar1 = (**(code **)(*(int *)piVar2[2] + 0x58))();
+      if ((cVar1 == '\0') && (*(int *)(piVar2[2] + 0xac) == param_1)) {
+        iVar3 = iVar3 + 1;
+      }
+      piVar2 = (int *)*piVar2;
+    } while (piVar2 != (int *)*(int *)(in_ECX + 0x10));
+  }
+  return iVar3;
+}
+
+

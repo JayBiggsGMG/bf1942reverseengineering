@@ -1,0 +1,13 @@
+// Original: objectHasRange
+// Cleaned: objectHasRange
+// Address: 0x082C4A90
+
+
+/* dice::ref2::world::(anonymous namespace)::ConsoleClass189::objectHasRange() const */
+
+undefined4 dice::ref2::world::(anonymous_namespace)::ConsoleClass189::objectHasRange(void)
+
+{
+  return 0;
+}
+

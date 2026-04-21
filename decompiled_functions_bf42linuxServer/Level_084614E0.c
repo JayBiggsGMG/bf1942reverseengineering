@@ -1,0 +1,154 @@
+// Original: Level
+// Cleaned: Level
+// Address: 0x084614E0
+
+
+/* dice::bf::menu::Level::Level(std::string, std::string, std::string, std::string) */
+
+void __thiscall dice::bf::menu::Level::Level(Level *this)
+
+{
+  undefined4 uVar1;
+  
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)this = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 4) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 8) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0xc) = &DAT_0871273c;
+  uVar1 = std::__simple_alloc<std::_List_node<std::string>,std::__default_alloc_template<true,0>>::
+          allocate(1);
+  *(undefined4 *)(this + 0x14) = uVar1;
+  *(undefined4 *)uVar1 = uVar1;
+  *(int *)(*(int *)(this + 0x14) + 4) = *(int *)(this + 0x14);
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x18) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x1c) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x20) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x24) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x2c) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x30) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x34) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x38) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x3c) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x40) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x44) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x48) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x4c) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x50) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x54) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x58) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x5c) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x60) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 100) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x68) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x6c) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x70) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x74) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x78) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x7c) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x80) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x84) = &DAT_0871273c;
+  LOCK();
+  DAT_08712738 = DAT_08712738 + 1;
+  UNLOCK();
+  *(undefined1 **)(this + 0x88) = &DAT_0871273c;
+  std::string::assign((string *)this);
+  std::string::assign((string *)(this + 4));
+  std::string::assign((string *)(this + 8));
+  std::string::assign((string *)(this + 0xc));
+  this[0x10] = (Level)0x0;
+  this[0x11] = (Level)0x0;
+  return;
+}
+

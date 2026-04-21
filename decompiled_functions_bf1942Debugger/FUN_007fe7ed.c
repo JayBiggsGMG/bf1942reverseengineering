@@ -1,0 +1,115 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_007fe7ed
+ * Entry: 007fe7ed
+ * Naming: address-based
+ */
+
+
+basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *
+FUN_007fe7ed(basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *param_1)
+
+{
+  int iVar1;
+  basic_ostream<char,struct_std::char_traits<char>_> *pbVar2;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *pbVar3;
+  undefined4 uVar4;
+  undefined4 *puVar5;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *this;
+  int in_ECX;
+  char *pcVar6;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_40 [28];
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_24 [28];
+  int local_8;
+  
+  FUN_007fd9b2(&local_8,&stack0x00000008);
+  if (local_8 == *(int *)(in_ECX + 8)) {
+    pbVar3 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             thunk_FUN_00494e6c(0x20);
+    if (pbVar3 == (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+                  0x0) {
+      pbVar3 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)0x0;
+    }
+    else {
+      std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+      basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(pbVar3);
+    }
+    *(basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> **)
+     (in_ECX + 0x10) = pbVar3;
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::operator=
+              (pbVar3,(basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+                       *)&stack0x00000008);
+    iVar1 = thunk_FUN_00494e6c(0x48);
+    if (iVar1 == 0) {
+      uVar4 = 0;
+    }
+    else {
+      uVar4 = FUN_007feea5(*(undefined4 *)(in_ECX + 0x14));
+    }
+    *(undefined4 *)(*(int *)(in_ECX + 0x10) + 0x1c) = uVar4;
+    puVar5 = (undefined4 *)FUN_007fe6a0(&stack0x00000008);
+    *puVar5 = *(undefined4 *)(in_ECX + 0x10);
+    pbVar3 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             (**(code **)(*DAT_00c54414 + 0x7c))();
+    if (*(int *)(pbVar3 + 0x14) != 0) {
+      this = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             FUN_007fe6db(*(int *)(in_ECX + 0x10) + 0x1c);
+      std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::operator=
+                (this,pbVar3);
+    }
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40,"");
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+              (local_24,"AI\\WeaponTemplateManager.cpp");
+    iVar1 = FUN_006018db(0,local_24,0x30,local_40);
+    pcVar6 = "\' successfully created";
+    pbVar3 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             &stack0x00000008;
+    pbVar2 = std::operator<<((basic_ostream<char,struct_std::char_traits<char>_> *)(iVar1 + 0x40),
+                             "WeaponTemplate \'");
+    pbVar2 = std::operator<<(pbVar2,pbVar3);
+    std::operator<<(pbVar2,pcVar6);
+    FUN_00601a5c();
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+    pcVar6 = "WeaponTemplate \'";
+  }
+  else {
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24,"");
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+              (local_40,"AI\\WeaponTemplateManager.cpp");
+    iVar1 = FUN_006018db(2,local_40,0x21,local_24);
+    pcVar6 = "\' already exists";
+    pbVar3 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             &stack0x00000008;
+    pbVar2 = std::operator<<((basic_ostream<char,struct_std::char_traits<char>_> *)(iVar1 + 0x40),
+                             "Template \'");
+    pbVar2 = std::operator<<(pbVar2,pbVar3);
+    std::operator<<(pbVar2,pcVar6);
+    FUN_00601a5c();
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_40);
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+    *(undefined4 *)(in_ECX + 0x10) = 0;
+    pcVar6 = "Error: Template \'";
+  }
+  pcVar6 = (char *)std::operator+((char *)local_24,
+                                  (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+                                   *)pcVar6);
+  std::operator+(param_1,pcVar6);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_24);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            ((basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             &stack0x00000008);
+  return param_1;
+}
+
+

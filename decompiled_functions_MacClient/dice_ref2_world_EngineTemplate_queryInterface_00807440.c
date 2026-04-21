@@ -1,0 +1,18 @@
+/*
+ * Program: Battlefield 1942
+ * Function: dice::ref2::world::EngineTemplate::queryInterface
+ * Entry: 00807440
+ * Naming: semantic
+ */
+
+
+/* non-virtual thunk to dice::ref2::world::EngineTemplate::queryInterface(unsigned int) const */
+
+void __thiscall dice::ref2::world::EngineTemplate::queryInterface(EngineTemplate *this,uint param_1)
+
+{
+  queryInterface(this + -4,param_1);
+  return;
+}
+
+

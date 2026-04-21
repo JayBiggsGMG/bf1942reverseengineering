@@ -1,0 +1,37 @@
+// Function: FUN_006701f0
+// Address: 006701f0
+
+
+void __fastcall FUN_006701f0(undefined4 *param_1)
+
+{
+  *param_1 = &PTR_LAB_0091aba0;
+  param_1[1] = 1;
+  *(undefined1 *)(param_1 + 0xf) = 0;
+  param_1[0x15] = 0;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  param_1[6] = 0;
+  param_1[7] = 0;
+  param_1[8] = 0;
+  param_1[9] = 0;
+  param_1[10] = 0;
+  param_1[0xb] = 0;
+  param_1[0xc] = 0;
+  param_1[0xd] = 0;
+  param_1[0x10] = 0x3f800000;
+  param_1[0x11] = 0x3f800000;
+  param_1[0x12] = 0x3f800000;
+  param_1[0x13] = 0x3f800000;
+  *(undefined1 *)(param_1 + 0x14) = 0;
+  *(undefined1 *)((int)param_1 + 0x51) = 0;
+  *(undefined1 *)((int)param_1 + 0x52) = 0;
+  *(undefined1 *)((int)param_1 + 0x53) = 0;
+  *(undefined1 *)(param_1 + 0x1a) = 0;
+  param_1[0x17] = 0;
+  param_1[0x18] = 0;
+  param_1[0x19] = 0;
+  return;
+}
+
+

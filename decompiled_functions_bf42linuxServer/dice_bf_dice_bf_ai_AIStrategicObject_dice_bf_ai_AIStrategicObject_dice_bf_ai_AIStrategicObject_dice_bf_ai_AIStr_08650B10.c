@@ -1,0 +1,35 @@
+// Original: __copy<std::vector<dice::bf::ai::AIStrategicObject*,std::allocator<dice::bf::ai::AIStrategicObject*>>*,std::vector<dice::bf::ai::AIStrategicObject*,std::allocator<dice::bf::ai::AIStrategicObject*>>*>
+// Cleaned: ai::AIStrategicObject
+// Address: 0x08650B10
+
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* std::vector<dice::bf::ai::AIStrategicObject*, std::allocator<dice::bf::ai::AIStrategicObject*> >*
+   std::__copy<std::vector<dice::bf::ai::AIStrategicObject*,
+   std::allocator<dice::bf::ai::AIStrategicObject*> >*,
+   std::vector<dice::bf::ai::AIStrategicObject*, std::allocator<dice::bf::ai::AIStrategicObject*>
+   >*>(std::vector<dice::bf::ai::AIStrategicObject*,
+   std::allocator<dice::bf::ai::AIStrategicObject*> >*,
+   std::vector<dice::bf::ai::AIStrategicObject*, std::allocator<dice::bf::ai::AIStrategicObject*>
+   >*, std::vector<dice::bf::ai::AIStrategicObject*,
+   std::allocator<dice::bf::ai::AIStrategicObject*> >*, std::random_access_iterator_tag) */
+
+vector * std::
+         __copy<std::vector<dice::bf::ai::AIStrategicObject*,std::allocator<dice::bf::ai::AIStrategicObject*>>*,std::vector<dice::bf::ai::AIStrategicObject*,std::allocator<dice::bf::ai::AIStrategicObject*>>*>
+                   (vector *param_1,int param_2,
+                   vector<dice::bf::ai::AIStrategicObject*,std::allocator<dice::bf::ai::AIStrategicObject*>>
+                   *param_3)
+
+{
+  int iVar1;
+  
+  iVar1 = (param_2 - (int)param_1 >> 2) * -0x55555555;
+  for (; 0 < iVar1; iVar1 = iVar1 + -1) {
+    vector<dice::bf::ai::AIStrategicObject*,std::allocator<dice::bf::ai::AIStrategicObject*>>::
+    operator=(param_3,param_1);
+    param_1 = param_1 + 0xc;
+    param_3 = param_3 + 0xc;
+  }
+  return (vector *)param_3;
+}
+

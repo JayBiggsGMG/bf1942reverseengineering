@@ -1,0 +1,15 @@
+// Original: ~ConsoleClass128
+// Cleaned: ConsoleClass128
+// Address: 0x08235E50
+
+
+/* dice::ref2::world::(anonymous namespace)::ConsoleClass128::~ConsoleClass128() */
+
+void __thiscall
+dice::ref2::world::(anonymous_namespace)::ConsoleClass128::~ConsoleClass128(ConsoleClass128 *this)
+
+{
+  *(undefined ***)this = &PTR__ConsoleObject_086c3968;
+  return;
+}
+

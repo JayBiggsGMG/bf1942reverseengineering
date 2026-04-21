@@ -1,0 +1,37 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_0072357b
+ * Entry: 0072357b
+ * Naming: address-based
+ */
+
+
+void FUN_0072357b(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  int *piVar1;
+  int iVar2;
+  uint uVar3;
+  int in_ECX;
+  int unaff_ESI;
+  uint uVar4;
+  
+  (**(code **)(**(int **)(in_ECX + 0x4c) + 0x1c))(param_1,in_ECX + 0x14,param_3);
+  uVar4 = 0;
+  iVar2 = FUN_00722e23();
+  if (iVar2 != 0) {
+    do {
+      iVar2 = (**(code **)(**(int **)(*(int *)(in_ECX + 0x40) + uVar4 * 4) + 0x28))();
+      if (iVar2 == unaff_ESI) {
+        piVar1 = *(int **)(*(int *)(in_ECX + 0x40) + uVar4 * 4);
+        *(int **)(in_ECX + 0x4c) = piVar1;
+        (**(code **)(*piVar1 + 8))();
+      }
+      uVar4 = uVar4 + 1;
+      uVar3 = FUN_00722e23();
+    } while (uVar4 < uVar3);
+  }
+  return;
+}
+
+

@@ -1,0 +1,8 @@
+EXPORT SUMMARY
+Program: BF1942_r.exe
+OutputDir: F:\Battlefield 1942\decompiled_functions_bf1942Debugger
+Total functions detected: 38078
+Total exported: 38078
+Total failed: 0
+Named functions: 214
+Unnamed functions: 37864

@@ -1,0 +1,32 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_00740d86
+ * Entry: 00740d86
+ * Naming: address-based
+ */
+
+
+void FUN_00740d86(void)
+
+{
+  int iVar1;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_3c [28];
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_20 [28];
+  
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_20,"");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (local_3c,"Engine\\RendDX8\\DX8BlockManager.cpp");
+  iVar1 = FUN_006018db(4,local_3c,0x139,local_20);
+  std::operator<<((basic_ostream<char,struct_std::char_traits<char>_> *)(iVar1 + 0x40),
+                  "vertex format conversion not suppported.");
+  FUN_00601a5c();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_3c);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_20);
+  return;
+}
+
+

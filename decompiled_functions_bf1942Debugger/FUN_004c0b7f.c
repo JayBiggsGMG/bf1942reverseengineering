@@ -1,0 +1,186 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_004c0b7f
+ * Entry: 004c0b7f
+ * Naming: address-based
+ */
+
+
+void FUN_004c0b7f(int *param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  int in_ECX;
+  undefined2 *puVar4;
+  uint uVar5;
+  uint uVar6;
+  int *piVar7;
+  int iVar8;
+  uint uVar9;
+  int local_4c [4];
+  int local_3c;
+  int local_38;
+  int local_34;
+  int local_30;
+  int local_2c;
+  int local_28;
+  int local_24;
+  int local_20;
+  int local_1c;
+  int local_18;
+  int local_14;
+  int local_10;
+  uint local_c;
+  uint local_8;
+  
+  piVar7 = local_4c;
+  iVar8 = 0x10;
+  puVar4 = (undefined2 *)(in_ECX + 2);
+  do {
+    *piVar7 = CONCAT31(CONCAT21(*puVar4,*(undefined1 *)((int)puVar4 + -1)),
+                       *(undefined1 *)(puVar4 + -1));
+    piVar7 = piVar7 + 1;
+    iVar8 = iVar8 + -1;
+    puVar4 = puVar4 + 2;
+  } while (iVar8 != 0);
+  uVar3 = param_1[1];
+  uVar6 = param_1[2];
+  uVar1 = *param_1 + -0x28955b88 + (~uVar3 & param_1[3] | uVar6 & uVar3) + local_4c[0];
+  uVar2 = (uVar1 >> 0x19 | uVar1 * 0x80) + uVar3;
+  uVar1 = param_1[3] + 0xe8c7b756U + (~uVar2 & uVar6 | uVar3 & uVar2) + local_4c[1];
+  uVar5 = (uVar1 >> 0x14 | uVar1 * 0x1000) + uVar2;
+  uVar1 = uVar6 + 0x242070db + (~uVar5 & uVar3 | uVar5 & uVar2) + local_4c[2];
+  uVar6 = (uVar1 >> 0xf | uVar1 * 0x20000) + uVar5;
+  uVar1 = uVar3 + 0xc1bdceee + (~uVar6 & uVar2 | uVar5 & uVar6) + local_4c[3];
+  uVar9 = (uVar1 * 0x400000 | uVar1 >> 10) + uVar6;
+  uVar1 = uVar2 + 0xf57c0faf + (~uVar9 & uVar5 | uVar6 & uVar9) + local_3c;
+  uVar2 = (uVar1 >> 0x19 | uVar1 * 0x80) + uVar9;
+  uVar1 = uVar5 + 0x4787c62a + (~uVar2 & uVar6 | uVar9 & uVar2) + local_38;
+  uVar3 = (uVar1 >> 0x14 | uVar1 * 0x1000) + uVar2;
+  uVar1 = uVar6 + 0xa8304613 + (~uVar3 & uVar9 | uVar3 & uVar2) + local_34;
+  uVar6 = (uVar1 >> 0xf | uVar1 * 0x20000) + uVar3;
+  uVar1 = uVar9 + 0xfd469501 + (~uVar6 & uVar2 | uVar3 & uVar6) + local_30;
+  uVar9 = (uVar1 * 0x400000 | uVar1 >> 10) + uVar6;
+  uVar1 = uVar2 + 0x698098d8 + (~uVar9 & uVar3 | uVar6 & uVar9) + local_2c;
+  uVar2 = (uVar1 >> 0x19 | uVar1 * 0x80) + uVar9;
+  uVar1 = uVar3 + 0x8b44f7af + (~uVar2 & uVar6 | uVar9 & uVar2) + local_28;
+  uVar5 = (uVar1 >> 0x14 | uVar1 * 0x1000) + uVar2;
+  uVar1 = (uVar6 - 0xa44f) + (~uVar5 & uVar9 | uVar5 & uVar2) + local_24;
+  uVar3 = (uVar1 >> 0xf | uVar1 * 0x20000) + uVar5;
+  uVar1 = uVar9 + 0x895cd7be + (~uVar3 & uVar2 | uVar5 & uVar3) + local_20;
+  local_8 = (uVar1 * 0x400000 | uVar1 >> 10) + uVar3;
+  uVar1 = uVar2 + 0x6b901122 + (~local_8 & uVar5 | uVar3 & local_8) + local_1c;
+  uVar6 = (uVar1 >> 0x19 | uVar1 * 0x80) + local_8;
+  uVar1 = uVar5 + 0xfd987193 + (~uVar6 & uVar3 | local_8 & uVar6) + local_18;
+  uVar2 = (uVar1 >> 0x14 | uVar1 * 0x1000) + uVar6;
+  uVar1 = uVar3 + 0xa679438e + (~uVar2 & local_8 | uVar2 & uVar6) + local_14;
+  uVar5 = (uVar1 >> 0xf | uVar1 * 0x20000) + uVar2;
+  local_c = ~uVar5;
+  uVar1 = local_8 + 0x49b40821 + (local_c & uVar6 | uVar2 & uVar5) + local_10;
+  uVar3 = (uVar1 * 0x400000 | uVar1 >> 10) + uVar5;
+  uVar1 = uVar6 + 0xf61e2562 + (~uVar2 & uVar5 | uVar2 & uVar3) + local_4c[1];
+  uVar9 = (uVar1 >> 0x1b | uVar1 * 0x20) + uVar3;
+  uVar1 = uVar2 + 0xc040b340 + (local_c & uVar3 | uVar5 & uVar9) + local_34;
+  uVar6 = (uVar1 >> 0x17 | uVar1 * 0x200) + uVar9;
+  uVar1 = uVar5 + 0x265e5a51 + (~uVar3 & uVar9 | uVar6 & uVar3) + local_20;
+  uVar2 = (uVar1 >> 0x12 | uVar1 * 0x4000) + uVar6;
+  uVar1 = uVar3 + 0xe9b6c7aa + (~uVar9 & uVar6 | uVar2 & uVar9) + local_4c[0];
+  uVar5 = (uVar1 * 0x100000 | uVar1 >> 0xc) + uVar2;
+  uVar1 = uVar9 + 0xd62f105d + (~uVar6 & uVar2 | uVar6 & uVar5) + local_38;
+  uVar3 = (uVar1 >> 0x1b | uVar1 * 0x20) + uVar5;
+  uVar1 = uVar6 + 0x2441453 + (~uVar2 & uVar5 | uVar2 & uVar3) + local_24;
+  uVar9 = (uVar1 >> 0x17 | uVar1 * 0x200) + uVar3;
+  uVar1 = uVar2 + 0xd8a1e681 + (~uVar5 & uVar3 | uVar9 & uVar5) + local_10;
+  uVar6 = (uVar1 >> 0x12 | uVar1 * 0x4000) + uVar9;
+  uVar1 = uVar5 + 0xe7d3fbc8 + (~uVar3 & uVar9 | uVar6 & uVar3) + local_3c;
+  uVar2 = (uVar1 * 0x100000 | uVar1 >> 0xc) + uVar6;
+  uVar1 = uVar3 + 0x21e1cde6 + (~uVar9 & uVar6 | uVar9 & uVar2) + local_28;
+  uVar5 = (uVar1 >> 0x1b | uVar1 * 0x20) + uVar2;
+  uVar1 = uVar9 + 0xc33707d6 + (~uVar6 & uVar2 | uVar6 & uVar5) + local_14;
+  uVar3 = (uVar1 >> 0x17 | uVar1 * 0x200) + uVar5;
+  uVar1 = uVar6 + 0xf4d50d87 + (~uVar2 & uVar5 | uVar3 & uVar2) + local_4c[3];
+  uVar9 = (uVar1 >> 0x12 | uVar1 * 0x4000) + uVar3;
+  uVar1 = uVar2 + 0x455a14ed + (~uVar5 & uVar3 | uVar9 & uVar5) + local_2c;
+  uVar6 = (uVar1 * 0x100000 | uVar1 >> 0xc) + uVar9;
+  uVar1 = uVar5 + 0xa9e3e905 + (~uVar3 & uVar9 | uVar3 & uVar6) + local_18;
+  uVar2 = (uVar1 >> 0x1b | uVar1 * 0x20) + uVar6;
+  uVar1 = uVar3 + 0xfcefa3f8 + (~uVar9 & uVar6 | uVar9 & uVar2) + local_4c[2];
+  uVar5 = (uVar1 >> 0x17 | uVar1 * 0x200) + uVar2;
+  uVar1 = uVar9 + 0x676f02d9 + (~uVar6 & uVar2 | uVar5 & uVar6) + local_30;
+  uVar3 = (uVar1 >> 0x12 | uVar1 * 0x4000) + uVar5;
+  uVar1 = uVar6 + 0x8d2a4c8a + (~uVar2 & uVar5 | uVar3 & uVar2) + local_1c;
+  uVar9 = (uVar1 * 0x100000 | uVar1 >> 0xc) + uVar3;
+  uVar1 = (uVar2 - 0x5c6be) + (uVar5 ^ uVar3 ^ uVar9) + local_38;
+  uVar6 = (uVar1 >> 0x1c | uVar1 * 0x10) + uVar9;
+  uVar1 = uVar5 + 0x8771f681 + (uVar3 ^ uVar9 ^ uVar6) + local_2c;
+  uVar2 = (uVar1 >> 0x15 | uVar1 * 0x800) + uVar6;
+  uVar1 = uVar3 + 0x6d9d6122 + (uVar2 ^ uVar9 ^ uVar6) + local_20;
+  uVar5 = (uVar1 >> 0x10 | uVar1 * 0x10000) + uVar2;
+  uVar1 = uVar9 + 0xfde5380c + (uVar2 ^ uVar5 ^ uVar6) + local_14;
+  uVar3 = (uVar1 * 0x800000 | uVar1 >> 9) + uVar5;
+  uVar1 = uVar6 + 0xa4beea44 + (uVar2 ^ uVar5 ^ uVar3) + local_4c[1];
+  uVar6 = (uVar1 >> 0x1c | uVar1 * 0x10) + uVar3;
+  uVar1 = uVar2 + 0x4bdecfa9 + (uVar5 ^ uVar3 ^ uVar6) + local_3c;
+  uVar2 = (uVar1 >> 0x15 | uVar1 * 0x800) + uVar6;
+  uVar1 = uVar5 + 0xf6bb4b60 + (uVar2 ^ uVar3 ^ uVar6) + local_30;
+  uVar5 = (uVar1 >> 0x10 | uVar1 * 0x10000) + uVar2;
+  uVar1 = uVar3 + 0xbebfbc70 + (uVar2 ^ uVar5 ^ uVar6) + local_24;
+  uVar3 = (uVar1 * 0x800000 | uVar1 >> 9) + uVar5;
+  uVar1 = uVar6 + 0x289b7ec6 + (uVar2 ^ uVar5 ^ uVar3) + local_18;
+  uVar6 = (uVar1 >> 0x1c | uVar1 * 0x10) + uVar3;
+  uVar1 = uVar2 + 0xeaa127fa + (uVar5 ^ uVar3 ^ uVar6) + local_4c[0];
+  uVar2 = (uVar1 >> 0x15 | uVar1 * 0x800) + uVar6;
+  uVar1 = uVar5 + 0xd4ef3085 + (uVar2 ^ uVar3 ^ uVar6) + local_4c[3];
+  uVar5 = (uVar1 >> 0x10 | uVar1 * 0x10000) + uVar2;
+  uVar1 = uVar3 + 0x4881d05 + (uVar2 ^ uVar5 ^ uVar6) + local_34;
+  uVar3 = (uVar1 * 0x800000 | uVar1 >> 9) + uVar5;
+  uVar1 = uVar6 + 0xd9d4d039 + (uVar2 ^ uVar5 ^ uVar3) + local_28;
+  uVar6 = (uVar1 >> 0x1c | uVar1 * 0x10) + uVar3;
+  uVar1 = uVar2 + 0xe6db99e5 + (uVar5 ^ uVar3 ^ uVar6) + local_1c;
+  uVar2 = (uVar1 >> 0x15 | uVar1 * 0x800) + uVar6;
+  uVar1 = uVar5 + 0x1fa27cf8 + (uVar2 ^ uVar3 ^ uVar6) + local_10;
+  uVar5 = (uVar1 >> 0x10 | uVar1 * 0x10000) + uVar2;
+  uVar1 = uVar3 + 0xc4ac5665 + (uVar2 ^ uVar5 ^ uVar6) + local_4c[2];
+  uVar9 = (uVar1 * 0x800000 | uVar1 >> 9) + uVar5;
+  uVar1 = uVar6 + 0xf4292244 + ((~uVar2 | uVar9) ^ uVar5) + local_4c[0];
+  uVar3 = (uVar1 >> 0x1a | uVar1 * 0x40) + uVar9;
+  uVar1 = uVar2 + 0x432aff97 + ((~uVar5 | uVar3) ^ uVar9) + local_30;
+  uVar6 = (uVar1 >> 0x16 | uVar1 * 0x400) + uVar3;
+  uVar1 = uVar5 + 0xab9423a7 + ((~uVar9 | uVar6) ^ uVar3) + local_14;
+  uVar2 = (uVar1 >> 0x11 | uVar1 * 0x8000) + uVar6;
+  uVar1 = uVar9 + 0xfc93a039 + ((~uVar3 | uVar2) ^ uVar6) + local_38;
+  uVar5 = (uVar1 * 0x200000 | uVar1 >> 0xb) + uVar2;
+  uVar1 = uVar3 + 0x655b59c3 + ((~uVar6 | uVar5) ^ uVar2) + local_1c;
+  uVar3 = (uVar1 >> 0x1a | uVar1 * 0x40) + uVar5;
+  uVar1 = uVar6 + 0x8f0ccc92 + ((~uVar2 | uVar3) ^ uVar5) + local_4c[3];
+  uVar6 = (uVar1 >> 0x16 | uVar1 * 0x400) + uVar3;
+  uVar1 = (uVar2 - 0x100b83) + ((~uVar5 | uVar6) ^ uVar3) + local_24;
+  uVar2 = (uVar1 >> 0x11 | uVar1 * 0x8000) + uVar6;
+  uVar1 = uVar5 + 0x85845dd1 + ((~uVar3 | uVar2) ^ uVar6) + local_4c[1];
+  uVar5 = (uVar1 * 0x200000 | uVar1 >> 0xb) + uVar2;
+  uVar1 = uVar3 + 0x6fa87e4f + ((~uVar6 | uVar5) ^ uVar2) + local_2c;
+  uVar3 = (uVar1 >> 0x1a | uVar1 * 0x40) + uVar5;
+  uVar1 = uVar6 + 0xfe2ce6e0 + ((~uVar2 | uVar3) ^ uVar5) + local_10;
+  uVar6 = (uVar1 >> 0x16 | uVar1 * 0x400) + uVar3;
+  uVar1 = uVar2 + 0xa3014314 + ((~uVar5 | uVar6) ^ uVar3) + local_34;
+  uVar2 = (uVar1 >> 0x11 | uVar1 * 0x8000) + uVar6;
+  uVar1 = uVar5 + 0x4e0811a1 + ((~uVar3 | uVar2) ^ uVar6) + local_18;
+  uVar5 = (uVar1 * 0x200000 | uVar1 >> 0xb) + uVar2;
+  uVar1 = uVar3 + 0xf7537e82 + ((~uVar6 | uVar5) ^ uVar2) + local_3c;
+  uVar9 = (uVar1 >> 0x1a | uVar1 * 0x40) + uVar5;
+  uVar1 = uVar6 + 0xbd3af235 + ((~uVar2 | uVar9) ^ uVar5) + local_20;
+  uVar3 = (uVar1 >> 0x16 | uVar1 * 0x400) + uVar9;
+  uVar1 = uVar2 + 0x2ad7d2bb + ((~uVar5 | uVar3) ^ uVar9) + local_4c[2];
+  uVar6 = (uVar1 >> 0x11 | uVar1 * 0x8000) + uVar3;
+  uVar1 = uVar5 + 0xeb86d391 + ((~uVar9 | uVar6) ^ uVar3) + local_28;
+  *param_1 = uVar9 + *param_1;
+  param_1[1] = (uVar1 * 0x200000 | uVar1 >> 0xb) + param_1[1] + uVar6;
+  param_1[2] = param_1[2] + uVar6;
+  param_1[3] = param_1[3] + uVar3;
+  memset(local_4c,0,0x40);
+  return;
+}
+
+

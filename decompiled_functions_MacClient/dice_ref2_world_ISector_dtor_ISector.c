@@ -1,0 +1,18 @@
+/*
+ * Program: Battlefield 1942
+ * Function: dice::ref2::world::ISector::~ISector
+ * Entry: 00809fd8
+ * Naming: semantic
+ */
+
+
+/* dice::ref2::world::ISector::~ISector() */
+
+void __thiscall dice::ref2::world::ISector::~ISector(ISector *this)
+
+{
+  *(undefined **)this = &DAT_00967520;
+  return;
+}
+
+

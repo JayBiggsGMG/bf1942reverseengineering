@@ -1,0 +1,37 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_00575a81
+ * Entry: 00575a81
+ * Naming: address-based
+ */
+
+
+undefined4 FUN_00575a81(undefined4 param_1,undefined4 param_2)
+
+{
+  char cVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int *in_ECX;
+  
+  iVar2 = FUN_005752a3(param_1);
+  cVar1 = FUN_0057526f(param_1,iVar2);
+  if (cVar1 == '\0') {
+    iVar3 = thunk_FUN_00494e6c(0x24);
+    if (iVar3 == 0) {
+      uVar4 = 0;
+    }
+    else {
+      uVar4 = FUN_00575224(param_1,param_2,*(undefined4 *)(*in_ECX + iVar2 * 4));
+    }
+    *(undefined4 *)(*in_ECX + iVar2 * 4) = uVar4;
+    uVar4 = 1;
+  }
+  else {
+    uVar4 = 0;
+  }
+  return uVar4;
+}
+
+

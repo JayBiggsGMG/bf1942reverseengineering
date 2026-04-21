@@ -1,0 +1,42 @@
+/*
+ * Program: Battlefield 1942
+ * Function: std::__tree_deleter<std::pair<unsigned_int_const,unsigned_long>,std::__base_value_compare<unsigned_int,unsigned_long,std::less<unsigned_int>>,std::allocator<std::pair<unsigned_int_const,unsigned_long>>>::insert_one
+ * Entry: 00825b8c
+ * Naming: semantic
+ */
+
+
+/* std::__tree_deleter<std::pair<unsigned int const, unsigned long>,
+   std::__base_value_compare<unsigned int, unsigned long, std::less<unsigned int> >,
+   std::allocator<std::pair<unsigned int const, unsigned long> > >::insert_one(std::pair<unsigned
+   int const, unsigned long> const&) */
+
+void std::
+     __tree_deleter<std::pair<unsigned_int_const,unsigned_long>,std::__base_value_compare<unsigned_int,unsigned_long,std::less<unsigned_int>>,std::allocator<std::pair<unsigned_int_const,unsigned_long>>>
+     ::insert_one(pair *param_1)
+
+{
+  undefined8 uVar1;
+  undefined4 uVar2;
+  __tree_deleter<std::pair<unsigned_int_const,unsigned_long>,std::__base_value_compare<unsigned_int,unsigned_long,std::less<unsigned_int>>,std::allocator<std::pair<unsigned_int_const,unsigned_long>>>
+  *p_Var3;
+  uint *in_r5;
+  undefined1 local_20;
+  undefined1 local_1f [3];
+  int local_1c [7];
+  
+  uVar1 = __ZNSt14__tree_deleterISt4pairIKjmESt20__base_value_compareIjmSt4lessIjEESaIS2_EE9find_leafIS2_EEPNS8_4nodeERKT_RSM_Ru7__bool8SR_
+                    ((undefined8)_p_Var3,in_r5,local_1c,&local_20,local_1f);
+  if ((local_1c[0] == 0) || (*(uint *)(local_1c[0] + 0xc) < *in_r5)) {
+    uVar2 = insert_node_at(_p_Var3,uVar1,local_20,local_1f[0],in_r5);
+    *(undefined4 *)param_1 = uVar2;
+    param_1[4] = DAT_0090839c;
+  }
+  else {
+    *(int *)param_1 = local_1c[0];
+    param_1[4] = DAT_0090839d;
+  }
+  return;
+}
+
+

@@ -1,0 +1,30 @@
+/*
+ * Program: Battlefield 1942
+ * Function: dice::ref2::rend::PCDX8Renderer::getDX8ClearFlags
+ * Entry: 0023582c
+ * Naming: semantic
+ */
+
+
+/* dice::ref2::rend::PCDX8Renderer::getDX8ClearFlags(unsigned int) */
+
+ulonglong __thiscall
+dice::ref2::rend::PCDX8Renderer::getDX8ClearFlags(PCDX8Renderer *this,uint param_1)
+
+{
+  ulonglong uVar1;
+  
+  uVar1 = 0;
+  if ((param_1 & 4) != 0) {
+    uVar1 = 4;
+  }
+  if ((param_1 & 2) != 0) {
+    uVar1 = uVar1 | 2;
+  }
+  if ((param_1 & 1) == 0) {
+    return uVar1;
+  }
+  return uVar1 | 1;
+}
+
+

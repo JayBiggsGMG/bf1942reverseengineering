@@ -1,0 +1,26 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: thunk_FUN_0046fe2e
+ * Entry: 00408855
+ * Naming: address-based
+ */
+
+
+void thunk_FUN_0046fe2e(void)
+
+{
+  int in_ECX;
+  
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::operator=
+            ((basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             (in_ECX + 0xc),
+             (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             &stack0x00000004);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            ((basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+             &stack0x00000004);
+  return;
+}
+
+

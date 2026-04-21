@@ -1,0 +1,45 @@
+// Original: getReturnValueAsString
+// Cleaned: getReturnValueAsString
+// Address: 0x083A7920
+
+
+/* dice::ref2::geom::(anonymous namespace)::ConsoleClass196::getReturnValueAsString() const */
+
+undefined4 * dice::ref2::geom::(anonymous_namespace)::ConsoleClass196::getReturnValueAsString(void)
+
+{
+  undefined4 *in_stack_00000004;
+  int in_stack_00000008;
+  undefined *local_fc;
+  undefined4 local_f8 [20];
+  int local_a8;
+  undefined *local_a4;
+  ios_base local_a0 [144];
+  
+  if (*(char *)(in_stack_00000008 + 0xa0) == '\0') {
+    LOCK();
+    DAT_08712738 = DAT_08712738 + 1;
+    UNLOCK();
+    *in_stack_00000004 = &DAT_0871273c;
+  }
+  else {
+    std::ios_base::ios_base(local_a0);
+    local_a4 = (undefined *)0x8712490;
+    std::ostream::ostream((ostream *)&local_fc,(streambuf *)(std::ostringstream::VTT + 4));
+    local_fc = &DAT_0871267c;
+    local_a4 = &DAT_08712690;
+    std::stringbuf::stringbuf((stringbuf *)local_f8,0x10);
+    std::ios::init((EVP_PKEY_CTX *)&local_a4);
+    std::ostream::operator<<((ostream *)&local_fc,(double)*(float *)(in_stack_00000008 + 0xa4));
+    std::stringbuf::str();
+    local_fc = &DAT_0871267c;
+    local_a4 = &DAT_08712690;
+    local_f8[0] = 0x8712610;
+    std::string::_Rep::_M_dispose((allocator *)(local_a8 + -0xc));
+    std::streambuf::~streambuf((streambuf *)local_f8);
+    std::ostream::~ostream((ostream *)&local_fc);
+    std::ios::~ios((ios *)&local_a4);
+  }
+  return in_stack_00000004;
+}
+

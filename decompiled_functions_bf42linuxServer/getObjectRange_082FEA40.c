@@ -1,0 +1,16 @@
+// Original: getObjectRange
+// Cleaned: getObjectRange
+// Address: 0x082FEA40
+
+
+/* dice::ref2::world::(anonymous namespace)::ConsoleClass528::getObjectRange() const */
+
+void __thiscall
+dice::ref2::world::(anonymous_namespace)::ConsoleClass528::getObjectRange(ConsoleClass528 *this)
+
+{
+  *(undefined4 *)this = 0;
+  *(undefined4 *)(this + 4) = 0;
+  return;
+}
+

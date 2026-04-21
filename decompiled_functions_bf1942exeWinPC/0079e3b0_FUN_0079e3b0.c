@@ -1,0 +1,38 @@
+// Function: FUN_0079e3b0
+// Address: 0079e3b0
+
+
+int __thiscall FUN_0079e3b0(int param_1,int param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  
+  if (param_1 != param_2) {
+    puVar1 = *(undefined4 **)(param_2 + 4);
+    if (puVar1 == (undefined4 *)0x0) {
+      uVar4 = 0;
+    }
+    else {
+      uVar4 = *puVar1;
+    }
+    puVar2 = *(undefined4 **)(param_1 + 4);
+    if (puVar2 == (undefined4 *)0x0) {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = *puVar2;
+    }
+    FUN_0078ffe0(&param_2,uVar3,puVar2);
+    uVar3 = 0;
+    if (*(undefined4 **)(param_1 + 4) != (undefined4 *)0x0) {
+      uVar3 = **(undefined4 **)(param_1 + 4);
+    }
+    FUN_00718e60(uVar3,uVar4,puVar1,param_2);
+  }
+  return param_1;
+}
+
+

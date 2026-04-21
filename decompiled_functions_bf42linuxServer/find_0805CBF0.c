@@ -1,0 +1,45 @@
+// Original: find
+// Cleaned: find
+// Address: 0x0805CBF0
+
+
+/* std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned short>,
+   std::_Select1st<std::pair<unsigned int const, unsigned short> >, std::less<unsigned int>,
+   std::allocator<std::pair<unsigned int const, unsigned short> > >::find(unsigned int const&) */
+
+uint * std::
+       _Rb_tree<unsigned_int,std::pair<unsigned_int_const,unsigned_short>,std::_Select1st<std::pair<unsigned_int_const,unsigned_short>>,std::less<unsigned_int>,std::allocator<std::pair<unsigned_int_const,unsigned_short>>>
+       ::find(uint *param_1)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint *in_stack_00000008;
+  uint *in_stack_0000000c;
+  
+  uVar1 = *in_stack_00000008;
+  uVar4 = uVar1;
+  if (*(uint *)(uVar1 + 4) != 0) {
+    uVar2 = *(uint *)(uVar1 + 4);
+    do {
+      if (*(uint *)(uVar2 + 0x10) < *in_stack_0000000c) {
+        uVar3 = *(uint *)(uVar2 + 0xc);
+      }
+      else {
+        uVar3 = *(uint *)(uVar2 + 8);
+        uVar4 = uVar2;
+      }
+      uVar2 = uVar3;
+    } while (uVar3 != 0);
+  }
+  if ((uVar4 == uVar1) || (*in_stack_0000000c < *(uint *)(uVar4 + 0x10))) {
+    *param_1 = uVar1;
+  }
+  else {
+    *param_1 = uVar4;
+  }
+  return param_1;
+}
+

@@ -1,0 +1,21 @@
+/*
+ * Program: Battlefield 1942
+ * Function: std::vector<dice::ref2::Vec2,std::allocator<dice::ref2::Vec2>>::~vector
+ * Entry: 00819fe4
+ * Naming: semantic
+ */
+
+
+/* std::vector<dice::ref2::Vec2, std::allocator<dice::ref2::Vec2> >::~vector() */
+
+void __thiscall
+std::vector<dice::ref2::Vec2,std::allocator<dice::ref2::Vec2>>::~vector
+          (vector<dice::ref2::Vec2,std::allocator<dice::ref2::Vec2>> *this)
+
+{
+  __vec_deleter<dice::ref2::Vec2,std::allocator<dice::ref2::Vec2>>::~__vec_deleter
+            ((__vec_deleter<dice::ref2::Vec2,std::allocator<dice::ref2::Vec2>> *)this);
+  return;
+}
+
+

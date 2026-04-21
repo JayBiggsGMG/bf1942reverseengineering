@@ -1,0 +1,14 @@
+// Original: ~BAPOpAdd
+// Cleaned: BAPOpAdd
+// Address: 0x085B77E0
+
+
+/* dice::bf::ai::BAPOpAdd<int>::~BAPOpAdd() */
+
+void __thiscall dice::bf::ai::BAPOpAdd<int>::~BAPOpAdd(BAPOpAdd<int> *this)
+
+{
+  *(undefined ***)this = &PTR__BAPExpression_0870dfd8;
+  return;
+}
+

@@ -1,0 +1,26 @@
+// Function: FUN_006a0db0
+// Address: 006a0db0
+
+
+void FUN_006a0db0(int *param_1)
+
+{
+  char cVar1;
+  int *piVar2;
+  
+  cVar1 = *(char *)((int)param_1 + 0x31);
+  while (cVar1 == '\0') {
+    FUN_006a0db0(param_1[2]);
+    piVar2 = (int *)*param_1;
+    std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+    ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+              ((basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+               (param_1 + 3));
+    FUN_0045bb60(param_1);
+    param_1 = piVar2;
+    cVar1 = *(char *)((int)piVar2 + 0x31);
+  }
+  return;
+}
+
+

@@ -1,0 +1,20 @@
+/*
+ * Program: Battlefield 1942
+ * Function: dice::meme::BfVerticalScrollExNode::~BfVerticalScrollExNode
+ * Entry: 008c9ccc
+ * Naming: semantic
+ */
+
+
+/* dice::meme::BfVerticalScrollExNode::~BfVerticalScrollExNode() */
+
+void __thiscall
+dice::meme::BfVerticalScrollExNode::~BfVerticalScrollExNode(BfVerticalScrollExNode *this)
+
+{
+  *(undefined ***)this = &PTR__Node_0093160c;
+  Object::~Object((Object *)this);
+  return;
+}
+
+

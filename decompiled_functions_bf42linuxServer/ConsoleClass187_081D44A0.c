@@ -1,0 +1,16 @@
+// Original: ~ConsoleClass187
+// Cleaned: ConsoleClass187
+// Address: 0x081D44A0
+
+
+/* dice::ref2::world::(anonymous namespace)::ConsoleClass187::~ConsoleClass187() */
+
+void __thiscall
+dice::ref2::world::(anonymous_namespace)::ConsoleClass187::~ConsoleClass187(ConsoleClass187 *this)
+
+{
+  *(undefined ***)this = &PTR__ConsoleClass187_086cfba8;
+  ConsoleObjectBaseImpl::~ConsoleObjectBaseImpl((ConsoleObjectBaseImpl *)this);
+  return;
+}
+

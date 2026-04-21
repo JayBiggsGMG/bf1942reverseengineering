@@ -1,0 +1,85 @@
+/*
+ * Program: Battlefield 1942
+ * Function: std::__vec_deleter<dice::ref2::fx::Shadow,std::allocator<dice::ref2::fx::Shadow>>::append_realloc
+ * Entry: 0087cfec
+ * Naming: semantic
+ */
+
+
+/* std::__vec_deleter<dice::ref2::fx::Shadow, std::allocator<dice::ref2::fx::Shadow>
+   >::append_realloc(unsigned long, dice::ref2::fx::Shadow const&, Metrowerks::int2type<0>) */
+
+void std::__vec_deleter<dice::ref2::fx::Shadow,std::allocator<dice::ref2::fx::Shadow>>::
+     append_realloc(__vec_deleter<dice::ref2::fx::Shadow,std::allocator<dice::ref2::fx::Shadow>>
+                    *param_1,ulong param_2,Shadow *param_3)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  void *pvVar5;
+  Shadow *pSVar6;
+  Shadow *this;
+  longlong lVar7;
+  Shadow *pSVar8;
+  void *local_30;
+  int local_2c;
+  int local_28;
+  uint local_24;
+  
+  iVar4 = grow_by(param_1,param_2);
+  local_30 = (void *)0x0;
+  local_2c = 0;
+  local_28 = 0;
+  local_24 = 0;
+  pvVar5 = operator_new(iVar4 * 0x44);
+  if ((longlong)(int)pvVar5 != 0) {
+    local_24 = *(uint *)(param_1 + 4);
+    lVar7 = (longlong)(int)pvVar5 + (ulonglong)local_24 * 0x44;
+    local_30 = pvVar5;
+    local_28 = iVar4;
+    for (; param_2 != 0; param_2 = param_2 - 1) {
+      pSVar6 = operator_new(0x44,(void *)lVar7);
+      if (pSVar6 != (Shadow *)0x0) {
+        dice::ref2::fx::Shadow::Shadow(pSVar6,param_3);
+      }
+      lVar7 = lVar7 + 0x44;
+      local_2c = local_2c + 1;
+    }
+    pSVar6 = *(Shadow **)param_1;
+    pSVar8 = pSVar6 + *(int *)(param_1 + 4) * 0x44;
+    pvVar5 = (void *)((int)local_30 + *(int *)(param_1 + 4) * 0x44);
+    if (pSVar6 < pSVar8) {
+      while (pSVar6 < pSVar8) {
+        pvVar5 = (void *)((int)pvVar5 + -0x44);
+        pSVar8 = pSVar8 + -0x44;
+        this = operator_new(0x44,pvVar5);
+        if (this != (Shadow *)0x0) {
+          dice::ref2::fx::Shadow::Shadow(this,pSVar8);
+        }
+        local_24 = local_24 - 1;
+        local_2c = local_2c + 1;
+      }
+    }
+    uVar1 = *(undefined4 *)(param_1 + 8);
+    *(int *)(param_1 + 8) = local_28;
+    uVar2 = *(undefined4 *)param_1;
+    *(void **)param_1 = local_30;
+    uVar3 = *(undefined4 *)(param_1 + 4);
+    *(int *)(param_1 + 4) = local_2c;
+    local_30 = (void *)uVar2;
+    local_2c = uVar3;
+    local_28 = uVar1;
+    __vec_deleter_helper<dice::ref2::fx::Shadow,std::allocator<dice::ref2::fx::Shadow>>::
+    ~__vec_deleter_helper
+              ((__vec_deleter_helper<dice::ref2::fx::Shadow,std::allocator<dice::ref2::fx::Shadow>>
+                *)&local_30);
+    return;
+  }
+  _fprintf((FILE *)&DAT_00950758,"Memory allocation failure");
+                    /* WARNING: Subroutine does not return */
+  _abort();
+}
+
+

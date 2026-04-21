@@ -1,0 +1,160 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_004b11e0
+ * Entry: 004b11e0
+ * Naming: address-based
+ */
+
+
+void FUN_004b11e0(int *param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 *in_ECX;
+  
+  FUN_008fd16e();
+  *in_ECX = &PTR_LAB_00b0cda0;
+  thunk_FUN_004b11c7();
+  thunk_FUN_004acc41();
+  thunk_FUN_004acc78();
+  thunk_FUN_00498cb8();
+  thunk_FUN_0047fdc3();
+  in_ECX[0x56] = 0x3f800000;
+  in_ECX[0x57] = 0x3f800000;
+  in_ECX[0x58] = 0x3f800000;
+  in_ECX[0x59] = 0x3f800000;
+  in_ECX[0x5a] = 0x3f800000;
+  in_ECX[0x5b] = 0x3f800000;
+  in_ECX[0x5c] = 0x3f800000;
+  in_ECX[0x5d] = 0x3f800000;
+  in_ECX[0x6e] = 0x3f800000;
+  in_ECX[0x6f] = 0x3f800000;
+  in_ECX[0x70] = 0x3f800000;
+  in_ECX[0x71] = 0x3f800000;
+  in_ECX[0x72] = 0x3f800000;
+  in_ECX[0x73] = 0x3f800000;
+  in_ECX[0x74] = 0x3f800000;
+  in_ECX[0x75] = 0x3f800000;
+  in_ECX[9] = param_2;
+  in_ECX[10] = param_1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))(&DAT_00af4230);
+  in_ECX[0x1c] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Icon_mapbar_small.tga");
+  in_ECX[0x1d] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/map_dot.tga");
+  in_ECX[0x1e] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/minimap_icon_ring_32x32.tga");
+  in_ECX[0x20] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/minimap_icon_soldier_16x16.tga");
+  in_ECX[0x22] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/map_dot.tga");
+  in_ECX[0x21] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/map_circle.tga");
+  in_ECX[0x1f] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))(&DAT_00af4230);
+  in_ECX[0x23] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))(&DAT_00af4230);
+  in_ECX[0x24] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))(&DAT_00af4230);
+  in_ECX[0x25] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))(&DAT_00af4230);
+  in_ECX[0x26] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("conp_neutral.tga");
+  in_ECX[0x27] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))(&DAT_00af4230);
+  in_ECX[0x28] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))(&DAT_00af4230);
+  in_ECX[0x29] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/map_medic.tga");
+  in_ECX[0x38] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/map_engineer.tga");
+  in_ECX[0x39] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/artillery_minimap_camview_128x128.tga");
+  in_ECX[0x3a] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/artillery_minimap_camview_128x128.tga");
+  in_ECX[0x3b] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Submarine/sonar.tga");
+  in_ECX[0x34] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/map_dot.tga");
+  in_ECX[0x35] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Objectives/Objective000.dds");
+  in_ECX[0x2a] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Objectives/Objective012.dds");
+  in_ECX[0x2b] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Objectives/Objective025.dds");
+  in_ECX[0x2c] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Objectives/Objective037.dds");
+  in_ECX[0x2d] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Objectives/Objective050.dds");
+  in_ECX[0x2e] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Objectives/Objective062.dds");
+  in_ECX[0x2f] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Objectives/Objective075.dds");
+  in_ECX[0x30] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Objectives/Objective087.dds");
+  in_ECX[0x31] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/Objectives/Objective100.dds");
+  in_ECX[0x32] = uVar1;
+  uVar1 = (**(code **)(*param_1 + 0x8c))("Minimap/minimap_icon_stationary_16x16.tga");
+  in_ECX[0x11] = 0;
+  in_ECX[0x33] = uVar1;
+  in_ECX[0x1a] = 0;
+  in_ECX[0xf] = 0xffffffff;
+  *(undefined1 *)(in_ECX + 0x10) = 0;
+  *(undefined1 *)((int)in_ECX + 0x41) = 0;
+  in_ECX[0x1b] = 0;
+  in_ECX[0x37] = 0;
+  *(undefined1 *)(in_ECX + 0xe) = 0;
+  in_ECX[0x42] = 0;
+  in_ECX[0x12] = 0;
+  in_ECX[0x43] = 0;
+  *(undefined1 *)(in_ECX + 0x44) = 0;
+  in_ECX[0x36] = 0;
+  in_ECX[0x13] = 0;
+  *(undefined1 *)(in_ECX + 0x4b) = 0;
+  in_ECX[0x14] = 0x3f800000;
+  in_ECX[0x15] = 0x3f800000;
+  in_ECX[0x18] = 0;
+  in_ECX[0x19] = 0;
+  in_ECX[0x40] = 0;
+  in_ECX[0x41] = 0;
+  in_ECX[0x47] = 0;
+  in_ECX[99] = 0xbe0f5c29;
+  *(undefined1 *)(in_ECX + 0x6c) = 0;
+  in_ECX[100] = 0x3e0f5c29;
+  *(undefined1 *)((int)in_ECX + 0x1b1) = 0;
+  *(undefined1 *)((int)in_ECX + 0x1b2) = 0;
+  in_ECX[0x66] = 0xbe0f5c29;
+  *(undefined1 *)((int)in_ECX + 0x1b3) = 0;
+  *(undefined1 *)(in_ECX + 0x6d) = 0;
+  in_ECX[0x67] = 0x3e0f5c29;
+  *(undefined1 *)((int)in_ECX + 0x1b5) = 0;
+  *(undefined1 *)(in_ECX + 0x55) = 0;
+  in_ECX[0x68] = 0xbe0f5c29;
+  in_ECX[0x5e] = 0xbfbeb852;
+  in_ECX[0x5f] = 0xbf028f5c;
+  in_ECX[0x69] = 0x3e0f5c29;
+  in_ECX[0x60] = 0xbefae148;
+  in_ECX[0x61] = 0x3efae148;
+  in_ECX[0x62] = 0xbf59999a;
+  in_ECX[0x65] = 0x3f5c28f6;
+  in_ECX[0x6e] = 0x3f7f0004;
+  in_ECX[0x6f] = 0x3ea20000;
+  in_ECX[0x70] = 0x3ea20000;
+  in_ECX[0x71] = 0x3f800000;
+  in_ECX[0x72] = 0x3e980000;
+  in_ECX[0x73] = 0x3efe0002;
+  in_ECX[0x74] = 0x3f7f0004;
+  in_ECX[0x75] = 0x3f800000;
+  in_ECX[0x56] = 0;
+  in_ECX[0x57] = 0x3f800000;
+  in_ECX[0x58] = 0;
+  in_ECX[0x59] = 0x3f800000;
+  in_ECX[0x5a] = 0;
+  in_ECX[0x5b] = 0x3f800000;
+  in_ECX[0x5c] = 0;
+  in_ECX[0x5d] = 0x3f800000;
+  return;
+}
+
+

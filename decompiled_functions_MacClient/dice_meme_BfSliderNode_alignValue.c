@@ -1,0 +1,29 @@
+/*
+ * Program: Battlefield 1942
+ * Function: dice::meme::BfSliderNode::alignValue
+ * Entry: 00603a68
+ * Naming: semantic
+ */
+
+
+/* dice::meme::BfSliderNode::alignValue(dice::meme::System&, dice::meme::Coordinate2&) */
+
+void __thiscall
+dice::meme::BfSliderNode::alignValue(BfSliderNode *this,System *param_1,Coordinate2 *param_2)
+
+{
+  double dVar1;
+  double dVar2;
+  
+  if (*(int *)(this + 0x40) != 0) {
+    dVar1 = (double)sliderWidth(this,param_2);
+    dVar2 = (double)((float)((double)*(float *)param_2 - dVar1) /
+                    (*(float *)(this + 0x38) - *(float *)(this + 0x34)));
+    dVar1 = (double)(**(code **)(**(int **)(this + 0x40) + 0x50))(*(int **)(this + 0x40),param_1);
+    *(float *)(this + 0x30) =
+         (float)(dVar2 * (double)(float)(dVar1 - (double)*(float *)(this + 0x34)));
+  }
+  return;
+}
+
+

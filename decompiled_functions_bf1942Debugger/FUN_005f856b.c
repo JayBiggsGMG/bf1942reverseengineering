@@ -1,0 +1,32 @@
+/*
+ * Program: BF1942_r.exe
+ * Function: FUN_005f856b
+ * Entry: 005f856b
+ * Naming: address-based
+ */
+
+
+void FUN_005f856b(void)
+
+{
+  int iVar1;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_3c [28];
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_20 [28];
+  
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_20,"");
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+            (local_3c,"Engine\\WorldPhysics\\PointResponse.cpp");
+  iVar1 = FUN_006018db(4,local_3c,0x5b,local_20);
+  std::operator<<((basic_ostream<char,struct_std::char_traits<char>_> *)(iVar1 + 0x40),
+                  "PointResponsePhysics shouldn\'t use resetNextToCheck");
+  FUN_00601a5c();
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_3c);
+  std::basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>::
+  ~basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>(local_20);
+  return;
+}
+
+
