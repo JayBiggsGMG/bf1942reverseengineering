@@ -128,3 +128,31 @@ Direct call edges confirmed through decompiled function analysis (no inference):
 
 - **Failed export entries:**
   - None in final run (0).
+
+## [CONFIRMED] BFPlayer Cross-Build Field Anchors
+- The Linux dedicated server and Mac client expose the same `dice::bf::BFPlayer` semantic object, with the same identity and gameplay fields but different ABI/STL lowering.
+- **Stable identity block:**
+  - Linux: `name +0x44`, `vehicle +0x4c`, `camera +0x50`, `inputId +0x54`, `playerId +0x58`
+  - Mac: `name +0x44`, `vehicle +0x54`, `camera +0x58`, `inputId +0x5c`, `playerId +0x60`
+- **Stable gameplay/state block:**
+  - Linux: `isAI +0x78`, `isAlive +0x79`, `team +0x7c`, `spawnGroup +0x90`, `isRemote +0x14a`
+  - Mac: `isAI +0x88`, `isAlive +0x89`, `team +0x8c`, `kit +0x90`, `spawnGroup +0xa0`, `isRemote +0x162`
+- `setTeam` behavior matches across Linux and Mac: changing team clears the current spawn group before storing the new team value.
+- Evidence files:
+  - Linux constructor and accessors: `decompiled_functions_bf42linuxServer/BFPlayer.c`, `getName.c`, `getId.c`, `getVehicle.c`, `getCamera.c`, `setTeam.c`, `setVehicle.c`, `setSpawnGroup.c`
+  - Mac constructor and accessors: `decompiled_functions_MacClient/dice_bf_BFPlayer.c`, `dice_bf_BFPlayer_getName.c`, `dice_bf_BFPlayer_getId.c`, `dice_bf_BFPlayer_getVehicle.c`, `dice_bf_BFPlayer_getCamera.c`, `dice_bf_BFPlayer_setTeam.c`, `dice_bf_BFPlayer_setKit.c`, `dice_bf_BFPlayer_setSpawnGroup.c`
+
+## [CONFIRMED] WinPC BFPlayer Team/SpawnGroup Anchor
+- The numeric Windows PC export contains a strong BFPlayer `setTeam` semantic match at `FUN_00407600`:
+  - compares `*(int *)(player + 0xac)` against the incoming team
+  - clears `*(int *)(player + 0xc4)` when the team changes
+  - writes the new team back to `*(int *)(player + 0xac)`
+  - performs the same current-player side effect seen in the Mac `setTeam` path
+- Supporting wrapper `FUN_0043eca0` reads the current-player object and exposes `*(int *)(player + 0xac)` through a helper path, strengthening the identification of `+0xac` as WinPC `team`.
+
+## [INFERRED] WinPC BFPlayer Offset Drift
+- Relative to the Mac client layout, the WinPC team/spawnGroup pair is shifted by `+0x20`:
+  - Mac: `team +0x8c`, `spawnGroup +0xa0`
+  - WinPC: `team +0xac`, `spawnGroup +0xc4`
+- This suggests the early identity block is likely displaced forward as well, but that remains unconfirmed in the current numeric export.
+- The WinPC script registration stubs confirm the same BFPlayer API surface for `setName`, `setTeam`, `setKit`, `setVehicle`, `getVehicle`, `setVehicleDestroyed`, and `setVehicleWithInputId`, even where direct semantic function labels are absent.

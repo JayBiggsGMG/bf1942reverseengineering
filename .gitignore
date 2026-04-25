@@ -30,3 +30,8 @@ mfc70.dll
 msvcr70.dll
 Uninstall.exe
 updatestatus.txt
+
+# Keep root documentation and project metadata tracked
+!/*.md
+!/*.json
+!/*.h

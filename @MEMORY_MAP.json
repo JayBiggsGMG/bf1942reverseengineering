@@ -135,6 +135,56 @@
     "008dcd10": "ClassID_Soldier",
     "008dcd3c": "ClassID_Projectile"
   },
+  "object_layouts": {
+    "BFPlayer": {
+      "linux_server": {
+        "confidence": "high",
+        "fields": {
+          "name": "0x44",
+          "vehicle": "0x4c",
+          "camera": "0x50",
+          "input_id": "0x54",
+          "player_id": "0x58",
+          "is_ai": "0x78",
+          "is_alive": "0x79",
+          "team": "0x7c",
+          "spawn_group": "0x90",
+          "is_remote": "0x14a"
+        }
+      },
+      "mac_client": {
+        "confidence": "high",
+        "fields": {
+          "name": "0x44",
+          "vehicle": "0x54",
+          "camera": "0x58",
+          "input_id": "0x5c",
+          "player_id": "0x60",
+          "is_ai": "0x88",
+          "is_alive": "0x89",
+          "team": "0x8c",
+          "kit": "0x90",
+          "spawn_group": "0xa0",
+          "is_remote": "0x162"
+        }
+      },
+      "windows_pc_client": {
+        "confidence": "mixed",
+        "confirmed_fields": {
+          "team": "0xac",
+          "spawn_group": "0xc4"
+        },
+        "evidence": {
+          "set_team_candidate": "FUN_00407600",
+          "supporting_wrapper": "FUN_0043eca0"
+        },
+        "notes": [
+          "FUN_00407600 clears +0xc4 when +0xac changes, matching Linux/Mac BFPlayer::setTeam semantics.",
+          "WinPC script registration stubs confirm BFPlayer API names setName, setTeam, setKit, setVehicle, getVehicle, setVehicleDestroyed, and setVehicleWithInputId."
+        ]
+      }
+    }
+  },
   "inferred_regions": {
     "0069/006B": "Config_Parsing_Traffic",
     "007A": "Physics_Collision_Cluster",
