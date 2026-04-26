@@ -6,6 +6,7 @@
   - `@MEMORY_MAP.json` = what is observed
   - `@bf1942_engine_knowledge_base.md` = what is inferred
   - `@AGENTS.md` = how to operate (this file)
+  - You may create new knowledge base files as needed and necessary to rationally keep information organized and readable by AI and human alike
 
 ## Analysis Conduct
 - Use Ghidra outputs as static analysis reference.
