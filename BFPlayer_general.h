@@ -96,9 +96,12 @@ typedef struct BFPlayer_Mac {
 } BFPlayer_Mac;
 
 typedef struct BFPlayer_WinPC_Partial {
-    uint8_t pad_000[0x0ac];
+    uint8_t pad_000[0x0a9];
+    uint8_t isAlive;                /* 0x0a9 confirmed via wrapper, death/spawn state transitions, and team-3 cross-build alignment */
+    uint8_t pad_0aa[2];
     int32_t team;                   /* 0x0ac confirmed via FUN_00407600 */
-    uint8_t pad_0b0[0x0c4 - 0x0b0];
+    int32_t field_b0_unknown;       /* 0x0b0 confirmed current-object wrapper; inferred dead-player selected kit/class cache used by deploy logic */
+    uint8_t pad_0b4[0x0c4 - 0x0b4];
     int32_t spawnGroup;             /* 0x0c4 confirmed via FUN_00407600 */
 } BFPlayer_WinPC_Partial;
 
@@ -107,7 +110,13 @@ typedef struct BFPlayer_WinPC_Partial {
  * - Mac team/spawnGroup sits at 0x08c/0x0a0.
  * - WinPC team/spawnGroup sits at 0x0ac/0x0c4.
  * - The confirmed WinPC pair therefore drifts by +0x20 relative to Mac.
- * - Earlier WinPC BFPlayer fields should not be treated as fixed until a second semantic anchor is recovered.
+ * - Current-object wrapper exports also prove fields at +0x0a9 and +0x0b0 exist on the same object.
+ * - WinPC +0x0a9 matches Linux/Mac isAlive by both behavior and relative position to team (team - 3).
+ * - Current-object wrappers also show WinPC BFPlayer-like vtable behavior:
+ *   +0x38 behaves like getVehicle, and +0x3c behaves like setVehicle/setVehicleWithInputId.
+ * - WinPC +0x0b0 also has same-player writes in dead-player deploy-selection paths and now best fits a selected kit/class cache; nearby deploy UI uses a controlled soldier/occupant-side DAT_008dcd10 entity field at +0x268 (index 0x9a) for the active class, which explains why a player-side cache may only matter while dead.
+ * - The nearby registration stubs around 0043ed30/0043f0d0 are not used here as names by adjacency alone.
+ * - Earlier WinPC BFPlayer fields should not be treated as fixed until a second semantic identity-block anchor is recovered.
  */
 
 #endif

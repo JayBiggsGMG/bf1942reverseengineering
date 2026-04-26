@@ -156,3 +156,112 @@ Direct call edges confirmed through decompiled function analysis (no inference):
   - WinPC: `team +0xac`, `spawnGroup +0xc4`
 - This suggests the early identity block is likely displaced forward as well, but that remains unconfirmed in the current numeric export.
 - The WinPC script registration stubs confirm the same BFPlayer API surface for `setName`, `setTeam`, `setKit`, `setVehicle`, `getVehicle`, `setVehicleDestroyed`, and `setVehicleWithInputId`, even where direct semantic function labels are absent.
+
+## [CONFIRMED] WinPC Current-Player Wrapper Cluster
+- The WinPC export contains a current-player wrapper family driven by `DAT_0097d76c + 0x50` that exposes fixed fields on the same object:
+  - `FUN_0043ead0` -> `isAlive` at `player + 0xa9`
+  - `FUN_0043eca0` -> dword field at `player + 0xac`
+  - `FUN_0043f050` -> dword field at `player + 0xb0`
+  - `FUN_0043ee80` -> dword field at `player + 0xc4`
+- `+0xa9`, `+0xac`, and `+0xc4` are currently named with high confidence (`isAlive`, `team`, and `spawnGroup`).
+- Nearby registration stubs in the same address cluster include `spawnGroup` and `vehicleHp`, but those names are not assigned to `+0xac` or `+0xb0` here by address adjacency alone.
+
+## [CONFIRMED] WinPC BFPlayer isAlive Anchor
+- WinPC `player + 0xa9` is now strong enough to identify as BFPlayer `isAlive`.
+- Supporting evidence:
+  - relative-position symmetry across builds:
+    - Linux: `isAlive +0x79`, `team +0x7c`
+    - Mac: `isAlive +0x89`, `team +0x8c`
+    - WinPC: `+0xa9` byte field, `team +0xac`
+  - direct WinPC state transitions:
+    - `FUN_004933d0` writes `+0xa9 = 0` in death/kill handling and `+0xa9 = 1` in the corresponding alive/spawn transition
+    - `FUN_006a2600` initializes `+0xa9` to `0`
+  - gameplay/UI behavior:
+    - `FUN_006ad0a0` enters `TIME_TO_SPAWN` handling when `+0xa9 == 0`
+    - `FUN_004af3b0` and `FUN_006a63e0` gate player/world actions on `+0xa9 != 0`
+
+## [CONFIRMED] WinPC +0xb0 Float Evidence Is Not Yet BFPlayer-Specific
+- Multiple WinPC uses treat a `+0xb0` field as float-backed, but the strongest current evidence belongs to a gravity/settings style class rather than a proven BFPlayer path.
+- Supporting evidence:
+  - `FUN_00462b30` writes a gravity-like scalar pair at `+0xa0`, `+0xb0`, and `+0xb4`
+  - `FUN_0045f440` / `FUN_0045f520` set and get that same float-backed `+0xb0`
+  - `FUN_004427f0` and related callers operate on the same gravity-like control path
+- Consequence:
+  - WinPC BFPlayer `+0xb0` remains confirmed as a same-current-object field through `FUN_0043f050`
+  - but it is not safe to name BFPlayer `+0xb0` from the existing float evidence
+
+## [INFERRED] WinPC Player Lookup Helper At DAT_0097d76c + 0x18
+- The WinPC manager/service method `*DAT_0097d76c + 0x18` appears to resolve a small player id/slot token to the same BFPlayer-like object family used by the current-player reconstruction.
+- Supporting evidence:
+  - `FUN_00490750` resolves a token through `+0x18` and immediately reads confirmed BFPlayer `team +0xac`
+  - `FUN_004679e0` and `FUN_00469360` resolve a token through `+0x18` and then read/write confirmed BFPlayer `isAlive +0xa9`, `team +0xac`, and inferred BFPlayer `+0xb0`
+  - `FUN_004afc90` resolves a token through `+0x18` and immediately forwards the result into player-state logic
+  - `FUN_0046a460` logs helper arguments as `id: %d name: %s` after resolving each one through `+0x18`
+  - `FUN_004a8b70` and `FUN_004a8ba0` call the current player's vtable `+0x44` and immediately feed that result into helper-driven player logic (`FUN_004a8940` / `FUN_004a89d0`)
+  - `FUN_0071e950` stores a player vtable `+0x44` result at `param_1 + 0x2c` and later resolves that stored value back through `+0x18`
+  - `FUN_0071e5d0` and `FUN_006e0380` use the same vtable `+0x44` result as a stable per-player key for UI/list bookkeeping
+  - `FUN_00716d90` copies a source object's `+0x44` field into `+0xa4`, `FUN_00450bc0` copies that into player `+0x120`, and `FUN_006a65b0` later resolves list-entry `+0x120` back through `+0x18`
+- Safe conclusion:
+  - `*DAT_0097d76c + 0x18` is a WinPC player lookup helper for a small player id/slot token
+  - that token round-trips through player-facing lists and a player vtable `+0x44` getter
+  - one concrete persistent path stores the token through source-object `+0x44` -> `+0xa4` -> player/list-entry `+0x120`
+- Still not safe:
+  - naming that token specifically as `inputId` or another exact BFPlayer field without stronger evidence
+
+## [INFERRED] WinPC BFPlayer +0xb0 Is A Dead-Player Selected Kit/Class Cache
+- WinPC BFPlayer `+0xb0` now has direct same-player writes in dead-player deploy logic, which is stronger than the earlier unrelated gravity/settings evidence.
+- Supporting evidence:
+  - `FUN_004679e0` writes `player + 0xb0` only when `player + 0xa9 == 0`
+  - `FUN_00469360` writes `player + 0xb0` only when `player + 0xa9 == 0`
+  - `FUN_006ccf50` calls `FUN_004679e0` only when the current player exists and `player + 0xa9 == 0`
+  - `FUN_00448520`, `FUN_006ccae0`, and `FUN_006ccb30` treat `DAT_00a5f1a8[0xc] + 0x84/+0x88` as a `0..4` soldier-class selector in the deploy UI
+  - `FUN_006cd070` forwards the current-player object and that class selector into a class-setting call
+  - `FUN_006ad0a0` maps `DAT_00a5f1a8[0xc] + 0x88` to soldier-class tooltips (`SCOUT`, `ASSAULT`, `AT`, `MEDIC`, `ENGINEER`)
+  - `FUN_006ad0a0` also sets controller `+0x88` from live entity field `piVar17[0x9a]`, which is the strongest current active-class source
+  - `FUN_00413380`, `FUN_00449b90`, and `FUN_00413430` fall back from other controlled objects to a nested `DAT_008dcd10` object before running class-sensitive logic, which is consistent with `DAT_008dcd10` being the controlled soldier/occupant-side entity
+- Consequence:
+  - BFPlayer `+0xb0` most likely caches the dead player's selected spawn kit/class on WinPC
+  - the live selected class appears to come from the controlled soldier/occupant-side entity rather than directly from BFPlayer, which fits `+0xb0` being needed mainly as a dead-player-side cache
+  - but it is still not safe to assign a final semantic name or claim more than that cache role
+  - no direct write has yet been found that restores `BFPlayer +0xb0` back into deploy controller `+0x84/+0x88`
+
+## [CONFIRMED] WinPC Current-Object Vehicle-Control Anchors
+- The WinPC current-object wrapper cluster around `FUN_004c20f0` and `FUN_004c2320` remains a strong vehicle-control anchor, but should now be described as BFPlayer-compatible rather than BFPlayer-exclusive.
+- The signature match to Linux/Mac BFPlayer is still meaningful:
+  - current-object vtable `+0x38` behaves like a vehicle getter
+  - current-object vtable `+0x3c` behaves like `setVehicle` / `setVehicleWithInputId`
+- Supporting evidence:
+  - `FUN_004c20f0` gets from `+0x38` and sets through `+0x3c` with `(object, -1)`
+  - `FUN_004c2320` sets through `+0x3c` with two explicit arguments
+  - Linux/Mac semantic `BFPlayer::setVehicle` takes `(IObject*, int)`, matching the `setVehicleWithInputId` shape
+  - adjacent registration stubs `FUN_004c1fa0` (`vehicle`) and `FUN_004c2150` (`setVehicleWithInputId`) provide the local naming bridge
+- Constraint:
+  - nearby functions `FUN_004c2730`, `FUN_004c28d0`, `FUN_004c2dc0`, and `FUN_004c34b0` show that this neighborhood is part of a broader object/property service
+- Consequence:
+  - this cluster still supports a current-object vehicle-control anchor
+  - but it does not by itself prove the underlying object is BFPlayer or reveal the BFPlayer `vehicle` field offset
+
+## [CONFIRMED] WinPC 004c1* Registration Neighborhood Is Mixed
+- The `004c11xx..004c23xx` registration neighborhood is not a clean BFPlayer-only block, so adjacent names in that range cannot safely be assigned to nearby numeric wrappers by address proximity.
+- Observed registrations from the same neighborhood include both manager-style and player/current-object style entries:
+  - `FUN_004c1120` -> `create`
+  - `FUN_004c13a0` -> `active`
+  - `FUN_004c15c0` -> `listPlayerClasses`
+  - `FUN_004c17a0` -> `saveAll`
+  - `FUN_004c1c60` -> `isNetwork`
+  - `FUN_004c1fa0` -> `vehicle`
+- Consequence:
+  - `FUN_004c1f60` is still only justified as an unnamed current-object `std::string` getter through vtable `+0x18`
+  - it is not yet safe to promote it to `getName`, `getId`, or another BFPlayer identity accessor without a stronger cross-build or call-site bridge
+  - Linux/Mac semantic `BFPlayer::getName` is a direct field return from `this + 0x44`, which weakens any attempt to map this WinPC generic-looking string vtable slot to BFPlayer `getName`
+
+## [CONFIRMED] WinPC Current-Object Wrapper Subset Inside DAT_0097d788 Family
+- Although the broader `DAT_0097d788` registration family is mixed, only a small subset of wrappers in that family directly dereference the same current-object source `(**(code **)(*DAT_0097d76c + 0x50))()`:
+  - `FUN_004c1c00`
+  - `FUN_004c1f60`
+  - `FUN_004c20f0`
+  - `FUN_004c2320`
+- This subset is the stronger local evidence cluster because it shares the same current-object fetch used by the already-confirmed `team`/`spawnGroup` wrapper family.
+- Practical consequence:
+  - `FUN_004c20f0` and `FUN_004c2320` remain useful same-object vehicle-control anchors
+  - but the broader `DAT_0097d788` registration family still cannot be treated as a BFPlayer-only naming surface

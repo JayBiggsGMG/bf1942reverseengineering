@@ -171,16 +171,54 @@
       "windows_pc_client": {
         "confidence": "mixed",
         "confirmed_fields": {
+          "is_alive": "0xa9",
           "team": "0xac",
+          "field_b0_unknown": "0xb0",
           "spawn_group": "0xc4"
         },
         "evidence": {
           "set_team_candidate": "FUN_00407600",
-          "supporting_wrapper": "FUN_0043eca0"
+          "supporting_wrapper": "FUN_0043eca0",
+          "player_lookup_helper": "vtable DAT_0097d76c + 0x18",
+          "current_player_wrappers": [
+            "FUN_0043ead0",
+            "FUN_0043eca0",
+            "FUN_0043f050",
+            "FUN_0043ee80"
+          ],
+          "vehicle_vtable_anchors": {
+            "get_vehicle_vfunc": "0x38",
+            "set_vehicle_vfunc": "0x3c",
+            "wrappers": [
+              "FUN_004c20f0",
+              "FUN_004c2320"
+            ],
+            "named_registration_stubs": [
+              "FUN_004c1fa0",
+              "FUN_004c2150"
+            ],
+            "scope_note": "Current-object vehicle-control anchor; BFPlayer-compatible but not proven BFPlayer-exclusive from this cluster alone"
+          },
+          "dat_0097d788_current_object_subset": [
+            "FUN_004c1c00",
+            "FUN_004c1f60",
+            "FUN_004c20f0",
+            "FUN_004c2320"
+          ]
         },
         "notes": [
           "FUN_00407600 clears +0xc4 when +0xac changes, matching Linux/Mac BFPlayer::setTeam semantics.",
-          "WinPC script registration stubs confirm BFPlayer API names setName, setTeam, setKit, setVehicle, getVehicle, setVehicleDestroyed, and setVehicleWithInputId."
+          "WinPC script registration stubs confirm BFPlayer API names setName, setTeam, setKit, setVehicle, getVehicle, setVehicleDestroyed, and setVehicleWithInputId.",
+          "FUN_0043ead0 confirms WinPC BFPlayer isAlive at +0xa9; the field matches Linux/Mac isAlive by both death-spawn behavior and team-minus-3 relative positioning.",
+          "FUN_0043f050 confirms an additional current-player field at +0xb0, but it remains unnamed here.",
+          "DAT_0097d76c + 0x18 behaves like a player lookup helper for a small player id/slot token because callers immediately access confirmed BFPlayer fields on the returned object, FUN_0046a460 logs those helper arguments as 'id: %d name: %s', FUN_004a8b70/FUN_004a8ba0/FUN_0071e950/FUN_0071e5d0/FUN_006e0380 show that the same token round-trips through a player vtable +0x44 getter and is used as a stable per-player UI/list key, and FUN_00716d90/FUN_00450bc0/FUN_006a65b0 show one persistent storage path through +0xa4 and +0x120.",
+          "Nearby named registration stubs in the 0043ea00-0043f0d0 cluster are not used as names by adjacency alone.",
+          "FUN_004c20f0 and FUN_004c2320 confirm current-object vehicle-control vtable slots at +0x38 and +0x3c with a BFPlayer-compatible setVehicle(IObject*, int) signature.",
+          "The broader 004c11xx-004c23xx registration neighborhood is mixed and includes create/active/listPlayerClasses/saveAll alongside player-facing entries, so nearby labels there are not used to name FUN_004c1f60 by proximity alone.",
+          "Only FUN_004c1c00, FUN_004c1f60, FUN_004c20f0, and FUN_004c2320 in that family directly dereference the DAT_0097d76c + 0x50 current-object source, so that smaller subset should be reasoned about separately from the broader registration family.",
+          "The strongest float-backed +0xb0 evidence currently belongs to a gravity/settings class rather than a proven BFPlayer path, so it is not used to name BFPlayer +0xb0.",
+          "Same-player writes in FUN_004679e0 and FUN_00469360 show that BFPlayer +0xb0 is copied during dead-player deploy handling, and the surrounding FUN_00448520/FUN_006ccae0/FUN_006ccb30/FUN_006cd070/FUN_006ad0a0 flow now best fits a selected kit/class cache; live deploy state instead sources controller +0x88 from controlled soldier/occupant-side DAT_008dcd10 entity field [0x9a], but no direct restore write back into deploy controller +0x84/+0x88 has been found and that still is not strong enough to assign a final field name.",
+          "Nearby 004c25xx-004c34xx functions show track, listProperties, airDensityZeroAtHeight, and object-bounds behavior, so the 004c1f60-004c2320 cluster is treated as a broader current-object service rather than a clean BFPlayer-only surface."
         ]
       }
     }
