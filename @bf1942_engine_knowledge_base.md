@@ -202,13 +202,87 @@ Direct call edges confirmed through decompiled function analysis (no inference):
   - `FUN_0071e5d0` and `FUN_006e0380` use the same vtable `+0x44` result as a stable per-player key for UI/list bookkeeping
   - `FUN_00716d90` copies a source object's `+0x44` field into `+0xa4`, `FUN_00450bc0` copies that into player `+0x120`, and `FUN_006a65b0` later resolves list-entry `+0x120` back through `+0x18`
   - `FUN_007257a0` shows that the relevant property-wrapper family reads an embedded target at `*(owner + 0x10) + 0x1c`; sibling wrappers expose offsets `+0x05`, `+0x40`, and `+0x44` on that same target
+  - `FUN_0071e5d0` filters candidate objects through vtable `+0x58`, compares the candidate's vtable `+0x44` result against `*(param_1 + 8)`, and packages the accepted candidate through `FUN_0071d9a0` / `FUN_005aa440`
+  - `FUN_0071e950` iterates that same object family through `*DAT_0097d76c + 0x1c`, keeps up to three accepted entries, and stores the selected candidate's vtable `+0x44` value back into `param_1 + 0x2c`
 - Safe conclusion:
   - `*DAT_0097d76c + 0x18` is a WinPC player lookup helper for a small player id/slot token
   - that token round-trips through player-facing lists and a player vtable `+0x44` getter
   - one concrete persistent path stores the token through source-object `+0x44` -> `+0xa4` -> player/list-entry `+0x120`
-  - the immediate source for that path is an embedded generic property target reached through `FUN_007257a0`, but its exact class is still unresolved
+  - the immediate source for that path is an embedded target reached through `FUN_007257a0` on a player-selection / roster-style wrapper family, with target `+0x44` acting as a stable per-entry key
+  - the exact wrapper class is still unresolved
 - Still not safe:
   - naming that token specifically as `inputId` or another exact BFPlayer field without stronger evidence
+
+## [CONFIRMED] WinPC Player-Manager Name Lookup And List Services
+- The manager methods above the already-confirmed `+0x18` / `+0x20` / `+0x50` services now have usable semantics.
+- Supporting evidence for `*DAT_0097d76c + 0x14`:
+  - `FUN_00509330` reads a `std::string` from an input stream and passes it directly into `*DAT_0097d76c + 0x14`, storing the returned object/token pointer
+  - `FUN_0046a370` passes a player-name string through that same `+0x14` service, then on success reads the returned object's vtable `+0x44` token and vtable `+0x18` name string before adding the target to the buddy list
+  - `FUN_004075b0` also calls `*DAT_0097d76c + 0x14` from a string-bearing path, consistent with a name-based resolution step
+- Safe conclusion for `+0x14`:
+  - `*DAT_0097d76c + 0x14` behaves like a player lookup by name string, returning the same BFPlayer-like object family used by the `+0x18` token lookup service
+  - this strengthens the WinPC name-accessor bridge but still does not reveal the `name` field offset
+- Supporting evidence for `*DAT_0097d76c + 0x30`:
+  - `FUN_006aa4f0` fetches `*DAT_0097d76c + 0x30`, iterates the returned container via its list head at `+4`, and renders player-facing rows including each object's vtable `+0x18` name plus several player-stat fields
+  - `FUN_006e0380` fetches `*DAT_0097d76c + 0x30` into a local container handle and iterates it while building debriefing / vote-style player UI rows
+  - `FUN_004a8dc0` uses `*DAT_0097d76c + 0x30` as a list source and distinguishes the first, second, and third entries while incrementing per-player counters at `+0x11c`, `+0x120`, and `+0x124`
+- Safe conclusion for `+0x30`:
+  - `*DAT_0097d76c + 0x30` returns an iterable container of BFPlayer-like objects used by scoreboard / debriefing / ranking-style UI code
+  - the exact container type and ordering rule are still unresolved
+
+## [CONFIRMED] WinPC General Player-Iteration Service At `+0x2c`
+- The adjacent manager service at `*DAT_0097d76c + 0x2c` is distinct from the ranking/debriefing list returned by `+0x30`.
+- Supporting evidence:
+  - `FUN_0040cc40` fetches `*DAT_0097d76c + 0x2c`, iterates the returned container via its `+4` list head, and calls the same vtable `+0x3c` method on every contained object
+  - `FUN_00461e50` iterates that same `+0x2c` container, uses each object's vtable `+0x44` token for network-stat lookups, and formats one row per player in the debug-network overlay
+  - `FUN_00489ed0` walks `+0x2c` and filters directly on returned object state such as `isAlive +0xa9`, team, and remote/local flags, which fits a general player sweep rather than a top-ranking list
+  - `FUN_004a8bd0` and `FUN_004a91d0` iterate the same `+0x2c` container and apply round-state style updates across the returned object set
+- Safe conclusion:
+  - `*DAT_0097d76c + 0x2c` returns an iterable container over the same BFPlayer-like object family used by the other confirmed manager services
+  - `+0x2c` is currently the best WinPC anchor for whole-player iteration / broadcast-style updates, while `+0x30` remains the stronger scoreboard / debriefing / ranking-style list service
+- Still not safe:
+  - naming the exact container type or exact membership rule for `+0x2c`
+  - claiming it always contains every connected player in one canonical order
+
+## [CONFIRMED] WinPC Manager `+0x60` Is A Team/Side Selection Helper
+- The next manager hop above the list services turned out not to be a player-identity bridge.
+- Supporting evidence:
+  - `FUN_0048de70` falls back to `*DAT_0097d76c + 0x60` and feeds the result directly into `FUN_00407600`
+  - `FUN_00407600` is the confirmed current-player team setter: it writes `team +0xac`, clears `spawnGroup +0xc4` when the value changes, and triggers the current-player side effect for the `*DAT_0097d76c + 0x20` object
+  - `FUN_004ae4a0` compares the `+0x60` result against `param_2[0x2b]`, which is the same per-player team/side field used elsewhere in deploy/debriefing code
+  - `FUN_004a8bd0`, `FUN_004a91d0`, and `FUN_004b1160` pass the `+0x60` result into local UI/helper methods first and only then through manager `+0x18`, consistent with selection context rather than a direct player-token service
+- Safe conclusion:
+  - `*DAT_0097d76c + 0x60` behaves like a team/side-selection helper used by deploy / entry-point style UI code
+  - it should not be treated as a direct player-token lookup or as a substitute for the stable player key returned by player vtable `+0x44`
+- Still not safe:
+  - naming the exact parameter semantics or exact return encoding for `+0x60`
+  - claiming whether it always returns a plain team id versus another small selection code
+
+## [CONFIRMED] WinPC Deploy/Entry-Point Controller `+0x138` Resolves Selection Context Into The `+0x18` Player-Token Domain
+- The stronger identity bridge sits in the local controller after `+0x60`, not in manager `+0x60` itself.
+- Supporting evidence:
+  - `FUN_004a8bd0`, `FUN_004a91d0`, and `FUN_004b1160` all follow the same chain: compute selection context through manager `+0x60`, feed it through local controller vtable `+0xf0`, call local controller vtable `+0x138`, then resolve that result through manager `+0x18`
+  - no currently visible caller in this controller family uses the `+0x138` return value directly as a team/side code; every visible use immediately resolves it through `*DAT_0097d76c + 0x18`
+- Safe conclusion:
+  - on this deploy / entry-point controller family, vtable `+0x138` behaves like a local selection-context to player-token resolver
+  - this is a stronger current identity bridge than manager `+0x60`, but it still does not reveal the underlying BFPlayer token field
+- Still not safe:
+  - naming the exact controller class or exact meaning of the `+0xf0` preprocessing step
+  - claiming the `+0x138` result is always identical to player vtable `+0x44` even though both currently feed manager `+0x18`
+
+## [CONFIRMED] WinPC `DAT_008de484` Record Surface Has A `+0x120` Player-Token Storage Path
+- The strongest `+0x120 -> *DAT_0097d76c + 0x18` evidence currently lands on a typed record surface rather than a clean BFPlayer field.
+- Supporting evidence:
+  - `FUN_004f5680` maps queried type id `DAT_008de484` to offset `+0x120`
+  - `FUN_006a65b0` gets the current player via manager `+0x20`, queries a `DAT_008de484`-typed object from `player->vtable +0x38`, then iterates a global record list and resolves each record's `+0x120` value through manager `+0x18`
+  - that same function compares the resolved player's `team +0xac` against the current player's team, which is stronger support for `record +0x120` being a player-resolution token than for it being a plain score counter
+  - `FUN_00499cb0` writes a caller-supplied value into `record +0x120` and copies companion table data into `+0x124`
+- Safe conclusion:
+  - the clearest current WinPC `+0x120` token-storage anchor lives on a `DAT_008de484`-typed record surface or list entry, not on a uniquely identified BFPlayer field
+  - that `+0x120` value participates directly in the same manager `+0x18` player-resolution path used elsewhere in the reconstruction
+- Still not safe:
+  - promoting WinPC BFPlayer `+0x120` as a final named identity field from this evidence alone
+  - assuming every nearby `+0x120` use belongs to the same typed record surface
 
 ## [INFERRED] WinPC BFPlayer +0xb0 Is A Dead-Player Selected Kit/Class Cache
 - WinPC BFPlayer `+0xb0` now has direct same-player writes in dead-player deploy logic, which is stronger than the earlier unrelated gravity/settings evidence.
@@ -217,7 +291,8 @@ Direct call edges confirmed through decompiled function analysis (no inference):
   - `FUN_00469360` writes `player + 0xb0` only when `player + 0xa9 == 0`
   - `FUN_006ccf50` calls `FUN_004679e0` only when the current player exists and `player + 0xa9 == 0`
   - `FUN_00448520`, `FUN_006ccae0`, and `FUN_006ccb30` treat `DAT_00a5f1a8[0xc] + 0x84/+0x88` as a `0..4` soldier-class selector in the deploy UI
-  - `FUN_006cd070` forwards the current-player object and that class selector into a class-setting call
+  - `FUN_00449470` dispatches per-input processing into `FUN_00448520`, making `FUN_00449470 -> FUN_00448520 -> FUN_006cd070` the strongest currently visible live class-selection call chain
+  - `FUN_006cd070` fetches the current player through `*DAT_0097d76c + 0x20`, then forwards the selected class value into a live class-setting vtable call on engine objects from `DAT_008c5790` (`+0xa8`) or `DAT_008c578c` (`+0x2b8`)
   - `FUN_006ad0a0` maps `DAT_00a5f1a8[0xc] + 0x88` to soldier-class tooltips (`SCOUT`, `ASSAULT`, `AT`, `MEDIC`, `ENGINEER`)
   - `FUN_006ad0a0` also sets controller `+0x88` from live entity field `piVar17[0x9a]`, which is the strongest current active-class source
   - `FUN_00413380`, `FUN_00449b90`, and `FUN_00413430` fall back from other controlled objects to a nested `DAT_008dcd10` object before running class-sensitive logic, which is consistent with `DAT_008dcd10` being the controlled soldier/occupant-side entity
@@ -225,8 +300,10 @@ Direct call edges confirmed through decompiled function analysis (no inference):
 - Consequence:
   - BFPlayer `+0xb0` most likely caches the dead player's selected spawn kit/class on WinPC
   - the live selected class appears to come from the controlled soldier/occupant-side entity rather than directly from BFPlayer, which fits `+0xb0` being needed mainly as a dead-player-side cache
-  - the current WinPC `setKit` surface is therefore still most consistent with updating player/cache-side state while live class-sensitive logic reads from `DAT_008dcd10`
+  - the current WinPC `setKit` surface now has a better concrete anchor: deploy UI dispatch runs through `FUN_00449470 -> FUN_00448520 -> FUN_006cd070` for live class application, while `FUN_004679e0` / `FUN_00469360` are the strongest BFPlayer-side cache writers
+  - this still fits a player/cache-side operation around BFPlayer state while live class-sensitive logic reads from `DAT_008dcd10`
   - `FUN_00427b40` sits in a broader `DAT_008c5970` gameplay registration family with `spawnPlayer`, `killPlayer`, `spawnTemplateName`, `setTeamSkin`, `getNameTagDistance`, and `setUseActiveCombatArea`, so the `setKit` stub is useful naming evidence but not a BFPlayer-exclusive registration anchor
+  - `FUN_00427b40` also matches a wide registration-record template shared by many `DAT_008c5970` gameplay stubs, where the entry-specific parts are the name string, the `PTR_LAB_*` table pointer, and the argument-count fields; workspace text search, including `ghidra_projects`, produced no additional textual xrefs or exports for `PTR_LAB_008cb4c0` or `PTR_LAB_008ccda8` beyond the registration stubs themselves
   - but it is still not safe to assign a final semantic name or claim more than that cache role
   - no direct write has yet been found that restores `BFPlayer +0xb0` back into deploy controller `+0x84/+0x88`
 
@@ -245,6 +322,30 @@ Direct call edges confirmed through decompiled function analysis (no inference):
 - Consequence:
   - this cluster still supports a current-object vehicle-control anchor
   - but it does not by itself prove the underlying object is BFPlayer or reveal the BFPlayer `vehicle` field offset
+
+## [CONFIRMED] WinPC Current-Player Service Convergence
+- The WinPC manager services at `*DAT_0097d76c + 0x20` and `*DAT_0097d76c + 0x50` now converge strongly enough to treat the `+0x50` wrapper cluster as direct current-BFPlayer property accessors.
+- Supporting evidence:
+  - `FUN_00407600` mutates `team +0xac` and `spawnGroup +0xc4` on its input object, then compares that same pointer against `*DAT_0097d76c + 0x20` to trigger a current-player side effect
+  - `FUN_0043eca0` uses `*DAT_0097d76c + 0x50` for its current-object wrapper path and forwards the setter object directly into `FUN_00407600`
+  - `FUN_0043ead0`, `FUN_0043ee80`, and `FUN_0043f050` use that same `+0x50` source to read/write confirmed BFPlayer fields `isAlive +0xa9`, `spawnGroup +0xc4`, and the inferred `+0xb0` cache field
+- Consequence:
+  - `*DAT_0097d76c + 0x20` behaves as the direct current-player fetch while `*DAT_0097d76c + 0x50` behaves as the current-player property-wrapper source for the same BFPlayer object family
+  - this upgrades the `0043ead0/0043eca0/0043ee80/0043f050` cluster from same-family evidence to direct current-BFPlayer wrapper evidence
+  - it also strengthens `FUN_004c1f60`, `FUN_004c20f0`, and `FUN_004c2320` as current-BFPlayer-compatible name/vehicle accessors, though it still does not reveal earlier WinPC identity-field offsets
+
+## [CONFIRMED] WinPC BFPlayer-Like Name Accessor Anchor
+- A second WinPC identity anchor now exists at the accessor level even though the backing field offset is still unresolved.
+- Supporting evidence:
+  - `FUN_0046a460` resolves stored player tokens through `*DAT_0097d76c + 0x18`, calls the returned object's vtable `+0x18`, and formats the result as `id: %d name: %s\n`
+  - `FUN_006a9110` independently repeats the same `+0x18` string-access pattern after resolving through `*DAT_0097d76c + 0x18`
+  - `FUN_004c1f60` uses the current-object source `*DAT_0097d76c + 0x50`, then calls that same vtable `+0x18` and copies the returned `std::string`
+  - `FUN_004c1c00` uses the same current-object source and calls vtable `+0x1c` with a string pointer payload, which is the matching setter-side shape for the same string property family
+- Consequence:
+  - on the BFPlayer-like object returned by `*DAT_0097d76c + 0x18`, vtable `+0x18` now behaves strongly enough to identify as a player-name accessor
+  - on the current object returned by `*DAT_0097d76c + 0x50`, `FUN_004c1f60` is now best treated as a current-player `getName`-like wrapper rather than a generic unnamed string getter
+  - `FUN_004c1c00` is now the strongest current `setName`-like candidate on that same object family
+  - this still does not reveal the WinPC `name` field offset, and it still does not directly bridge the separate `FUN_005e07b0` `setName` registration stub because `PTR_LAB_0090c928` remains unresolved
 
 ## [CONFIRMED] WinPC 004c1* Registration Neighborhood Is Mixed
 - The `004c11xx..004c23xx` registration neighborhood is not a clean BFPlayer-only block, so adjacent names in that range cannot safely be assigned to nearby numeric wrappers by address proximity.
