@@ -147,12 +147,14 @@ Supporting evidence:
 - `0071e950_FUN_0071e950.c` stores the same vtable `+0x44` result at `param_1 + 0x2c`, then later resolves it again through `*DAT_0097d76c + 0x18`
 - `0071e5d0_FUN_0071e5d0.c` and `006e0380_FUN_006e0380.c` use that same vtable `+0x44` result as a stable per-player key in player-facing tables and UI rows
 - `00716d90_FUN_00716d90.c` copies a source object's `+0x44` field into `+0xa4`, `00450bc0_FUN_00450bc0.c` copies that value into player `+0x120`, and `006a65b0_FUN_006a65b0.c` later resolves list-entry `+0x120` back through `*DAT_0097d76c + 0x18`
+- `007257a0_FUN_007257a0.c` shows that this wrapper family reads an embedded target at `*(owner + 0x10) + 0x1c`, and sibling wrappers like `00716540_FUN_00716540.c`, `00716bf0_FUN_00716bf0.c`, and `00716d90_FUN_00716d90.c` expose offsets `+0x05`, `+0x40`, and `+0x44` on that same target
 
 Safe conclusion:
 
 - `*DAT_0097d76c + 0x18` returns a BFPlayer-like object from a small player id/slot token
 - the token is stable enough to round-trip through player-facing lists and the player's own vtable `+0x44` getter
 - one persistent storage path for that token runs through source-object `+0x44` -> script/property `+0xa4` -> player/list-entry `+0x120`
+- the immediate source for that chain is an embedded generic property target reached through `FUN_007257a0()`, but it is not yet safe to name that target's class
 
 Still not safe:
 
@@ -173,11 +175,14 @@ Supporting evidence:
 - `006ad0a0_FUN_006ad0a0.c` switches on `*(int *)(DAT_00a5f1a8[0xc] + 0x88)` to show `TOOLTIP_SOLDIER_SCOUT`, `ASSAULT`, `AT`, `MEDIC`, and `ENGINEER`
 - `006ad0a0_FUN_006ad0a0.c` also sets controller `+0x88` from live entity field `piVar17[0x9a]`, showing that the active class selector is driven by the spawned entity while alive
 - `00413380_FUN_00413380.c`, `00449b90_FUN_00449b90.c`, and `00413430_FUN_00413430.c` fall back from other controlled objects to a nested `DAT_008dcd10` object before running class-sensitive logic, which is consistent with `DAT_008dcd10` being the controlled soldier/occupant-side entity
+- Mac semantic `dice::bf::BFPlayer::setKit` writes BFPlayer field `this + 0x90` directly, while the WinPC class-sensitive runtime paths still pivot to `DAT_008dcd10`; together this supports the current split between a player-side kit cache and a live entity-side active class
 
 What this suggests:
 
 - BFPlayer `+0xb0` caches the dead player's selected spawn kit/class for deploy handling on WinPC
 - the live class value likely comes from the controlled soldier/occupant-side entity's `+0x268` / index `0x9a` field, making `BFPlayer +0xb0` the best current dead-player-side mirror rather than the primary live source
+- the script-facing WinPC `setKit` surface therefore still fits best as a player/cache-side operation, while live class-dependent behavior continues to read from the controlled `DAT_008dcd10` entity
+- `00427b40_FUN_00427b40.c` sits in the broader `DAT_008c5970` gameplay registration family alongside `spawnPlayer`, `killPlayer`, `spawnTemplateName`, `setTeamSkin`, `getNameTagDistance`, and `setUseActiveCombatArea`, so that stub remains useful naming evidence but is no longer treated as a BFPlayer-only registration anchor by itself
 
 What is still not safe:
 
@@ -185,9 +190,9 @@ What is still not safe:
 - claiming a direct restore path from `BFPlayer +0xb0` back into deploy controller `+0x84/+0x88`, because the current evidence only proves dead-player caching plus nearby class-selector usage
 - assuming all float-backed `+0xb0` uses in the binary refer to BFPlayer, because unrelated gravity/settings classes also use that offset
 
-### Confirmed WinPC script surface
+### Relevant WinPC script surface
 
-The following WinPC registration stubs confirm the BFPlayer API surface even where the target methods are still numeric:
+The following WinPC registration stubs remain useful naming bridges for BFPlayer-compatible behavior, but they do not all sit inside a clean BFPlayer-only registration namespace:
 
 - `004146b0_FUN_004146b0.c` -> `setVehicleDestroyed`
 - `00427b40_FUN_00427b40.c` -> `setKit`
@@ -196,6 +201,11 @@ The following WinPC registration stubs confirm the BFPlayer API surface even whe
 - `005e07b0_FUN_005e07b0.c` -> `setName`
 - `006f0e30_FUN_006f0e30.c` -> `setVehicle`
 - `006f12f0_FUN_006f12f0.c` -> `getVehicle`
+
+Constraint on `setKit` specifically:
+
+- the local `00427360..004281b0` neighborhood contains `spawnPlayer`, `killPlayer`, `spawnTemplateName`, `setTeamSkin`, `getNameTagDistance`, and `setUseActiveCombatArea`
+- this keeps `00427b40_FUN_00427b40.c` useful as evidence that WinPC exposes a script-facing `setKit` operation, but not as proof that the registration stub itself belongs to a BFPlayer-exclusive class surface
 
 ### Confirmed WinPC current-object vehicle-control anchors
 

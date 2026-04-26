@@ -155,7 +155,7 @@ Direct call edges confirmed through decompiled function analysis (no inference):
   - Mac: `team +0x8c`, `spawnGroup +0xa0`
   - WinPC: `team +0xac`, `spawnGroup +0xc4`
 - This suggests the early identity block is likely displaced forward as well, but that remains unconfirmed in the current numeric export.
-- The WinPC script registration stubs confirm the same BFPlayer API surface for `setName`, `setTeam`, `setKit`, `setVehicle`, `getVehicle`, `setVehicleDestroyed`, and `setVehicleWithInputId`, even where direct semantic function labels are absent.
+- The WinPC script registration stubs remain useful naming bridges for BFPlayer-compatible behavior (`setName`, `setTeam`, `setKit`, `setVehicle`, `getVehicle`, `setVehicleDestroyed`, and `setVehicleWithInputId`), but the registration families are mixed enough that those stubs are not treated as BFPlayer-only proof by themselves.
 
 ## [CONFIRMED] WinPC Current-Player Wrapper Cluster
 - The WinPC export contains a current-player wrapper family driven by `DAT_0097d76c + 0x50` that exposes fixed fields on the same object:
@@ -201,10 +201,12 @@ Direct call edges confirmed through decompiled function analysis (no inference):
   - `FUN_0071e950` stores a player vtable `+0x44` result at `param_1 + 0x2c` and later resolves that stored value back through `+0x18`
   - `FUN_0071e5d0` and `FUN_006e0380` use the same vtable `+0x44` result as a stable per-player key for UI/list bookkeeping
   - `FUN_00716d90` copies a source object's `+0x44` field into `+0xa4`, `FUN_00450bc0` copies that into player `+0x120`, and `FUN_006a65b0` later resolves list-entry `+0x120` back through `+0x18`
+  - `FUN_007257a0` shows that the relevant property-wrapper family reads an embedded target at `*(owner + 0x10) + 0x1c`; sibling wrappers expose offsets `+0x05`, `+0x40`, and `+0x44` on that same target
 - Safe conclusion:
   - `*DAT_0097d76c + 0x18` is a WinPC player lookup helper for a small player id/slot token
   - that token round-trips through player-facing lists and a player vtable `+0x44` getter
   - one concrete persistent path stores the token through source-object `+0x44` -> `+0xa4` -> player/list-entry `+0x120`
+  - the immediate source for that path is an embedded generic property target reached through `FUN_007257a0`, but its exact class is still unresolved
 - Still not safe:
   - naming that token specifically as `inputId` or another exact BFPlayer field without stronger evidence
 
@@ -219,9 +221,12 @@ Direct call edges confirmed through decompiled function analysis (no inference):
   - `FUN_006ad0a0` maps `DAT_00a5f1a8[0xc] + 0x88` to soldier-class tooltips (`SCOUT`, `ASSAULT`, `AT`, `MEDIC`, `ENGINEER`)
   - `FUN_006ad0a0` also sets controller `+0x88` from live entity field `piVar17[0x9a]`, which is the strongest current active-class source
   - `FUN_00413380`, `FUN_00449b90`, and `FUN_00413430` fall back from other controlled objects to a nested `DAT_008dcd10` object before running class-sensitive logic, which is consistent with `DAT_008dcd10` being the controlled soldier/occupant-side entity
+  - Mac semantic `dice::bf::BFPlayer::setKit` writes BFPlayer field `this + 0x90` directly, which fits a player-side cache better than a live entity-side field
 - Consequence:
   - BFPlayer `+0xb0` most likely caches the dead player's selected spawn kit/class on WinPC
   - the live selected class appears to come from the controlled soldier/occupant-side entity rather than directly from BFPlayer, which fits `+0xb0` being needed mainly as a dead-player-side cache
+  - the current WinPC `setKit` surface is therefore still most consistent with updating player/cache-side state while live class-sensitive logic reads from `DAT_008dcd10`
+  - `FUN_00427b40` sits in a broader `DAT_008c5970` gameplay registration family with `spawnPlayer`, `killPlayer`, `spawnTemplateName`, `setTeamSkin`, `getNameTagDistance`, and `setUseActiveCombatArea`, so the `setKit` stub is useful naming evidence but not a BFPlayer-exclusive registration anchor
   - but it is still not safe to assign a final semantic name or claim more than that cache role
   - no direct write has yet been found that restores `BFPlayer +0xb0` back into deploy controller `+0x84/+0x88`
 
