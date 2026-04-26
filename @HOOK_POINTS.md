@@ -10,7 +10,7 @@ All available Battlefield 1942 decompiled functions in this workspace are rooted
 - decompiled_functions_MacClient
 
 ## [CONFIRMED] Top-Level Flow Hooks
-- **Frame Start / Timing Ingress**: `0060F7D0`. Useful for ticking custom logic once per frame.
+- **Frame Start / Timing Ingress**: `0044ABC0`. Windows message pump, timing, simulation dispatch, and per-frame render/update orchestration. Useful for ticking custom logic once per frame.
 - **Engine Root Update**: `*EngineInterface_RootPtr + 0x18`. Primary high-level subsystem update call.
 - **Entity Simulation Loop**: `SimUpdate_EntityLoop` (`007FC3D0`). Intercepting this allows modifying all object states during the update pass.
 
@@ -27,7 +27,7 @@ All available Battlefield 1942 decompiled functions in this workspace are rooted
 
 ## [INFERRED] Auxiliary Hooks
 - **Initialization Hooks**: D3D8 (`0081F9B8`), DirectSound (`0080517A`), DirectInput (`00805180`).
-- **Message Pump Intercept**: `00444670` (`PeekMessageA` loop).
+- **Message Pump Intercept**: `00444670` (`PeekMessageA` loop), which is reached from the actual frame-entry routine at `0044ABC0`.
 
 ## [OPEN QUESTIONS]
 - **OnCollision Hook**: Where is the unified VTable offset (likely `+0x88`) that triggers a hit response in projectiles?
