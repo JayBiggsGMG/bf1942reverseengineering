@@ -1,0 +1,875 @@
+{
+  "semantic_symbols": [
+    {
+      "symbol_key": "main_tick_root",
+      "canonical_name": "Main_TickRoot",
+      "short_label": "Main Tick Root",
+      "symbol_kind": "function",
+      "namespace_name": "engine",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Entry point for the observed WinPC tick/update chain."
+    },
+    {
+      "symbol_key": "simupdate_root",
+      "canonical_name": "SimUpdate_Root",
+      "short_label": "Simulation Root",
+      "symbol_kind": "function",
+      "namespace_name": "engine",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "World update root for the simulation cycle."
+    },
+    {
+      "symbol_key": "simupdate_entity_loop",
+      "canonical_name": "SimUpdate_EntityLoop",
+      "short_label": "Entity Simulation Loop",
+      "symbol_kind": "function",
+      "namespace_name": "engine",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Entity dispatch loop used during simulation update."
+    },
+    {
+      "symbol_key": "match_tick_dispatcher",
+      "canonical_name": "Match_TickDispatcher",
+      "short_label": "Match Tick Dispatcher",
+      "symbol_kind": "function",
+      "namespace_name": "gameplay",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Dispatches end-of-tick logic by mode."
+    },
+    {
+      "symbol_key": "damage_processor_conquest",
+      "canonical_name": "DamageProcessor_Conquest",
+      "short_label": "Damage Processor",
+      "symbol_kind": "function",
+      "namespace_name": "combat",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Primary hit queue processing entry."
+    },
+    {
+      "symbol_key": "damage_handler_core",
+      "canonical_name": "DamageHandler_Core",
+      "short_label": "Damage Handler",
+      "symbol_kind": "function",
+      "namespace_name": "combat",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Core health subtraction and death handling logic."
+    },
+    {
+      "symbol_key": "weapon_fire_core",
+      "canonical_name": "WeaponFire_Core",
+      "short_label": "Weapon Fire Core",
+      "symbol_kind": "function",
+      "namespace_name": "combat",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Projectile spawn path rooted at object factory creation."
+    },
+    {
+      "symbol_key": "projectile_handler_init",
+      "canonical_name": "ProjectileHandler_Init",
+      "short_label": "Projectile Handler Init",
+      "symbol_kind": "function",
+      "namespace_name": "projectile",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Initializes projectile handler state."
+    },
+    {
+      "symbol_key": "projectile_spawn_core",
+      "canonical_name": "ProjectileSpawn_Core",
+      "short_label": "Projectile Spawn Core",
+      "symbol_kind": "function",
+      "namespace_name": "projectile",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Builds client projectile list entries."
+    },
+    {
+      "symbol_key": "projectile_process_loop",
+      "canonical_name": "ProjectileProcess_Loop",
+      "short_label": "Projectile Process Loop",
+      "symbol_kind": "function",
+      "namespace_name": "projectile",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Iterates projectile handles for engine callback dispatch."
+    },
+    {
+      "symbol_key": "projectile_activate_loop",
+      "canonical_name": "ProjectileActivate_Loop",
+      "short_label": "Projectile Activate Loop",
+      "symbol_kind": "function",
+      "namespace_name": "projectile",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Activates stored projectiles one by one."
+    },
+    {
+      "symbol_key": "projectile_object_activate",
+      "canonical_name": "Projectile_ObjectActivate",
+      "short_label": "Projectile Object Activate",
+      "symbol_kind": "function",
+      "namespace_name": "projectile",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Final activation path for projectile objects."
+    },
+    {
+      "symbol_key": "projectile_effect_dispatch",
+      "canonical_name": "Projectile_EffectDispatch",
+      "short_label": "Projectile Effect Dispatch",
+      "symbol_kind": "function",
+      "namespace_name": "projectile",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Dispatches projectile effect/update work to the engine."
+    },
+    {
+      "symbol_key": "material_manager_logger",
+      "canonical_name": "MaterialManager_Logger",
+      "short_label": "Material Manager Logger",
+      "symbol_kind": "function",
+      "namespace_name": "physics",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Material interaction logging / coefficient lookup anchor."
+    },
+    {
+      "symbol_key": "property_key_value_dispatcher",
+      "canonical_name": "property_key_value_dispatcher",
+      "short_label": "Property Key Dispatcher",
+      "symbol_kind": "behavioral",
+      "namespace_name": "config",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Behavioral label for config-string keyed field assignment."
+    },
+    {
+      "symbol_key": "multi_field_stream_deserializer",
+      "canonical_name": "multi_field_stream_deserializer",
+      "short_label": "Multi-field Stream Deserializer",
+      "symbol_kind": "behavioral",
+      "namespace_name": "serialization",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Behavioral label for stream-driven bulk field read."
+    },
+    {
+      "symbol_key": "client_rect_reader",
+      "canonical_name": "client_rect_reader",
+      "short_label": "Client Rect Reader",
+      "symbol_kind": "behavioral",
+      "namespace_name": "ui",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Reads client rect from renderer state."
+    },
+    {
+      "symbol_key": "d3d_initialization_logger",
+      "canonical_name": "d3d_initialization_logger",
+      "short_label": "D3D Initialization Logger",
+      "symbol_kind": "behavioral",
+      "namespace_name": "render",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Behavioral label for backbuffer-width and height initialization log path."
+    },
+    {
+      "symbol_key": "render_object_creator",
+      "canonical_name": "render_object_creator",
+      "short_label": "Render Object Creator",
+      "symbol_kind": "behavioral",
+      "namespace_name": "render",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Consumes screen dimensions for render object creation."
+    },
+    {
+      "symbol_key": "render_object_factory",
+      "canonical_name": "render_object_factory",
+      "short_label": "Render Object Factory",
+      "symbol_kind": "behavioral",
+      "namespace_name": "render",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Factory path for render objects."
+    },
+    {
+      "symbol_key": "buffer_size_computer",
+      "canonical_name": "buffer_size_computer",
+      "short_label": "Buffer Size Computer",
+      "symbol_kind": "behavioral",
+      "namespace_name": "render",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Stores width and height, then computes buffer size."
+    },
+    {
+      "symbol_key": "text_rendering_dispatcher",
+      "canonical_name": "text_rendering_dispatcher",
+      "short_label": "Text Rendering Dispatcher",
+      "symbol_kind": "behavioral",
+      "namespace_name": "ui",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Text rendering path with pixel-offset callbacks."
+    },
+    {
+      "symbol_key": "hdc_setup_for_text",
+      "canonical_name": "hdc_setup_for_text",
+      "short_label": "HDC Setup For Text",
+      "symbol_kind": "behavioral",
+      "namespace_name": "ui",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "HDC setup path used ahead of text drawing."
+    },
+    {
+      "symbol_key": "aspect_ratio_computer",
+      "canonical_name": "aspect_ratio_computer",
+      "short_label": "Aspect Ratio Computer",
+      "symbol_kind": "behavioral",
+      "namespace_name": "render",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Computes aspect ratios but does not drive UI scaling."
+    },
+    {
+      "symbol_key": "debug_text_renderer",
+      "canonical_name": "debug_text_renderer",
+      "short_label": "Debug Text Renderer",
+      "symbol_kind": "behavioral",
+      "namespace_name": "ui",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Fixed-pixel debug stats renderer."
+    },
+    {
+      "symbol_key": "message_text_renderer",
+      "canonical_name": "message_text_renderer",
+      "short_label": "Message Text Renderer",
+      "symbol_kind": "behavioral",
+      "namespace_name": "ui",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Fixed-pixel chat/message renderer."
+    },
+    {
+      "symbol_key": "network_stats_renderer",
+      "canonical_name": "network_stats_renderer",
+      "short_label": "Network Stats Renderer",
+      "symbol_kind": "behavioral",
+      "namespace_name": "ui",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Fixed-pixel network overlay renderer."
+    },
+    {
+      "symbol_key": "bfplayer_set_team",
+      "canonical_name": "dice::bf::BFPlayer::setTeam(int)",
+      "short_label": "BFPlayer setTeam",
+      "symbol_kind": "method",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Cross-build semantic anchor proven by matching field writes and side effects."
+    },
+    {
+      "symbol_key": "bfplayer_current_is_alive_wrapper",
+      "canonical_name": "BFPlayer_Current_IsAlive_Wrapper",
+      "short_label": "Current BFPlayer isAlive Wrapper",
+      "symbol_kind": "wrapper",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Current-player wrapper exposing BFPlayer isAlive field at +0xa9."
+    },
+    {
+      "symbol_key": "bfplayer_is_alive_field_setter",
+      "canonical_name": "BFPlayer_IsAlive_FieldSetter",
+      "short_label": "BFPlayer isAlive Field Setter",
+      "symbol_kind": "field_accessor",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Direct WinPC field setter writing BFPlayer isAlive at +0xa9."
+    },
+    {
+      "symbol_key": "bfplayer_is_alive_field_getter",
+      "canonical_name": "BFPlayer_IsAlive_FieldGetter",
+      "short_label": "BFPlayer isAlive Field Getter",
+      "symbol_kind": "field_accessor",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Direct WinPC field getter reading BFPlayer isAlive at +0xa9."
+    },
+    {
+      "symbol_key": "bfplayer_current_team_wrapper",
+      "canonical_name": "BFPlayer_Current_Team_Wrapper",
+      "short_label": "Current BFPlayer team Wrapper",
+      "symbol_kind": "wrapper",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Current-player wrapper exposing BFPlayer team field at +0xac."
+    },
+    {
+      "symbol_key": "bfplayer_current_field_b0_wrapper",
+      "canonical_name": "BFPlayer_Current_Field_b0_Wrapper",
+      "short_label": "Current BFPlayer field b0 Wrapper",
+      "symbol_kind": "wrapper",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "mixed",
+      "status": "confirmed",
+      "notes": "Current-player wrapper over the same BFPlayer-like object, field name unresolved."
+    },
+    {
+      "symbol_key": "bfplayer_current_spawn_group_wrapper",
+      "canonical_name": "BFPlayer_Current_SpawnGroup_Wrapper",
+      "short_label": "Current BFPlayer spawnGroup Wrapper",
+      "symbol_kind": "wrapper",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Current-player wrapper exposing BFPlayer spawnGroup field at +0xc4."
+    },
+    {
+      "symbol_key": "current_object_string_getter_vtbl18_wrapper",
+      "canonical_name": "Current_Object_StringGetter_vtbl18_Wrapper",
+      "short_label": "Current Object String Getter",
+      "symbol_kind": "wrapper",
+      "namespace_name": "gameplay",
+      "class_name": null,
+      "confidence": "mixed",
+      "status": "confirmed",
+      "notes": "Behavioral label only. Current-object std::string getter through vtable +0x18 on the DAT_0097d76c +0x50 object family."
+    },
+    {
+      "symbol_key": "current_object_string_setter_vtbl1c_wrapper",
+      "canonical_name": "Current_Object_StringSetter_vtbl1c_Wrapper",
+      "short_label": "Current Object String Setter",
+      "symbol_kind": "wrapper",
+      "namespace_name": "gameplay",
+      "class_name": null,
+      "confidence": "mixed",
+      "status": "confirmed",
+      "notes": "Behavioral label only. Current-object string setter through vtable +0x1c on the DAT_0097d76c +0x50 object family."
+    },
+    {
+      "symbol_key": "current_object_vehicle_wrapper",
+      "canonical_name": "Current_Object_Vehicle_Wrapper",
+      "short_label": "Current Object Vehicle Wrapper",
+      "symbol_kind": "wrapper",
+      "namespace_name": "gameplay",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Current-object BFPlayer-compatible vehicle getter/setter wrapper via vtable +0x38/+0x3c."
+    },
+    {
+      "symbol_key": "current_object_set_vehicle_with_input_id_wrapper",
+      "canonical_name": "Current_Object_setVehicleWithInputId_Wrapper",
+      "short_label": "Current Object setVehicleWithInputId",
+      "symbol_kind": "wrapper",
+      "namespace_name": "gameplay",
+      "class_name": null,
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Locally named current-object two-argument vehicle setter compatible with setVehicleWithInputId."
+    }
+  ],
+  "function_instances": [
+    {"function_key": "winpc_004b6cb0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004b6cb0", "decompiled_name": "FUN_004b6cb0", "display_name": "Main_TickRoot", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_004b6cb0.c", "source_origin": "@MEMORY_MAP.json", "notes": "Observed tick root boundary in numeric WinPC export."},
+    {"function_key": "winpc_00738cf0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00738cf0", "decompiled_name": "FUN_00738cf0", "display_name": "SimUpdate_Root", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00738cf0.c", "source_origin": "@MEMORY_MAP.json", "notes": "Simulation root."},
+    {"function_key": "winpc_007fc3d0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x007fc3d0", "decompiled_name": "FUN_007fc3d0", "display_name": "SimUpdate_EntityLoop", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_007fc3d0.c", "source_origin": "@MEMORY_MAP.json", "notes": "Entity dispatch loop."},
+    {"function_key": "winpc_004b3260", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004b3260", "decompiled_name": "FUN_004b3260", "display_name": "Match_TickDispatcher", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_004b3260.c", "source_origin": "@MEMORY_MAP.json", "notes": "Mode-based match tick dispatcher."},
+    {"function_key": "winpc_004b1160", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004b1160", "decompiled_name": "FUN_004b1160", "display_name": "DamageProcessor_Conquest", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_004b1160.c", "source_origin": "@MEMORY_MAP.json", "notes": "Primary hit queue processor."},
+    {"function_key": "winpc_004b0330", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004b0330", "decompiled_name": "FUN_004b0330", "display_name": "DamageHandler_Core", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_004b0330.c", "source_origin": "@MEMORY_MAP.json", "notes": "Health subtraction and death logic."},
+    {"function_key": "winpc_0053cdb0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0053cdb0", "decompiled_name": "FUN_0053cdb0", "display_name": "WeaponFire_Core", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0053cdb0.c", "source_origin": "@MEMORY_MAP.json", "notes": "Weapon fire entry point."},
+    {"function_key": "winpc_0053c810", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0053c810", "decompiled_name": "FUN_0053c810", "display_name": "ProjectileHandler_Init", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0053c810.c", "source_origin": "@MEMORY_MAP.json", "notes": "Projectile handler initialization."},
+    {"function_key": "winpc_0053b950", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0053b950", "decompiled_name": "FUN_0053b950", "display_name": "ProjectileSpawn_Core", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0053b950.c", "source_origin": "@MEMORY_MAP.json", "notes": "Projectile list builder."},
+    {"function_key": "winpc_00539b80", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00539b80", "decompiled_name": "FUN_00539b80", "display_name": "ProjectileProcess_Loop", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00539b80.c", "source_origin": "@MEMORY_MAP.json", "notes": "Projectile process loop."},
+    {"function_key": "winpc_00539c00", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00539c00", "decompiled_name": "FUN_00539c00", "display_name": "ProjectileActivate_Loop", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00539c00.c", "source_origin": "@MEMORY_MAP.json", "notes": "Projectile activation loop."},
+    {"function_key": "winpc_00541f50", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00541f50", "decompiled_name": "FUN_00541f50", "display_name": "Projectile_ObjectActivate", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00541f50.c", "source_origin": "@MEMORY_MAP.json", "notes": "Projectile object activation."},
+    {"function_key": "winpc_00542500", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00542500", "decompiled_name": "FUN_00542500", "display_name": "Projectile_EffectDispatch", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00542500.c", "source_origin": "@MEMORY_MAP.json", "notes": "Projectile effect dispatch."},
+    {"function_key": "winpc_004baab0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004baab0", "decompiled_name": "FUN_004baab0", "display_name": "MaterialManager_Logger", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_004baab0.c", "source_origin": "@MEMORY_MAP.json", "notes": "Material interaction anchor."},
+    {"function_key": "winpc_006bf840", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x006bf840", "decompiled_name": "FUN_006bf840", "display_name": "property_key_value_dispatcher", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_006bf840.c", "source_origin": "@MEMORY_MAP.json", "notes": "Behavioral label only."},
+    {"function_key": "winpc_0069a0f3", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0069a0f3", "decompiled_name": "FUN_0069a0f3", "display_name": "multi_field_stream_deserializer", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0069a0f3.c", "source_origin": "@MEMORY_MAP.json", "notes": "Behavioral label only."},
+    {"function_key": "winpc_00461260", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00461260", "decompiled_name": "FUN_00461260", "display_name": "client_rect_reader", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00461260.c", "source_origin": "@MEMORY_MAP.json", "notes": "UI rect reader."},
+    {"function_key": "winpc_0063f000", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0063f000", "decompiled_name": "FUN_0063f000", "display_name": "d3d_initialization_logger", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0063f000.c", "source_origin": "@MEMORY_MAP.json", "notes": "D3D initialization logger."},
+    {"function_key": "winpc_0063e9e0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0063e9e0", "decompiled_name": "FUN_0063e9e0", "display_name": "render_object_creator", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0063e9e0.c", "source_origin": "@MEMORY_MAP.json", "notes": "Render object creator."},
+    {"function_key": "winpc_00672040", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00672040", "decompiled_name": "FUN_00672040", "display_name": "render_object_factory", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00672040.c", "source_origin": "@MEMORY_MAP.json", "notes": "Render object factory."},
+    {"function_key": "winpc_00693b30", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00693b30", "decompiled_name": "FUN_00693b30", "display_name": "buffer_size_computer", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00693b30.c", "source_origin": "@MEMORY_MAP.json", "notes": "Buffer-size computation path."},
+    {"function_key": "winpc_004611d0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004611d0", "decompiled_name": "FUN_004611d0", "display_name": "text_rendering_dispatcher", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_004611d0.c", "source_origin": "@MEMORY_MAP.json", "notes": "Text rendering dispatch."},
+    {"function_key": "winpc_004650d0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004650d0", "decompiled_name": "FUN_004650d0", "display_name": "hdc_setup_for_text", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_004650d0.c", "source_origin": "@MEMORY_MAP.json", "notes": "HDC setup ahead of text draw."},
+    {"function_key": "winpc_006819a0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x006819a0", "decompiled_name": "FUN_006819a0", "display_name": "aspect_ratio_computer", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_006819a0.c", "source_origin": "@MEMORY_MAP.json", "notes": "Aspect ratio computation path."},
+    {"function_key": "winpc_00459400", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00459400", "decompiled_name": "FUN_00459400", "display_name": "debug_text_renderer", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00459400.c", "source_origin": "@MEMORY_MAP.json", "notes": "Debug text renderer."},
+    {"function_key": "winpc_00461400", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00461400", "decompiled_name": "FUN_00461400", "display_name": "message_text_renderer", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00461400.c", "source_origin": "@MEMORY_MAP.json", "notes": "Message text renderer."},
+    {"function_key": "winpc_00461e50", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00461e50", "decompiled_name": "FUN_00461e50", "display_name": "network_stats_renderer", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00461e50.c", "source_origin": "@MEMORY_MAP.json", "notes": "Network stats renderer."},
+    {"function_key": "linux_0805c720", "build": "linux_server", "binary_name": "bf1942_lnxded.dynamic", "address": "0x0805c720", "decompiled_name": "setTeam", "display_name": "dice::bf::BFPlayer::setTeam(int)", "file_path": "decompiled_functions_bf42linuxServer/setTeam.c", "source_origin": "decompiled_functions_bf42linuxServer/setTeam.c", "notes": "Semantic Linux export for BFPlayer::setTeam."},
+    {"function_key": "mac_0054aa38", "build": "mac_client", "binary_name": "Battlefield 1942", "address": "0x0054aa38", "decompiled_name": "dice::bf::BFPlayer::setTeam", "display_name": "dice::bf::BFPlayer::setTeam(int)", "file_path": "decompiled_functions_MacClient/dice_bf_BFPlayer_setTeam.c", "source_origin": "decompiled_functions_MacClient/dice_bf_BFPlayer_setTeam.c", "notes": "Semantic Mac export for BFPlayer::setTeam."},
+    {"function_key": "winpc_00407600", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00407600", "decompiled_name": "FUN_00407600", "display_name": "dice::bf::BFPlayer::setTeam(int)", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00407600.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Numeric WinPC cross-build BFPlayer::setTeam anchor."},
+    {"function_key": "winpc_0043ead0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0043ead0", "decompiled_name": "FUN_0043ead0", "display_name": "BFPlayer_Current_IsAlive_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0043ead0.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Current-player wrapper for +0xa9."},
+    {"function_key": "winpc_00736150", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00736150", "decompiled_name": "FUN_00736150", "display_name": "BFPlayer_IsAlive_FieldSetter", "file_path": "decompiled_functions_bf1942exeWinPC/00736150_FUN_00736150.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Direct field setter writing +0xa9."},
+    {"function_key": "winpc_00736160", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00736160", "decompiled_name": "FUN_00736160", "display_name": "BFPlayer_IsAlive_FieldGetter", "file_path": "decompiled_functions_bf1942exeWinPC/00736160_FUN_00736160.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Direct field getter reading +0xa9."},
+    {"function_key": "winpc_0043eca0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0043eca0", "decompiled_name": "FUN_0043eca0", "display_name": "BFPlayer_Current_Team_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0043eca0.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Current-player wrapper for +0xac."},
+    {"function_key": "winpc_0043f050", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0043f050", "decompiled_name": "FUN_0043f050", "display_name": "BFPlayer_Current_Field_b0_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0043f050.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Current-player wrapper for unresolved +0xb0 field."},
+    {"function_key": "winpc_0043ee80", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0043ee80", "decompiled_name": "FUN_0043ee80", "display_name": "BFPlayer_Current_SpawnGroup_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0043ee80.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Current-player wrapper for +0xc4."},
+    {"function_key": "winpc_004c1f60", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004c1f60", "decompiled_name": "FUN_004c1f60", "display_name": "Current_Object_StringGetter_vtbl18_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/004c1f60_FUN_004c1f60.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Behavioral label only. Current-object std::string getter through vtable +0x18."},
+    {"function_key": "winpc_004c1c00", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004c1c00", "decompiled_name": "FUN_004c1c00", "display_name": "Current_Object_StringSetter_vtbl1c_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/004c1c00_FUN_004c1c00.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Behavioral label only. Current-object string setter through vtable +0x1c."},
+    {"function_key": "winpc_004c20f0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004c20f0", "decompiled_name": "FUN_004c20f0", "display_name": "Current_Object_Vehicle_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/004c20f0_FUN_004c20f0.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Current-object BFPlayer-compatible vehicle getter/setter wrapper."},
+    {"function_key": "winpc_004c2320", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004c2320", "decompiled_name": "FUN_004c2320", "display_name": "Current_Object_setVehicleWithInputId_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/004c2320_FUN_004c2320.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Two-argument current-object vehicle setter compatible with setVehicleWithInputId."}
+  ],
+  "symbol_links": [
+    {"function_key": "winpc_004b6cb0", "symbol_key": "main_tick_root", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed workspace name for the WinPC tick root."},
+    {"function_key": "winpc_00738cf0", "symbol_key": "simupdate_root", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed simulation root address."},
+    {"function_key": "winpc_007fc3d0", "symbol_key": "simupdate_entity_loop", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed entity simulation loop address."},
+    {"function_key": "winpc_004b3260", "symbol_key": "match_tick_dispatcher", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed mode-based dispatch role in the tick chain."},
+    {"function_key": "winpc_004b1160", "symbol_key": "damage_processor_conquest", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed combat processing role from hit queue handling."},
+    {"function_key": "winpc_004b0330", "symbol_key": "damage_handler_core", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed health subtraction core."},
+    {"function_key": "winpc_0053cdb0", "symbol_key": "weapon_fire_core", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed projectile spawn/fire entry."},
+    {"function_key": "winpc_0053c810", "symbol_key": "projectile_handler_init", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed projectile handler initialization role."},
+    {"function_key": "winpc_0053b950", "symbol_key": "projectile_spawn_core", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed projectile list construction role."},
+    {"function_key": "winpc_00539b80", "symbol_key": "projectile_process_loop", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed projectile processing loop role."},
+    {"function_key": "winpc_00539c00", "symbol_key": "projectile_activate_loop", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed projectile activation loop role."},
+    {"function_key": "winpc_00541f50", "symbol_key": "projectile_object_activate", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed projectile activation behavior."},
+    {"function_key": "winpc_00542500", "symbol_key": "projectile_effect_dispatch", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed projectile effect dispatch behavior."},
+    {"function_key": "winpc_004baab0", "symbol_key": "material_manager_logger", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Confirmed material interaction logging anchor."},
+    {"function_key": "winpc_006bf840", "symbol_key": "property_key_value_dispatcher", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral profile captured in the memory map."},
+    {"function_key": "winpc_0069a0f3", "symbol_key": "multi_field_stream_deserializer", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral profile captured in the memory map."},
+    {"function_key": "winpc_00461260", "symbol_key": "client_rect_reader", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral UI role captured in the memory map."},
+    {"function_key": "winpc_0063f000", "symbol_key": "d3d_initialization_logger", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral renderer-init role captured in the memory map."},
+    {"function_key": "winpc_0063e9e0", "symbol_key": "render_object_creator", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral render object creation role captured in the memory map."},
+    {"function_key": "winpc_00672040", "symbol_key": "render_object_factory", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral render object factory role captured in the memory map."},
+    {"function_key": "winpc_00693b30", "symbol_key": "buffer_size_computer", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral render buffer sizing role captured in the memory map."},
+    {"function_key": "winpc_004611d0", "symbol_key": "text_rendering_dispatcher", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral text rendering role captured in the memory map."},
+    {"function_key": "winpc_004650d0", "symbol_key": "hdc_setup_for_text", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral text HDC setup role captured in the memory map."},
+    {"function_key": "winpc_006819a0", "symbol_key": "aspect_ratio_computer", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral aspect ratio computation role captured in the memory map."},
+    {"function_key": "winpc_00459400", "symbol_key": "debug_text_renderer", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral debug UI renderer role captured in the memory map."},
+    {"function_key": "winpc_00461400", "symbol_key": "message_text_renderer", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral message renderer role captured in the memory map."},
+    {"function_key": "winpc_00461e50", "symbol_key": "network_stats_renderer", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Behavioral network stats renderer role captured in the memory map."},
+    {"function_key": "linux_0805c720", "symbol_key": "bfplayer_set_team", "link_status": "accepted", "confidence_score": 1.0, "rationale": "Semantic Linux export directly names BFPlayer::setTeam."},
+    {"function_key": "mac_0054aa38", "symbol_key": "bfplayer_set_team", "link_status": "accepted", "confidence_score": 1.0, "rationale": "Semantic Mac export directly names BFPlayer::setTeam."},
+    {"function_key": "winpc_00407600", "symbol_key": "bfplayer_set_team", "link_status": "accepted", "confidence_score": 0.98, "rationale": "WinPC numeric function matches Linux and Mac BFPlayer::setTeam field writes and side effects."},
+    {"function_key": "winpc_0043ead0", "symbol_key": "bfplayer_current_is_alive_wrapper", "link_status": "accepted", "confidence_score": 0.97, "rationale": "Current-player wrapper over confirmed BFPlayer isAlive field at +0xa9."},
+    {"function_key": "winpc_00736150", "symbol_key": "bfplayer_is_alive_field_setter", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Tiny direct helper writes BFPlayer byte field +0xa9 with no extra behavior."},
+    {"function_key": "winpc_00736160", "symbol_key": "bfplayer_is_alive_field_getter", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Tiny direct helper returns BFPlayer byte field +0xa9 with no extra behavior."},
+    {"function_key": "winpc_0043eca0", "symbol_key": "bfplayer_current_team_wrapper", "link_status": "accepted", "confidence_score": 0.97, "rationale": "Current-player wrapper over confirmed BFPlayer team field at +0xac."},
+    {"function_key": "winpc_0043f050", "symbol_key": "bfplayer_current_field_b0_wrapper", "link_status": "accepted", "confidence_score": 0.9, "rationale": "Current-player wrapper over same BFPlayer-like object, but field name remains unresolved."},
+    {"function_key": "winpc_0043ee80", "symbol_key": "bfplayer_current_spawn_group_wrapper", "link_status": "accepted", "confidence_score": 0.97, "rationale": "Current-player wrapper over confirmed BFPlayer spawnGroup field at +0xc4."},
+    {"function_key": "winpc_004c1f60", "symbol_key": "current_object_string_getter_vtbl18_wrapper", "link_status": "accepted", "confidence_score": 0.88, "rationale": "Confirmed same current-object source and vtable +0x18 std::string getter shape, but exact exported name remains unresolved in the mixed registration neighborhood."},
+    {"function_key": "winpc_004c1c00", "symbol_key": "current_object_string_setter_vtbl1c_wrapper", "link_status": "accepted", "confidence_score": 0.88, "rationale": "Confirmed same current-object source and matching vtable +0x1c string-setter shape, but exact exported name remains unresolved in the mixed registration neighborhood."},
+    {"function_key": "winpc_004c20f0", "symbol_key": "current_object_vehicle_wrapper", "link_status": "accepted", "confidence_score": 0.95, "rationale": "Confirmed current-object vehicle getter/setter-compatible wrapper via vtable +0x38/+0x3c with local vehicle registration support."},
+    {"function_key": "winpc_004c2320", "symbol_key": "current_object_set_vehicle_with_input_id_wrapper", "link_status": "accepted", "confidence_score": 0.98, "rationale": "Local registration stub explicitly names setVehicleWithInputId for the two-argument current-object vehicle setter surface."}
+  ],
+  "evidence": [
+    {"function_key": "winpc_004b6cb0", "symbol_key": "main_tick_root", "evidence_type": "knowledge_seed", "weight": 0.99, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Main loop/tick root identified in workspace knowledge base."}},
+    {"function_key": "winpc_00738cf0", "symbol_key": "simupdate_root", "evidence_type": "knowledge_seed", "weight": 0.99, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Simulation update root identified in workspace knowledge base."}},
+    {"function_key": "winpc_007fc3d0", "symbol_key": "simupdate_entity_loop", "evidence_type": "knowledge_seed", "weight": 0.99, "source_ref": "@RUNTIME_BEHAVIOR.md", "payload": {"summary": "Entity dispatch loop identified in runtime behavior map."}},
+    {"function_key": "winpc_004b3260", "symbol_key": "match_tick_dispatcher", "evidence_type": "call_graph", "weight": 0.99, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Verified call chain and mode-based dispatch behavior."}},
+    {"function_key": "winpc_004b1160", "symbol_key": "damage_processor_conquest", "evidence_type": "behavior_profile", "weight": 0.99, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Primary health subtraction logic and hit queue processing."}},
+    {"function_key": "winpc_004b0330", "symbol_key": "damage_handler_core", "evidence_type": "call_graph", "weight": 0.99, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Confirmed core damage handler in the observed chain."}},
+    {"function_key": "winpc_0053cdb0", "symbol_key": "weapon_fire_core", "evidence_type": "knowledge_seed", "weight": 0.99, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Confirmed weapon firing pipeline entry."}},
+    {"function_key": "winpc_0053c810", "symbol_key": "projectile_handler_init", "evidence_type": "behavior_profile", "weight": 0.99, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Projectile handler initialization role."}},
+    {"function_key": "winpc_0053b950", "symbol_key": "projectile_spawn_core", "evidence_type": "behavior_profile", "weight": 0.99, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Projectile list construction and count storage at +0x210."}},
+    {"function_key": "winpc_00539b80", "symbol_key": "projectile_process_loop", "evidence_type": "behavior_profile", "weight": 0.99, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Iterates projectile handles using count at +0x210."}},
+    {"function_key": "winpc_00539c00", "symbol_key": "projectile_activate_loop", "evidence_type": "behavior_profile", "weight": 0.99, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Calls FUN_005427b0 over stored projectiles."}},
+    {"function_key": "winpc_00541f50", "symbol_key": "projectile_object_activate", "evidence_type": "behavior_profile", "weight": 0.99, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Final activation and engine-side effect startup behavior."}},
+    {"function_key": "winpc_00542500", "symbol_key": "projectile_effect_dispatch", "evidence_type": "behavior_profile", "weight": 0.99, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Effect/update dispatch using projectile position and state."}},
+    {"function_key": "winpc_004baab0", "symbol_key": "material_manager_logger", "evidence_type": "hook_anchor", "weight": 0.99, "source_ref": "@HOOK_POINTS.md", "payload": {"summary": "Stable combat hook for material interactions."}},
+    {"function_key": "winpc_006bf840", "symbol_key": "property_key_value_dispatcher", "evidence_type": "behavior_profile", "weight": 0.95, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Tests string keys from config to assign values to objects."}},
+    {"function_key": "winpc_0069a0f3", "symbol_key": "multi_field_stream_deserializer", "evidence_type": "behavior_profile", "weight": 0.95, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Bulk read of multiple fields from a stream into an object struct."}},
+    {"function_key": "winpc_00461260", "symbol_key": "client_rect_reader", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Reads client rect from renderer state at +0x18."}},
+    {"function_key": "winpc_0063f000", "symbol_key": "d3d_initialization_logger", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Direct3D initialization logs backbuffer dimensions."}},
+    {"function_key": "winpc_0063e9e0", "symbol_key": "render_object_creator", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Consumes screen dimensions for render object creation."}},
+    {"function_key": "winpc_00672040", "symbol_key": "render_object_factory", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Creates render objects with width/height parameters."}},
+    {"function_key": "winpc_00693b30", "symbol_key": "buffer_size_computer", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Stores width/height and computes buffer size."}},
+    {"function_key": "winpc_004611d0", "symbol_key": "text_rendering_dispatcher", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Handles text rendering with fixed-pixel offset path."}},
+    {"function_key": "winpc_004650d0", "symbol_key": "hdc_setup_for_text", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Sets up HDC before text draw operations."}},
+    {"function_key": "winpc_006819a0", "symbol_key": "aspect_ratio_computer", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Computes aspect ratios but UI coordinates remain unscaled."}},
+    {"function_key": "winpc_00459400", "symbol_key": "debug_text_renderer", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Renders debug stats at hardcoded pixel coordinates."}},
+    {"function_key": "winpc_00461400", "symbol_key": "message_text_renderer", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Renders messages/chat at hardcoded pixel coordinates."}},
+    {"function_key": "winpc_00461e50", "symbol_key": "network_stats_renderer", "evidence_type": "ui_analysis", "weight": 0.95, "source_ref": "@MEMORY_MAP.json", "payload": {"summary": "Renders network statistics without resolution scaling."}},
+    {"function_key": "linux_0805c720", "symbol_key": "bfplayer_set_team", "evidence_type": "semantic_export", "weight": 1.0, "source_ref": "decompiled_functions_bf42linuxServer/setTeam.c", "payload": {"summary": "Linux export directly names dice::bf::BFPlayer::setTeam(int).", "team_offset": "0x7c", "spawn_group_offset": "0x90"}},
+    {"function_key": "mac_0054aa38", "symbol_key": "bfplayer_set_team", "evidence_type": "semantic_export", "weight": 1.0, "source_ref": "decompiled_functions_MacClient/dice_bf_BFPlayer_setTeam.c", "payload": {"summary": "Mac export directly names dice::bf::BFPlayer::setTeam(int).", "team_offset": "0x8c", "spawn_group_offset": "0xa0"}},
+    {"function_key": "winpc_00407600", "symbol_key": "bfplayer_set_team", "evidence_type": "cross_build_behavior", "weight": 1.0, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "WinPC writes team +0xac, clears spawnGroup +0xc4 on team change, and matches Mac current-player side effect."}},
+    {"function_key": "winpc_00407600", "symbol_key": "bfplayer_set_team", "evidence_type": "field_offsets", "weight": 0.97, "source_ref": "@MEMORY_MAP.json", "payload": {"linux_team": "0x7c", "mac_team": "0x8c", "winpc_team": "0xac", "linux_spawn_group": "0x90", "mac_spawn_group": "0xa0", "winpc_spawn_group": "0xc4"}},
+    {"function_key": "winpc_0043ead0", "symbol_key": "bfplayer_current_is_alive_wrapper", "evidence_type": "field_wrapper", "weight": 0.97, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Wrapper returns current player isAlive field at +0xa9."}},
+    {"function_key": "winpc_00736150", "symbol_key": "bfplayer_is_alive_field_setter", "evidence_type": "field_write", "weight": 0.99, "source_ref": "decompiled_functions_bf1942exeWinPC/00736150_FUN_00736150.c", "payload": {"field_offset": "0xa9", "summary": "Direct helper stores its byte argument into BFPlayer +0xa9."}},
+    {"function_key": "winpc_00736160", "symbol_key": "bfplayer_is_alive_field_getter", "evidence_type": "field_read", "weight": 0.99, "source_ref": "decompiled_functions_bf1942exeWinPC/00736160_FUN_00736160.c", "payload": {"field_offset": "0xa9", "summary": "Direct helper returns BFPlayer +0xa9 as a byte value."}},
+    {"function_key": "winpc_0043eca0", "symbol_key": "bfplayer_current_team_wrapper", "evidence_type": "field_wrapper", "weight": 0.97, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Wrapper returns current player team field at +0xac."}},
+    {"function_key": "winpc_0043f050", "symbol_key": "bfplayer_current_field_b0_wrapper", "evidence_type": "field_wrapper", "weight": 0.9, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Wrapper returns current player field at +0xb0, but naming remains unresolved."}},
+    {"function_key": "winpc_0043ee80", "symbol_key": "bfplayer_current_spawn_group_wrapper", "evidence_type": "field_wrapper", "weight": 0.97, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Wrapper returns current player spawnGroup field at +0xc4."}},
+    {"function_key": "winpc_004c1f60", "symbol_key": "current_object_string_getter_vtbl18_wrapper", "evidence_type": "behavior_profile", "weight": 0.88, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Uses the DAT_0097d76c +0x50 current-object source, calls vtable +0x18, and copies the returned std::string."}},
+    {"function_key": "winpc_004c1f60", "symbol_key": "current_object_string_getter_vtbl18_wrapper", "evidence_type": "mixed_registration_boundary", "weight": 0.82, "source_ref": "BFPlayer_cross_build_summary.md", "payload": {"summary": "Nearby 004c11xx..004c23xx registrations are mixed, so the wrapper should remain behaviorally labeled rather than promoted to an exact getName-style export."}},
+    {"function_key": "winpc_004c1c00", "symbol_key": "current_object_string_setter_vtbl1c_wrapper", "evidence_type": "behavior_profile", "weight": 0.88, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Uses the DAT_0097d76c +0x50 current-object source and calls vtable +0x1c with a string payload, matching the setter side of the same string property family."}},
+    {"function_key": "winpc_004c1c00", "symbol_key": "current_object_string_setter_vtbl1c_wrapper", "evidence_type": "mixed_registration_boundary", "weight": 0.82, "source_ref": "BFPlayer_cross_build_summary.md", "payload": {"summary": "The local registration neighborhood is broad enough that the wrapper should remain behaviorally labeled rather than promoted to an exact setName export."}},
+    {"function_key": "winpc_004c20f0", "symbol_key": "current_object_vehicle_wrapper", "evidence_type": "behavior_profile", "weight": 0.95, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Uses the same current-object source, gets through vtable +0x38, and sets through vtable +0x3c with (object, -1), matching a BFPlayer-compatible vehicle-control surface."}},
+    {"function_key": "winpc_004c20f0", "symbol_key": "current_object_vehicle_wrapper", "evidence_type": "registration_stub", "weight": 0.9, "source_ref": "decompiled_functions_bf1942exeWinPC/004c1fa0_FUN_004c1fa0.c", "payload": {"summary": "Adjacent registration stub explicitly names vehicle for the local wrapper family."}},
+    {"function_key": "winpc_004c2320", "symbol_key": "current_object_set_vehicle_with_input_id_wrapper", "evidence_type": "behavior_profile", "weight": 0.97, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Uses the same current-object source and calls vtable +0x3c with two explicit arguments, matching the setVehicleWithInputId surface."}},
+    {"function_key": "winpc_004c2320", "symbol_key": "current_object_set_vehicle_with_input_id_wrapper", "evidence_type": "registration_stub", "weight": 0.98, "source_ref": "decompiled_functions_bf1942exeWinPC/004c2150_FUN_004c2150.c", "payload": {"summary": "Adjacent registration stub explicitly names setVehicleWithInputId for the two-argument wrapper surface."}}
+  ],
+  "knowledge_items": [
+    {
+      "knowledge_key": "decompiled_function_roots",
+      "category": "reference",
+      "label": "Canonical decompiled function corpus roots",
+      "confidence": "high",
+      "source_ref": "@MEMORY_MAP.json",
+      "payload": {
+        "windows_pc_client": "decompiled_functions_bf1942exeWinPC",
+        "linux_dedicated_server": "decompiled_functions_bf42linuxServer",
+        "windows_debugger_build": "decompiled_functions_bf1942Debugger",
+        "mac_client": "decompiled_functions_MacClient"
+      }
+    },
+    {
+      "knowledge_key": "confirmed_globals_and_class_ids",
+      "category": "observed_memory",
+      "label": "Confirmed globals and class ids",
+      "confidence": "high",
+      "source_ref": "@MEMORY_MAP.json",
+      "payload": {
+        "globals": {
+          "0097d764": "EngineInterface_RootPtr",
+          "0095fa30": "ConsoleCommand_RegistryRoot",
+          "0097a0d8": "RoundManager_Ptr",
+          "008c41ac": "Global_DeltaTime"
+        },
+        "class_ids": {
+          "008dcd10": "ClassID_Soldier",
+          "008dcd3c": "ClassID_Projectile"
+        }
+      }
+    },
+    {
+      "knowledge_key": "verified_call_graph_main_tick_root",
+      "category": "call_graph",
+      "label": "Verified call graph from Main_TickRoot",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "observable_chain": [
+          "FUN_004b6cb0",
+          "FUN_004b3260",
+          "FUN_004b1160",
+          "FUN_004b0330"
+        ],
+        "direct_edges": [
+          ["FUN_004b6cb0", "FUN_004877b0"],
+          ["FUN_004b6cb0", "FUN_004b6c20"],
+          ["FUN_004b6cb0", "FUN_004b6850"],
+          ["FUN_004b6cb0", "FUN_0040bdc0"],
+          ["FUN_004b6cb0", "FUN_004b68c0"],
+          ["FUN_004b6cb0", "FUN_00406a20"],
+          ["FUN_004b6cb0", "FUN_0050c270"],
+          ["FUN_004b6cb0", "FUN_004b3260"],
+          ["FUN_004b6cb0", "FUN_0040be00"],
+          ["FUN_004b3260", "FUN_004b1160"],
+          ["FUN_004b3260", "FUN_004b6450"],
+          ["FUN_004b3260", "FUN_004a91d0"],
+          ["FUN_004b3260", "FUN_004b2ef0"]
+        ]
+      }
+    },
+    {
+      "knowledge_key": "bfplayer_cross_build_layouts",
+      "category": "object_layout",
+      "label": "BFPlayer cross-build field anchors",
+      "confidence": "high",
+      "source_ref": "@MEMORY_MAP.json",
+      "payload": {
+        "linux_server": {
+          "name": "0x44",
+          "vehicle": "0x4c",
+          "camera": "0x50",
+          "input_id": "0x54",
+          "player_id": "0x58",
+          "is_ai": "0x78",
+          "is_alive": "0x79",
+          "team": "0x7c",
+          "spawn_group": "0x90",
+          "is_remote": "0x14a"
+        },
+        "mac_client": {
+          "name": "0x44",
+          "vehicle": "0x54",
+          "camera": "0x58",
+          "input_id": "0x5c",
+          "player_id": "0x60",
+          "is_ai": "0x88",
+          "is_alive": "0x89",
+          "team": "0x8c",
+          "kit": "0x90",
+          "spawn_group": "0xa0",
+          "is_remote": "0x162"
+        },
+        "windows_pc_client": {
+          "is_alive": "0xa9",
+          "team": "0xac",
+          "public_player_id_accessor": "vtable +0x44",
+          "field_b0_unknown": "0xb0",
+          "spawn_group": "0xc4"
+        }
+      }
+    },
+    {
+      "knowledge_key": "winpc_playerid_accessor_domain",
+      "category": "cross_build_inference",
+      "label": "WinPC playerId accessor and lookup domain",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "manager_lookup_service": "+0x18",
+        "object_vtable_slot": "+0x44",
+        "supporting_functions": [
+          "FUN_0040a150",
+          "FUN_0046a370",
+          "FUN_0046a460",
+          "FUN_0071e950"
+        ],
+        "summary": "On the BFPlayer-like object family returned by manager +0x18 and +0x14, vtable +0x44 behaves in the public playerId domain. The same value is serialized as playerid, logged as id, and fed back into manager +0x18/+0x1c lookup helpers; this matches Linux/Mac BFPlayer::getId more closely than inputId, but the WinPC backing field offset is still unresolved."
+      }
+    },
+    {
+      "knowledge_key": "winpc_isai_accessor_domain",
+      "category": "cross_build_inference",
+      "label": "WinPC isAI accessor domain",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "object_vtable_slot": "+0x58",
+        "supporting_functions": [
+          "FUN_0040a150",
+          "FUN_00448470",
+          "FUN_006e0380"
+        ],
+        "summary": "On the BFPlayer-like object family returned by manager/player-list services, vtable +0x58 behaves as an isAI accessor. The same boolean is serialized as is_ai and used to choose bot-vs-human debriefing rows, matching the Linux/Mac isAI role even though the WinPC backing field offset remains unresolved."
+      }
+    },
+    {
+      "knowledge_key": "winpc_vtbl50_state_gate_boundary",
+      "category": "cross_build_inference",
+      "label": "WinPC vtable +0x50 active-round partition boundary",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "object_vtable_slot": "+0x50",
+        "supporting_functions": [
+          "FUN_00448470",
+          "FUN_00461e50",
+          "FUN_006e0380",
+          "FUN_00489ed0"
+        ],
+        "summary": "On the manager +0x2c/+0x30 BFPlayer-like object family, vtable +0x50 is a separate active-round or spawned-partition gate adjacent to playerId (+0x44) and isAI (+0x58). It should not be collapsed into exact isAlive, because the same player-list family also exposes confirmed direct isAlive state through field +0xa9."
+      }
+    },
+    {
+      "knowledge_key": "winpc_visible_bfplayer_script_surface",
+      "category": "script_surface",
+      "label": "Visible WinPC BFPlayer-adjacent script surface",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "visible_registrations": [
+          "FUN_005e07b0 -> setName",
+          "FUN_006f0e30 -> setVehicle",
+          "FUN_006f12f0 -> getVehicle"
+        ],
+        "missing_registrations": [
+          "getName",
+          "getId",
+          "getCamera"
+        ],
+        "summary": "The visible WinPC BFPlayer-adjacent script surface is narrower than Linux/Mac. Current corpus exposes setName, setVehicle, and getVehicle stubs, but no matching getName, getId, or getCamera registration stubs have been recovered yet; the visible getVehicle script stub also returns std::string rather than proving a pointer-return field accessor."
+      }
+    },
+    {
+      "knowledge_key": "winpc_bfplayer_is_alive_evidence",
+      "category": "cross_build_inference",
+      "label": "WinPC BFPlayer isAlive evidence cluster",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "field": "0xa9",
+        "supporting_functions": [
+          "FUN_0043ead0",
+          "FUN_00736150",
+          "FUN_00736160",
+          "FUN_004933d0",
+          "FUN_006a2600",
+          "FUN_006ad0a0",
+          "FUN_004af3b0",
+          "FUN_006a63e0"
+        ],
+        "summary": "Field matches Linux and Mac isAlive placement and runtime transitions; WinPC also exposes tiny direct getter/setter helpers for byte field +0xa9."
+      }
+    },
+    {
+      "knowledge_key": "winpc_player_manager_services",
+      "category": "manager_services",
+      "label": "WinPC player manager service semantics",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "0x14": "player lookup by name string",
+        "0x18": "player lookup by public playerId-domain key",
+        "0x2c": "general iterable player container",
+        "0x30": "ranking or debriefing style player list container",
+        "0x60": "team or side selection helper"
+      }
+    },
+    {
+      "knowledge_key": "winpc_deploy_controller_local_selection_inputs",
+      "category": "controller_state",
+      "label": "WinPC deploy controller local selection inputs",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "fields": {
+          "+0xe1": "controller-local selection input",
+          "+0xe2": "controller-local selection input"
+        },
+        "supporting_functions": [
+          "FUN_0048da10",
+          "FUN_00501d70",
+          "FUN_0048de70",
+          "FUN_004a8bd0",
+          "FUN_004a91d0",
+          "FUN_004b1160"
+        ],
+        "summary": "Visible deploy or entry-point controller paths derive manager +0x60 selection context from controller-local +0xe1/+0xe2 state before the local +0xf0/+0x138 bridge resolves into the manager +0x18 player-token domain."
+      }
+    },
+    {
+      "knowledge_key": "dat_008de484_leaf_record_surface",
+      "category": "typed_record_surface",
+      "label": "DAT_008de484 typed leaf record surface",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "fields": {
+          "+0x120": "player-resolution token",
+          "+0x124": "companion six-dword row data"
+        },
+        "hierarchy_relation": {
+          "parent_type": "DAT_008de478",
+          "subrecord_type": "DAT_008de484",
+          "child_type": "DAT_008dcd10"
+        },
+        "supporting_functions": [
+          "FUN_00406840",
+          "FUN_004f5680",
+          "FUN_00499cb0",
+          "FUN_005460d0",
+          "FUN_004b7680",
+          "FUN_004b7770",
+          "FUN_004b77a0",
+          "FUN_006a65b0"
+        ],
+        "summary": "Current visible uses treat DAT_008de484 as a typed bridge or subrecord in a larger DAT_008dcbe8 hierarchy. The surface exposes +0x120 as a manager +0x18 playerId-domain field and +0x124 as companion row data, and one visible traversal places it between a DAT_008de478 parent and a DAT_008dcd10 soldier-typed child, but its final class or gameplay role remains unresolved."
+      }
+    },
+    {
+      "knowledge_key": "winpc_current_object_wrapper_subset_004c1x",
+      "category": "wrapper_cluster",
+      "label": "WinPC current-object wrapper subset in 004c1x family",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "current_object_fetch": "DAT_0097d76c + 0x50",
+        "functions": {
+          "FUN_004c1c00": "behavioral string setter via vtable +0x1c",
+          "FUN_004c1f60": "behavioral std::string getter via vtable +0x18",
+          "FUN_004c20f0": "BFPlayer-compatible vehicle getter/setter wrapper via vtable +0x38/+0x3c",
+          "FUN_004c2320": "setVehicleWithInputId-compatible two-argument vehicle setter"
+        },
+        "summary": "Only a small subset of the mixed 004c11xx..004c23xx registration neighborhood dereferences the same current-object source. Vehicle-side naming is locally supported, but the string-side wrappers should remain behaviorally labeled until a stronger name bridge appears."
+      }
+    },
+    {
+      "knowledge_key": "ui_scaling_notes",
+      "category": "ui_analysis",
+      "label": "UI scaling and coordinate behavior",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "screen_width_field": "+0x2f",
+        "screen_height_field": "+0x30",
+        "client_rect_field": "+0x18",
+        "summary": "UI elements remain in fixed pixel coordinates; computed aspect ratios are not used for HUD scaling."
+      }
+    },
+    {
+      "knowledge_key": "linux_server_export_run_2026_04_19",
+      "category": "export_run",
+      "label": "Linux dedicated server export run 2026-04-19",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "target_binary": "BF42_LinuxServer1.61/bf1942_lnxded.dynamic",
+        "export_script": "tools/ghidra_12.0.4_PUBLIC/Ghidra/Features/Base/ghidra_scripts/ExportAllFunctions.java",
+        "output_directory": "decompiled_functions_bf42linuxServer",
+        "summary": {
+          "total_functions_processed": 37783,
+          "successfully_exported": 37511,
+          "skipped_decompile_failed": 5,
+          "failed_to_export": 0
+        }
+      }
+    },
+    {
+      "knowledge_key": "inferred_regions_snapshot",
+      "category": "inferred_region",
+      "label": "Current inferred region map",
+      "confidence": "mixed",
+      "source_ref": "@MEMORY_MAP.json",
+      "payload": {
+        "0069/006B": "Config_Parsing_Traffic",
+        "007A": "Physics_Collision_Cluster",
+        "0047/0048": "Network_Allocation_Cluster"
+      }
+    }
+  ]
+}

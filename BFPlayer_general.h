@@ -97,7 +97,7 @@ typedef struct BFPlayer_Mac {
 
 typedef struct BFPlayer_WinPC_Partial {
     uint8_t pad_000[0x0a9];
-    uint8_t isAlive;                /* 0x0a9 confirmed via wrapper, death/spawn state transitions, and team-3 cross-build alignment */
+    uint8_t isAlive;                /* 0x0a9 confirmed via direct getter/setter helpers, current-player wrapper, death/spawn state transitions, and team-3 cross-build alignment */
     uint8_t pad_0aa[2];
     int32_t team;                   /* 0x0ac confirmed via FUN_00407600 */
     int32_t field_b0_unknown;       /* 0x0b0 confirmed current-object wrapper; inferred dead-player selected kit/class cache used by deploy logic */
@@ -113,7 +113,12 @@ typedef struct BFPlayer_WinPC_Partial {
  * - Current-object wrapper exports also prove fields at +0x0a9 and +0x0b0 exist on the same object.
  * - WinPC +0x0a9 matches Linux/Mac isAlive by both behavior and relative position to team (team - 3).
  * - Current-object wrappers also show WinPC BFPlayer-like vtable behavior:
+ *   +0x18 behaves in the public player-name accessor domain on objects returned by manager +0x14/+0x18.
+ *   +0x44 behaves in the public playerId accessor domain on that same BFPlayer-like object family.
+ *   +0x50 is a separate active-round or spawned-partition gate on the manager/list object family; do not collapse it into the direct `isAlive` field at +0xa9.
+ *   +0x58 behaves as an isAI accessor on that same object family; player-facing serializers and debriefing UI use it to distinguish human vs bot rows.
  *   +0x38 behaves like getVehicle, and +0x3c behaves like setVehicle/setVehicleWithInputId.
+ * - The visible WinPC script registration subset is narrower than Linux/Mac: current corpus exposes setName, setVehicle, and getVehicle stubs, but no matching getId/getCamera/getName registration stubs.
  * - WinPC +0x0b0 also has same-player writes in dead-player deploy-selection paths and now best fits a selected kit/class cache; nearby deploy UI uses a controlled soldier/occupant-side DAT_008dcd10 entity field at +0x268 (index 0x9a) for the active class, which explains why a player-side cache may only matter while dead.
  * - The nearby registration stubs around 0043ed30/0043f0d0 are not used here as names by adjacency alone.
  * - Earlier WinPC BFPlayer fields should not be treated as fixed until a second semantic identity-block anchor is recovered.
