@@ -24,12 +24,12 @@ The major difference between Linux and Mac is ABI/STL lowering. The semantic fie
 
 | Field | Linux | Mac | WinPC |
 | --- | --- | --- | --- |
-| `name` | `0x44` | `0x44` | unknown |
+| `name` | `0x44` | `0x44` | `0x44` confirmed |
 | `vehicle` | `0x4c` | `0x54` | unknown |
 | `camera` | `0x50` | `0x58` | unknown |
 | `inputId` | `0x54` | `0x5c` | unknown |
 | `playerId` | `0x58` | `0x60` | unknown |
-| `isAIPlayer` | `0x78` | `0x88` | unknown |
+| `isAIPlayer` | `0x78` | `0x88` | `0xa8` confirmed |
 | `isAlive` | `0x79` | `0x89` | `0xa9` confirmed |
 | `team` | `0x7c` | `0x8c` | `0xac` confirmed |
 | `kit` | probable `0x80` | `0x90` | unknown |
@@ -71,6 +71,29 @@ The major difference between Linux and Mac is ABI/STL lowering. The semantic fie
 
 The Windows PC export does not preserve semantic `BFPlayer::` symbols in the current decompile, so the WinPC map is built from behavior and script-surface crosswalks.
 
+### Confirmed WinPC constructor/destructor layout anchor
+
+`decompiled_functions_bf1942exeWinPC/00409630_FUN_00409630.c` and `decompiled_functions_bf1942exeWinPC/00409220_FUN_00409220.c` now provide a direct constructor/destructor-backed WinPC BFPlayer object boundary.
+
+What is safe to conclude:
+
+- the object itself, not just wrapper surfaces, owns the confirmed gameplay block at `+0xa8`, `+0xa9`, `+0xac`, and `+0xc4`
+- the object also owns a contiguous raw flag run at `+0xa4..+0xa8`: tiny helpers expose `+0xa4`, `+0xa5`, `+0xa6`, `+0xa7`, and a bulk setter writes `+0xa4..+0xa8` together
+- the first WinPC string-sized field sits at `+0x44`, matching Linux/Mac BFPlayer `name` placement exactly
+- the WinPC object also owns an unresolved second string-sized field at `+0x78`
+- the early WinPC identity region is no longer wholly opaque: nearby helpers expose raw fields at `+0x64` (`00409490_FUN_00409490.c`), `+0x68` (`00409480_FUN_00409480.c`), `+0x6c` (`004095b0_FUN_004095b0.c`), and `+0x74` (`00409460_FUN_00409460.c`)
+- ctor initialization now constrains that early block further: `+0x64`, `+0x68`, and `+0x74` start at `0`, while `+0x6c` and `+0x70` both start at `-1`
+- `004095b0_FUN_004095b0.c` is now a stronger WinPC BFPlayer vehicle/inputId bridge candidate: it compares vtable `+0x38` and `+0x40` exactly like a `getVehicle()` / `getInputId()` pair, ignores the second argument when vehicle is null, and stores that second value into `+0x6c` after successful vehicle validation; adjacent current-object registrations `004c1fa0_FUN_004c1fa0.c` (`vehicle`) and `004c2150_FUN_004c2150.c` (`setVehicleWithInputId`) reinforce the `+0x38/+0x3c` vehicle-control mapping, and the semantic Linux/Mac `BFPlayer::setVehicle(IObject*, int)` implementations follow the same compare-vehicle-plus-inputId pattern before writing the cached input-id field
+- the constructor/destructor also manage multiple container/list heads in the tail region and an ActionBuffer-like allocation rooted near `+0x180`, which is consistent with the Linux/Mac BFPlayer tail pattern
+
+What is not safe to conclude yet:
+
+- that `+0x64/+0x68/+0x6c/+0x74` can already be named as `vehicle`, `camera`, `inputId`, or `playerId`
+- that the individual bytes at `+0xa4..+0xa7` can already be named beyond “adjacent BFPlayer flag block”
+- that the secondary WinPC string at `+0x78` maps cleanly to a Linux/Mac field from constructor shape alone
+- that WinPC `isRemote` already has a concrete field offset just because remote-player creation uniquely calls a BFPlayer-like vtable `+0x54` after factory creation
+- that WinPC vtable `+0x40` already has a directly exposed current-object wrapper in the recovered `004c1x..004c23xx` subset; this pass did not recover one
+
 ### Confirmed WinPC team/spawnGroup pair
 
 `decompiled_functions_bf1942exeWinPC/00407600_FUN_00407600.c` is a strong semantic match for `BFPlayer::setTeam`:
@@ -88,6 +111,7 @@ There is a second, narrower fact pattern on WinPC that is safe to keep separate 
 
 The current-player wrapper family based on `DAT_0097d76c + 0x50` directly exposes these object offsets:
 
+- `004094d0_FUN_004094d0.c` / `004094e0_FUN_004094e0.c` -> `player + 0xa8` as a byte field
 - `0043ead0_FUN_0043ead0.c` -> `player + 0xa9` as a byte field
 - `0043eca0_FUN_0043eca0.c` -> `player + 0xac` as a dword field
 - `0043f050_FUN_0043f050.c` -> `player + 0xb0` as a dword field
@@ -95,16 +119,38 @@ The current-player wrapper family based on `DAT_0097d76c + 0x50` directly expose
 
 What is safe to conclude:
 
+- `+0xa8` is best identified as `isAIPlayer`
 - these four offsets are real fields on the same current-player object
 - `+0xa9` is best identified as `isAlive`
 - `+0xac` is still best identified as `team` from `00407600_FUN_00407600.c`
 - `+0xc4` is still best identified as `spawnGroup` from the same behavior chain
-- WinPC also has tiny direct helpers for the same `isAlive` byte: `00736150_FUN_00736150.c` writes `player + 0xa9`, and `00736160_FUN_00736160.c` returns `player + 0xa9`
+- WinPC also has a contiguous preceding flag run at `+0xa4..+0xa7`: `00736140_FUN_00736140.c` reads `+0xa4`, `00736170/80`, `00736190/a0`, and `007361b0/c0` write/read `+0xa5`, `+0xa6`, and `+0xa7`, and `007361d0_FUN_007361d0.c` bulk-writes `+0xa4..+0xa8`
+- WinPC has tiny direct byte helpers for both adjacent boolean fields: `004094d0_FUN_004094d0.c` / `004094e0_FUN_004094e0.c` write/read `player + 0xa8`, and `00736150_FUN_00736150.c` / `00736160_FUN_00736160.c` write/read `player + 0xa9`
+- `0040a150_FUN_0040a150.c` serializes BFPlayer-like vtable `+0x58` as `<bf:statparam name="is_ai">...`, and `00406a30_FUN_00406a30.c` copies raw `player + 0xa4` dword and `player + 0xa8` byte into an exported row record, which closes the gap between the accessor evidence and the concrete field offsets for the whole adjacent flag run
 
 What is not safe to conclude yet:
 
 - that the nearby named registration stubs identify `+0xac` or `+0xb0` by address adjacency alone
+- that the unresolved export bytes at `+0x17c`, `+0x17d`, and `+0x180` in `00406a30_FUN_00406a30.c` already identify WinPC `isRemote`
 - specifically, `0043ed30_FUN_0043ed30.c` names `spawnGroup` and `0043f0d0_FUN_0043f0d0.c` names `vehicleHp`, but that proximity by itself is weaker than the already-confirmed `setTeam` semantics at `00407600`
+
+### Current WinPC remote-player lead
+
+`004933d0_FUN_004933d0.c` still does not expose a raw WinPC `isRemote` byte, but it now has one stronger behavioral clue:
+
+- the local-player creation path calls BFPlayer-like vtable `+0x4c` only
+- the remote-player factory path through `DAT_0097d76c + 0x48` calls the same vtable `+0x4c` and then an extra vtable `+0x54`
+- no other direct BFPlayer-like `*player + 0x54` call site has been recovered yet in the current corpus
+- semantic Linux and Mac both implement `BFPlayer::setIsRemote(bool)` as a trivial single-byte store on a late tail field, which fits the WinPC remote-only `+0x54` follow-up much better than the unresolved early identity block
+
+Best current interpretation:
+
+- vtable `+0x54` is a strong candidate for an implicit WinPC “make remote” / `setIsRemote`-like method used only on factory-created remote players
+
+What is still missing:
+
+- a raw field write or getter that ties that remote-only method to a concrete BFPlayer offset
+- a consumer-side bridge that ties the exported WinPC tail bytes to the semantic Linux/Mac `isRemote` field rather than another late player-state flag
 
 ### Confirmed WinPC current-player service convergence
 
@@ -453,15 +499,15 @@ What is still useful inside that broader mixed family:
 
 ### Current WinPC inference boundary
 
-- `team +0xac` and `spawnGroup +0xc4` are the only WinPC BFPlayer field offsets I would currently call confirmed.
-- `isAlive +0xa9`, `team +0xac`, and `spawnGroup +0xc4` are the WinPC BFPlayer fields I would currently call confirmed.
+- `name +0x44`, `isAIPlayer +0xa8`, `isAlive +0xa9`, `team +0xac`, and `spawnGroup +0xc4` are the WinPC BFPlayer fields I would currently call confirmed.
 - `+0xb0` is confirmed as a real field on the same current-player object, and is now best described as an unnamed dead-player selected kit/class cache used by deploy handling.
-- on the BFPlayer-like object family returned by manager/player-list services, vtable `+0x58` is now strong enough to treat as an exact `isAI` accessor even though the WinPC field offset remains unresolved.
+- the WinPC constructor/destructor pair also confirms an unresolved early field/string region spanning `+0x60..+0x78`, so the identity block is no longer totally unknown even though `vehicle`, `camera`, `inputId`, and `playerId` are still not fixed to exact offsets.
+- on the BFPlayer-like object family returned by manager/player-list services, vtable `+0x58` is now strong enough to treat as an exact `isAI` accessor, and the matching concrete WinPC field is now best placed at `+0xa8`.
 - the adjacent vtable `+0x50` boolean is now best described as an active-round or spawned-partition gate on that same manager/list object family; it is still not safe to collapse it into the direct `isAlive` field at `+0xa9` or to assign it an exact export name.
 - WinPC also has confirmed current-object vehicle-control anchors at `+0x38` and `+0x3c`, but they should be treated as BFPlayer-compatible rather than BFPlayer-exclusive.
 - the nearby current-object string wrappers at vtable `+0x18` and `+0x1c` remain intentionally behaviorally labeled rather than exactly named.
 - the visible WinPC script-registration subset is narrower than Linux/Mac: current corpus exposes `setName`, `setVehicle`, and `getVehicle`, but no matching `getName`, `getId`, or `getCamera` registration stubs.
-- Relative to the Mac layout, those two fields are displaced by `+0x20`.
+- Relative to the Mac layout, the confirmed gameplay anchors remain displaced by `+0x20`.
 - That suggests the earlier identity block may also drift forward, but that remains an inference, not a confirmed mapping.
 
 ## Practical Takeaway

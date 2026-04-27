@@ -171,15 +171,80 @@
       "windows_pc_client": {
         "confidence": "mixed",
         "confirmed_fields": {
+          "name": "0x44",
+          "flag_a4_unknown": "0xa4",
+          "flag_a5_unknown": "0xa5",
+          "flag_a6_unknown": "0xa6",
+          "flag_a7_unknown": "0xa7",
+          "is_ai": "0xa8",
           "is_alive": "0xa9",
           "team": "0xac",
           "field_b0_unknown": "0xb0",
           "spawn_group": "0xc4"
         },
         "evidence": {
+          "constructor": "FUN_00409630",
+          "destructor": "FUN_00409220",
           "set_team_candidate": "FUN_00407600",
           "supporting_wrapper": "FUN_0043eca0",
           "player_lookup_helper": "vtable DAT_0097d76c + 0x18",
+          "constructor_backed_early_fields": {
+            "name_string": "0x44",
+            "raw_field_064_getter": "FUN_00409490",
+            "raw_field_068_setter": "FUN_00409480",
+            "raw_field_06c_mutator": "FUN_004095b0",
+            "raw_field_074_getter": "FUN_00409460",
+            "ctor_defaults": {
+              "0x64": "0",
+              "0x68": "0",
+              "0x6c": "-1",
+              "0x70": "-1",
+              "0x74": "0"
+            },
+            "secondary_string_unknown": "0x78"
+          },
+          "vehicle_inputid_bridge_candidate": {
+            "getter_vfunc": "0x38",
+            "second_getter_vfunc": "0x40",
+            "setter_vfunc": "0x3c",
+            "mutator": "FUN_004095b0",
+            "semantic_cross_build_matches": [
+              "decompiled_functions_bf42linuxServer/setVehicle.c",
+              "decompiled_functions_MacClient/dice_bf_BFPlayer_setVehicle.c"
+            ],
+            "current_object_wrappers": [
+              "FUN_004c20f0",
+              "FUN_004c2320"
+            ],
+            "adjacent_registration_stubs": [
+              "FUN_004c1fa0",
+              "FUN_004c2150"
+            ],
+            "candidate_cached_field": "0x6c",
+            "scope_note": "Strong getVehicle/getInputId-like bridge; still not a confirmed final field naming"
+          },
+          "flag_block_a4_to_a8": {
+            "raw_field_0a4_getter": "FUN_00736140",
+            "raw_field_0a5_setter": "FUN_00736170",
+            "raw_field_0a5_getter": "FUN_00736180",
+            "raw_field_0a6_setter": "FUN_00736190",
+            "raw_field_0a6_getter": "FUN_007361a0",
+            "raw_field_0a7_setter": "FUN_007361b0",
+            "raw_field_0a7_getter": "FUN_007361c0",
+            "bulk_flag_write": "FUN_007361d0",
+            "row_export_anchor": "FUN_00406a30"
+          },
+          "remote_factory_method_lead": {
+            "factory_service": "DAT_0097d76c + 0x48",
+            "common_init_vfunc": "0x4c",
+            "remote_only_followup_vfunc": "0x54",
+            "anchor": "FUN_004933d0",
+            "semantic_cross_build_matches": [
+              "decompiled_functions_bf42linuxServer/setIsRemote_0805D1A0.c",
+              "decompiled_functions_MacClient/dice_bf_BFPlayer_setIsRemote.c"
+            ],
+            "scope_note": "Best current implicit setIsRemote candidate; no raw field offset yet"
+          },
           "current_player_wrappers": [
             "FUN_0043ead0",
             "FUN_0043eca0",
@@ -207,8 +272,15 @@
           ]
         },
         "notes": [
+          "FUN_00409630 and FUN_00409220 now give a constructor/destructor-backed WinPC BFPlayer layout anchor: the object owns a std::string-sized field at +0x44, another unresolved string-sized field at +0x78, the confirmed gameplay block at +0xa8/+0xa9/+0xac/+0xc4, multiple container/list heads through the tail, and an ActionBuffer-like allocation rooted at +0x180.",
+          "WinPC BFPlayer also owns a contiguous raw flag run at +0xa4..+0xa8: tiny helpers expose +0xa4, +0xa5, +0xa6, and +0xa7 individually, FUN_007361d0 bulk-writes +0xa4..+0xa8, and FUN_00406a30 exports the +0xa4 dword plus +0xa8 byte in the same per-player row.",
+          "The first WinPC string-sized field remains best identified as BFPlayer name at +0x44 because it exactly matches Linux/Mac constructor placement and the WinPC BFPlayer-like name accessor domain still resolves through vtable +0x18.",
+          "Tiny nearby helpers expose additional early WinPC BFPlayer raw fields without safe semantic names yet: FUN_00409490 reads +0x64, FUN_00409480 writes +0x68, FUN_004095b0 mutates +0x6c in a getVehicle/getInputId-like vtable +0x38/+0x40 path, and FUN_00409460 reads +0x74. Constructor defaults now pin +0x64/+0x68/+0x74 to zero and +0x6c/+0x70 to -1.",
+          "Cross-build semantic BFPlayer::setVehicle on Linux and Mac follows the same compare-current-vehicle plus compare-current-inputId pattern before writing the cached input-id field, which materially strengthens the WinPC +0x38/+0x40/+0x6c interpretation without promoting it to confirmed naming.",
           "FUN_00407600 clears +0xc4 when +0xac changes, matching Linux/Mac BFPlayer::setTeam semantics.",
+          "Semantic Linux and Mac BFPlayer::setIsRemote are both trivial one-byte tail-field setters, which strengthens the interpretation of the WinPC remote-only +0x54 follow-up as a setIsRemote-like method while leaving the concrete WinPC field offset unresolved.",
           "WinPC script registration stubs remain useful naming bridges for BFPlayer-compatible behavior such as setName, setTeam, setKit, setVehicle, getVehicle, setVehicleDestroyed, and setVehicleWithInputId, but the registration families are mixed enough that those stubs are not treated as BFPlayer-only proof by themselves.",
+          "FUN_004094d0 confirms WinPC BFPlayer isAI at +0xa8; the field matches Linux/Mac isAI by both serializer use and exact adjacency to isAlive/team.",
           "FUN_0043ead0 confirms WinPC BFPlayer isAlive at +0xa9; the field matches Linux/Mac isAlive by both death-spawn behavior and team-minus-3 relative positioning.",
           "FUN_0043f050 confirms an additional current-player field at +0xb0, but it remains unnamed here.",
           "DAT_0097d76c + 0x18 behaves like a player lookup helper for a small player id/slot token because callers immediately access confirmed BFPlayer fields on the returned object, FUN_0046a460 logs those helper arguments as 'id: %d name: %s', FUN_004a8b70/FUN_004a8ba0/FUN_0071e950/FUN_0071e5d0/FUN_006e0380 show that the same token round-trips through a player vtable +0x44 getter and is used as a stable per-player UI/list key, FUN_00716d90/FUN_00450bc0/FUN_006a65b0 show one persistent storage path through +0xa4 and +0x120, and FUN_007257a0 shows that this chain originates from an embedded generic property target at *(owner + 0x10) + 0x1c.",
@@ -217,6 +289,8 @@
           "The broader 004c11xx-004c23xx registration neighborhood is mixed and includes create/active/listPlayerClasses/saveAll alongside player-facing entries, so nearby labels there are not used to name FUN_004c1f60 by proximity alone.",
           "Only FUN_004c1c00, FUN_004c1f60, FUN_004c20f0, and FUN_004c2320 in that family directly dereference the DAT_0097d76c + 0x50 current-object source, so that smaller subset should be reasoned about separately from the broader registration family.",
           "The strongest float-backed +0xb0 evidence currently belongs to a gravity/settings class rather than a proven BFPlayer path, so it is not used to name BFPlayer +0xb0.",
+          "The remote-player creation path in FUN_004933d0 reaches manager service DAT_0097d76c +0x48 and then calls BFPlayer-like vtable slots +0x4c/+0x54; the extra +0x54 call appears remote-only and is now the best implicit setIsRemote-style lead, but it still does not expose a raw WinPC isRemote field offset.",
+          "The adjacent current-object registration subset now reinforces the vehicle bridge specifically: FUN_004c1fa0 registers vehicle and FUN_004c2150 registers setVehicleWithInputId next to the wrappers that expose vtable +0x38 and +0x3c. No matching current-object wrapper for vtable +0x40 has been recovered yet.",
           "Same-player writes in FUN_004679e0 and FUN_00469360 show that BFPlayer +0xb0 is copied during dead-player deploy handling, and the surrounding FUN_00448520/FUN_006ccae0/FUN_006ccb30/FUN_006cd070/FUN_006ad0a0 flow now best fits a selected kit/class cache; live deploy state instead sources controller +0x88 from controlled soldier/occupant-side DAT_008dcd10 entity field [0x9a], while Mac semantic BFPlayer::setKit writes a player field directly, which supports the current split between player-side cache state and live entity-side active class. WinPC stub FUN_00427b40 sits in a broader DAT_008c5970 gameplay registration family with spawnPlayer, killPlayer, spawnTemplateName, setTeamSkin, getNameTagDistance, and setUseActiveCombatArea, so it remains useful naming evidence for a script-facing setKit operation but not a BFPlayer-exclusive registration anchor. No direct restore write back into deploy controller +0x84/+0x88 has been found and that still is not strong enough to assign a final field name.",
           "Nearby 004c25xx-004c34xx functions show track, listProperties, airDensityZeroAtHeight, and object-bounds behavior, so the 004c1f60-004c2320 cluster is treated as a broader current-object service rather than a clean BFPlayer-only surface."
         ]

@@ -309,6 +309,28 @@
       "notes": "Cross-build semantic anchor proven by matching field writes and side effects."
     },
     {
+      "symbol_key": "bfplayer_constructor_winpc",
+      "canonical_name": "dice::bf::BFPlayer::BFPlayer()",
+      "short_label": "BFPlayer constructor",
+      "symbol_kind": "method",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Constructor-backed WinPC BFPlayer layout anchor exposing name +0x44, the early unresolved +0x60..+0x78 region, and the confirmed gameplay block."
+    },
+    {
+      "symbol_key": "bfplayer_destructor_winpc",
+      "canonical_name": "dice::bf::BFPlayer::~BFPlayer()",
+      "short_label": "BFPlayer destructor",
+      "symbol_kind": "method",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Destructor-backed WinPC BFPlayer layout anchor freeing the same strings, containers, and tail allocations initialized by the constructor."
+    },
+    {
       "symbol_key": "bfplayer_current_is_alive_wrapper",
       "canonical_name": "BFPlayer_Current_IsAlive_Wrapper",
       "short_label": "Current BFPlayer isAlive Wrapper",
@@ -318,6 +340,28 @@
       "confidence": "high",
       "status": "confirmed",
       "notes": "Current-player wrapper exposing BFPlayer isAlive field at +0xa9."
+    },
+    {
+      "symbol_key": "bfplayer_is_ai_field_setter",
+      "canonical_name": "BFPlayer_IsAI_FieldSetter",
+      "short_label": "BFPlayer isAI Field Setter",
+      "symbol_kind": "field_accessor",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Direct WinPC field setter writing BFPlayer isAIPlayer at +0xa8."
+    },
+    {
+      "symbol_key": "bfplayer_is_ai_field_getter",
+      "canonical_name": "BFPlayer_IsAI_FieldGetter",
+      "short_label": "BFPlayer isAI Field Getter",
+      "symbol_kind": "field_accessor",
+      "namespace_name": "dice::bf",
+      "class_name": "BFPlayer",
+      "confidence": "high",
+      "status": "confirmed",
+      "notes": "Direct WinPC field getter reading BFPlayer isAIPlayer at +0xa8."
     },
     {
       "symbol_key": "bfplayer_is_alive_field_setter",
@@ -450,7 +494,11 @@
     {"function_key": "linux_0805c720", "build": "linux_server", "binary_name": "bf1942_lnxded.dynamic", "address": "0x0805c720", "decompiled_name": "setTeam", "display_name": "dice::bf::BFPlayer::setTeam(int)", "file_path": "decompiled_functions_bf42linuxServer/setTeam.c", "source_origin": "decompiled_functions_bf42linuxServer/setTeam.c", "notes": "Semantic Linux export for BFPlayer::setTeam."},
     {"function_key": "mac_0054aa38", "build": "mac_client", "binary_name": "Battlefield 1942", "address": "0x0054aa38", "decompiled_name": "dice::bf::BFPlayer::setTeam", "display_name": "dice::bf::BFPlayer::setTeam(int)", "file_path": "decompiled_functions_MacClient/dice_bf_BFPlayer_setTeam.c", "source_origin": "decompiled_functions_MacClient/dice_bf_BFPlayer_setTeam.c", "notes": "Semantic Mac export for BFPlayer::setTeam."},
     {"function_key": "winpc_00407600", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00407600", "decompiled_name": "FUN_00407600", "display_name": "dice::bf::BFPlayer::setTeam(int)", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_00407600.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Numeric WinPC cross-build BFPlayer::setTeam anchor."},
+    {"function_key": "winpc_00409630", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00409630", "decompiled_name": "FUN_00409630", "display_name": "dice::bf::BFPlayer::BFPlayer()", "file_path": "decompiled_functions_bf1942exeWinPC/00409630_FUN_00409630.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "WinPC BFPlayer constructor anchor."},
+    {"function_key": "winpc_00409220", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00409220", "decompiled_name": "FUN_00409220", "display_name": "dice::bf::BFPlayer::~BFPlayer()", "file_path": "decompiled_functions_bf1942exeWinPC/00409220_FUN_00409220.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "WinPC BFPlayer destructor anchor."},
     {"function_key": "winpc_0043ead0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0043ead0", "decompiled_name": "FUN_0043ead0", "display_name": "BFPlayer_Current_IsAlive_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0043ead0.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Current-player wrapper for +0xa9."},
+    {"function_key": "winpc_004094d0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004094d0", "decompiled_name": "FUN_004094d0", "display_name": "BFPlayer_IsAI_FieldSetter", "file_path": "decompiled_functions_bf1942exeWinPC/004094d0_FUN_004094d0.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Direct field setter writing +0xa8."},
+    {"function_key": "winpc_004094e0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x004094e0", "decompiled_name": "FUN_004094e0", "display_name": "BFPlayer_IsAI_FieldGetter", "file_path": "decompiled_functions_bf1942exeWinPC/004094e0_FUN_004094e0.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Direct field getter reading +0xa8."},
     {"function_key": "winpc_00736150", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00736150", "decompiled_name": "FUN_00736150", "display_name": "BFPlayer_IsAlive_FieldSetter", "file_path": "decompiled_functions_bf1942exeWinPC/00736150_FUN_00736150.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Direct field setter writing +0xa9."},
     {"function_key": "winpc_00736160", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x00736160", "decompiled_name": "FUN_00736160", "display_name": "BFPlayer_IsAlive_FieldGetter", "file_path": "decompiled_functions_bf1942exeWinPC/00736160_FUN_00736160.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Direct field getter reading +0xa9."},
     {"function_key": "winpc_0043eca0", "build": "winpc", "binary_name": "BF1942.exe", "address": "0x0043eca0", "decompiled_name": "FUN_0043eca0", "display_name": "BFPlayer_Current_Team_Wrapper", "file_path": "decompiled_functions_bf1942exeWinPC/FUN_0043eca0.c", "source_origin": "@bf1942_engine_knowledge_base.md", "notes": "Current-player wrapper for +0xac."},
@@ -492,7 +540,11 @@
     {"function_key": "linux_0805c720", "symbol_key": "bfplayer_set_team", "link_status": "accepted", "confidence_score": 1.0, "rationale": "Semantic Linux export directly names BFPlayer::setTeam."},
     {"function_key": "mac_0054aa38", "symbol_key": "bfplayer_set_team", "link_status": "accepted", "confidence_score": 1.0, "rationale": "Semantic Mac export directly names BFPlayer::setTeam."},
     {"function_key": "winpc_00407600", "symbol_key": "bfplayer_set_team", "link_status": "accepted", "confidence_score": 0.98, "rationale": "WinPC numeric function matches Linux and Mac BFPlayer::setTeam field writes and side effects."},
+    {"function_key": "winpc_00409630", "symbol_key": "bfplayer_constructor_winpc", "link_status": "accepted", "confidence_score": 0.96, "rationale": "Constructor initializes the same strings, gameplay fields, containers, and ActionBuffer-like tail state expected of BFPlayer."},
+    {"function_key": "winpc_00409220", "symbol_key": "bfplayer_destructor_winpc", "link_status": "accepted", "confidence_score": 0.96, "rationale": "Destructor tears down the same string/container layout initialized by the WinPC BFPlayer constructor."},
     {"function_key": "winpc_0043ead0", "symbol_key": "bfplayer_current_is_alive_wrapper", "link_status": "accepted", "confidence_score": 0.97, "rationale": "Current-player wrapper over confirmed BFPlayer isAlive field at +0xa9."},
+    {"function_key": "winpc_004094d0", "symbol_key": "bfplayer_is_ai_field_setter", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Tiny direct helper writes BFPlayer byte field +0xa8 with no extra behavior."},
+    {"function_key": "winpc_004094e0", "symbol_key": "bfplayer_is_ai_field_getter", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Tiny direct helper returns BFPlayer byte field +0xa8 with no extra behavior."},
     {"function_key": "winpc_00736150", "symbol_key": "bfplayer_is_alive_field_setter", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Tiny direct helper writes BFPlayer byte field +0xa9 with no extra behavior."},
     {"function_key": "winpc_00736160", "symbol_key": "bfplayer_is_alive_field_getter", "link_status": "accepted", "confidence_score": 0.99, "rationale": "Tiny direct helper returns BFPlayer byte field +0xa9 with no extra behavior."},
     {"function_key": "winpc_0043eca0", "symbol_key": "bfplayer_current_team_wrapper", "link_status": "accepted", "confidence_score": 0.97, "rationale": "Current-player wrapper over confirmed BFPlayer team field at +0xac."},
@@ -535,7 +587,11 @@
     {"function_key": "mac_0054aa38", "symbol_key": "bfplayer_set_team", "evidence_type": "semantic_export", "weight": 1.0, "source_ref": "decompiled_functions_MacClient/dice_bf_BFPlayer_setTeam.c", "payload": {"summary": "Mac export directly names dice::bf::BFPlayer::setTeam(int).", "team_offset": "0x8c", "spawn_group_offset": "0xa0"}},
     {"function_key": "winpc_00407600", "symbol_key": "bfplayer_set_team", "evidence_type": "cross_build_behavior", "weight": 1.0, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "WinPC writes team +0xac, clears spawnGroup +0xc4 on team change, and matches Mac current-player side effect."}},
     {"function_key": "winpc_00407600", "symbol_key": "bfplayer_set_team", "evidence_type": "field_offsets", "weight": 0.97, "source_ref": "@MEMORY_MAP.json", "payload": {"linux_team": "0x7c", "mac_team": "0x8c", "winpc_team": "0xac", "linux_spawn_group": "0x90", "mac_spawn_group": "0xa0", "winpc_spawn_group": "0xc4"}},
+    {"function_key": "winpc_00409630", "symbol_key": "bfplayer_constructor_winpc", "evidence_type": "constructor_layout", "weight": 0.96, "source_ref": "decompiled_functions_bf1942exeWinPC/00409630_FUN_00409630.c", "payload": {"summary": "Constructor builds a string at +0x44, a second string at +0x78, the confirmed gameplay fields at +0xa8/+0xa9/+0xac/+0xc4, and an ActionBuffer-like allocation near +0x180."}},
+    {"function_key": "winpc_00409220", "symbol_key": "bfplayer_destructor_winpc", "evidence_type": "destructor_layout", "weight": 0.96, "source_ref": "decompiled_functions_bf1942exeWinPC/00409220_FUN_00409220.c", "payload": {"summary": "Destructor frees the same strings, containers, and tail allocations initialized by the WinPC BFPlayer constructor."}},
     {"function_key": "winpc_0043ead0", "symbol_key": "bfplayer_current_is_alive_wrapper", "evidence_type": "field_wrapper", "weight": 0.97, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Wrapper returns current player isAlive field at +0xa9."}},
+    {"function_key": "winpc_004094d0", "symbol_key": "bfplayer_is_ai_field_setter", "evidence_type": "field_write", "weight": 0.99, "source_ref": "decompiled_functions_bf1942exeWinPC/004094d0_FUN_004094d0.c", "payload": {"field_offset": "0xa8", "summary": "Direct helper stores its byte argument into BFPlayer +0xa8."}},
+    {"function_key": "winpc_004094e0", "symbol_key": "bfplayer_is_ai_field_getter", "evidence_type": "field_read", "weight": 0.99, "source_ref": "decompiled_functions_bf1942exeWinPC/004094e0_FUN_004094e0.c", "payload": {"field_offset": "0xa8", "summary": "Direct helper returns BFPlayer +0xa8 as a byte value."}},
     {"function_key": "winpc_00736150", "symbol_key": "bfplayer_is_alive_field_setter", "evidence_type": "field_write", "weight": 0.99, "source_ref": "decompiled_functions_bf1942exeWinPC/00736150_FUN_00736150.c", "payload": {"field_offset": "0xa9", "summary": "Direct helper stores its byte argument into BFPlayer +0xa9."}},
     {"function_key": "winpc_00736160", "symbol_key": "bfplayer_is_alive_field_getter", "evidence_type": "field_read", "weight": 0.99, "source_ref": "decompiled_functions_bf1942exeWinPC/00736160_FUN_00736160.c", "payload": {"field_offset": "0xa9", "summary": "Direct helper returns BFPlayer +0xa9 as a byte value."}},
     {"function_key": "winpc_0043eca0", "symbol_key": "bfplayer_current_team_wrapper", "evidence_type": "field_wrapper", "weight": 0.97, "source_ref": "@bf1942_engine_knowledge_base.md", "payload": {"summary": "Wrapper returns current player team field at +0xac."}},
@@ -673,6 +729,34 @@
       }
     },
     {
+      "knowledge_key": "winpc_bfplayer_ctor_layout_anchor",
+      "category": "cross_build_inference",
+      "label": "WinPC BFPlayer constructor-backed layout anchor",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "constructor": "FUN_00409630",
+        "destructor": "FUN_00409220",
+        "confirmed_offsets": {
+          "name": "0x44",
+          "is_ai": "0xa8",
+          "is_alive": "0xa9",
+          "team": "0xac",
+          "spawn_group": "0xc4"
+        },
+        "unresolved_early_region": [
+          "0x60",
+          "0x64",
+          "0x68",
+          "0x6c",
+          "0x70",
+          "0x74",
+          "0x78"
+        ],
+        "summary": "WinPC BFPlayer now has a constructor/destructor-backed object boundary. The constructor builds a string at +0x44, another unresolved string at +0x78, the confirmed gameplay block at +0xa8/+0xa9/+0xac/+0xc4, several container/list heads, and an ActionBuffer-like allocation near +0x180; the destructor tears down that same layout."
+      }
+    },
+    {
       "knowledge_key": "winpc_isai_accessor_domain",
       "category": "cross_build_inference",
       "label": "WinPC isAI accessor domain",
@@ -680,12 +764,35 @@
       "source_ref": "@bf1942_engine_knowledge_base.md",
       "payload": {
         "object_vtable_slot": "+0x58",
+        "field_offset": "0xa8",
         "supporting_functions": [
+          "FUN_004094d0",
+          "FUN_004094e0",
+          "FUN_00406a30",
           "FUN_0040a150",
           "FUN_00448470",
           "FUN_006e0380"
         ],
-        "summary": "On the BFPlayer-like object family returned by manager/player-list services, vtable +0x58 behaves as an isAI accessor. The same boolean is serialized as is_ai and used to choose bot-vs-human debriefing rows, matching the Linux/Mac isAI role even though the WinPC backing field offset remains unresolved."
+        "summary": "On the BFPlayer-like object family returned by manager/player-list services, vtable +0x58 behaves as an isAI accessor, and direct WinPC helpers now pin the matching concrete BFPlayer field at +0xa8. The same boolean is serialized as is_ai, copied into exported per-player rows, and used to choose bot-vs-human debriefing rows, matching the Linux/Mac isAI role."
+      }
+    },
+    {
+      "knowledge_key": "winpc_bfplayer_is_ai_evidence",
+      "category": "cross_build_inference",
+      "label": "WinPC BFPlayer isAI evidence cluster",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "field": "0xa8",
+        "supporting_functions": [
+          "FUN_004094d0",
+          "FUN_004094e0",
+          "FUN_00406a30",
+          "FUN_0040a150",
+          "FUN_00448470",
+          "FUN_006e0380"
+        ],
+        "summary": "Field matches Linux and Mac isAI placement and behavior: WinPC exposes tiny direct getter/setter helpers for byte field +0xa8, copies the same byte into exported player rows, and separately serializes the matching BFPlayer-like vtable +0x58 result as is_ai."
       }
     },
     {
@@ -744,6 +851,77 @@
           "FUN_006a63e0"
         ],
         "summary": "Field matches Linux and Mac isAlive placement and runtime transitions; WinPC also exposes tiny direct getter/setter helpers for byte field +0xa9."
+      }
+    },
+    {
+      "knowledge_key": "winpc_bfplayer_flag_block_a4_to_a8",
+      "category": "cross_build_inference",
+      "label": "WinPC BFPlayer flag block +0xa4 to +0xa8",
+      "confidence": "high",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "field_range": [
+          "0xa4",
+          "0xa5",
+          "0xa6",
+          "0xa7",
+          "0xa8"
+        ],
+        "supporting_functions": [
+          "FUN_00736140",
+          "FUN_00736170",
+          "FUN_00736180",
+          "FUN_00736190",
+          "FUN_007361a0",
+          "FUN_007361b0",
+          "FUN_007361c0",
+          "FUN_007361d0",
+          "FUN_00406a30"
+        ],
+        "summary": "WinPC BFPlayer owns a contiguous raw flag run at +0xa4..+0xa8. Tiny helpers expose +0xa4..+0xa7 individually, FUN_007361d0 bulk-writes +0xa4..+0xa8, and FUN_00406a30 exports the +0xa4 dword alongside the already-confirmed +0xa8 isAI byte."
+      }
+    },
+    {
+      "knowledge_key": "winpc_bfplayer_vehicle_inputid_bridge_candidate",
+      "category": "cross_build_inference",
+      "label": "WinPC BFPlayer vehicle/inputId bridge candidate",
+      "confidence": "medium",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "supporting_functions": [
+          "FUN_004095b0",
+          "FUN_004c20f0",
+          "FUN_004c2320",
+          "dice::bf::BFPlayer::setVehicle",
+          "dice::bf::BFPlayer::getVehicle",
+          "dice::bf::BFPlayer::getInputId"
+        ],
+        "candidate_vfuncs": {
+          "get_vehicle": "0x38",
+          "get_inputid": "0x40",
+          "set_vehicle_with_inputid": "0x3c"
+        },
+        "candidate_field": "0x6c",
+        "summary": "FUN_004095b0 compares WinPC BFPlayer-like vtable +0x38 and +0x40 exactly like a getVehicle/getInputId pair, then stores the second argument at +0x6c after successful vehicle validation. Together with FUN_004c20f0 and FUN_004c2320, plus adjacent registration stubs FUN_004c1fa0 (vehicle) and FUN_004c2150 (setVehicleWithInputId), and the matching semantic Linux/Mac BFPlayer::setVehicle(IObject*, int) compare-and-store pattern, this makes +0x6c the best current inputId-like cache candidate without promoting it to confirmed inputId."
+      }
+    },
+    {
+      "knowledge_key": "winpc_remote_factory_isremote_method_lead",
+      "category": "cross_build_inference",
+      "label": "WinPC remote-factory isRemote method lead",
+      "confidence": "medium",
+      "source_ref": "@bf1942_engine_knowledge_base.md",
+      "payload": {
+        "supporting_functions": [
+          "FUN_004933d0",
+          "dice::bf::BFPlayer::setIsRemote"
+        ],
+        "factory_service": "DAT_0097d76c + 0x48",
+        "candidate_vfuncs": {
+          "common_init": "0x4c",
+          "remote_only_followup": "0x54"
+        },
+        "summary": "In FUN_004933d0, local-player creation calls BFPlayer-like vtable +0x4c only, while remote-player factory creation calls +0x4c and then a unique extra +0x54. Semantic Linux and Mac BFPlayer::setIsRemote are both trivial one-byte tail-field setters, which makes the remote-only WinPC +0x54 follow-up the best current implicit setIsRemote-style lead, but no raw WinPC field offset is exposed yet."
       }
     },
     {
