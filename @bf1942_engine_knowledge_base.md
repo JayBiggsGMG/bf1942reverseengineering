@@ -198,13 +198,16 @@ Direct call edges confirmed through decompiled function analysis (no inference):
 - Supporting evidence:
   - in `FUN_004933d0`, the local-player creation branch calls BFPlayer-like vtable `+0x4c` only
   - the remote-player creation branch through manager service `DAT_0097d76c + 0x48` calls the same vtable `+0x4c` and then a unique extra vtable `+0x54`
+  - the same manager `+0x48` factory currently only surfaces in `FUN_004933d0` and the string-based lookup/fallback path in `FUN_0048de70`, which tightens the behavioral boundary but still does not expose the concrete `+0x54` implementation
+  - `FUN_004123a0` is a tiny standalone wrapper whose entire body is just `(**(code **)(*param_1 + 0x54))();`, so the recovered WinPC shape for `+0x54` is explicitly parameterless rather than an arbitrary multi-argument setter
   - that extra `+0x54` call has not been recovered on other direct BFPlayer-like call sites in the current WinPC corpus
   - semantic Linux `dice::bf::BFPlayer::setIsRemote(bool)` and Mac `dice::bf::BFPlayer::setIsRemote(__bool8)` are both trivial one-byte stores on late tail fields, so a remote-only post-creation WinPC method is a good shape match for `setIsRemote` even without a raw field offset
   - this matches the cross-build expectation that remote-player setup should differ from local-player setup even when the raw WinPC `isRemote` field offset remains unknown
 - Best current interpretation:
-  - vtable `+0x54` is a strong candidate for an implicit remote-marking or `setIsRemote`-like BFPlayer method used immediately after remote-player factory creation
+  - vtable `+0x54` is a strong candidate for an implicit remote-marking or `setIsRemote(true)`-like BFPlayer method used immediately after remote-player factory creation
 - Still not safe:
   - identifying the concrete WinPC `isRemote` field offset from this method alone
+  - claiming the concrete WinPC implementation behind the remote-only `+0x54` follow-up has been recovered
   - assuming the remote state lives in the exported tail bytes `+0x17c`, `+0x17d`, or `+0x180` without a direct consumer-side bridge
 
 ## [INFERRED] WinPC BFPlayer Export Row Tail Bytes Remain Unresolved
@@ -212,11 +215,13 @@ Direct call edges confirmed through decompiled function analysis (no inference):
 - Supporting evidence:
   - `FUN_00406a30` copies `player + 0x180`, `player + 0x17c`, and `player + 0x17d` into row bytes `+0x45`, `+0x46`, and `+0x47`
   - the same row also carries other confirmed BFPlayer state, including `+0xa4`, `+0xa8`, and an object-derived pair written through the `player->vtable + 0x34` object path, so the export is definitely BFPlayer-backed rather than a nearby unrelated struct
+  - the nearest concrete consumer traced in this pass is a separate runtime object: `DAT_00a5f1a8[0xe]` is allocated by `FUN_006a9880`, constructed by `FUN_006aa1a0`, and uses `+0x54/+0x58/+0x5c` as local menu/runtime toggle state in `FUN_006a9b60`, `FUN_006a9ec0`, and `FUN_006ad0a0`
   - no consumer recovered in this pass maps row bytes `+0x45..+0x47` back to a named gameplay state or a semantic Linux/Mac `isRemote` field
 - Best current interpretation:
   - these row bytes remain useful late-state leads, but they are still observational only
 - Still not safe:
   - naming any of `+0x17c`, `+0x17d`, or `+0x180` as WinPC `isRemote`
+  - treating the nearest `DAT_00a5f1a8[0xe] + 0x54/+0x58/+0x5c` runtime state as evidence about BFPlayer tail-byte semantics
   - assuming the exported row bytes correspond one-to-one with semantic Linux/Mac tail flags without a consumer-side bridge
 
 ## [CONFIRMED] WinPC Current-Player Wrapper Cluster

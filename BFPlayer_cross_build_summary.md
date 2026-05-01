@@ -132,6 +132,7 @@ What is not safe to conclude yet:
 
 - that the nearby named registration stubs identify `+0xac` or `+0xb0` by address adjacency alone
 - that the unresolved export bytes at `+0x17c`, `+0x17d`, and `+0x180` in `00406a30_FUN_00406a30.c` already identify WinPC `isRemote`
+- that the nearest `+0x54/+0x58/+0x5c` follow-up after tracing `00406a30_FUN_00406a30.c` belongs to BFPlayer; the concrete consumer reached in this pass is `DAT_00a5f1a8[0xe]`, a separate `0x70` runtime object built by `006a9880_FUN_006a9880.c` and `006aa1a0_FUN_006aa1a0.c`, with local toggle state manipulated by `006a9b60_FUN_006a9b60.c`, `006a9ec0_FUN_006a9ec0.c`, and `006ad0a0_FUN_006ad0a0.c`
 - specifically, `0043ed30_FUN_0043ed30.c` names `spawnGroup` and `0043f0d0_FUN_0043f0d0.c` names `vehicleHp`, but that proximity by itself is weaker than the already-confirmed `setTeam` semantics at `00407600`
 
 ### Current WinPC remote-player lead
@@ -140,16 +141,19 @@ What is not safe to conclude yet:
 
 - the local-player creation path calls BFPlayer-like vtable `+0x4c` only
 - the remote-player factory path through `DAT_0097d76c + 0x48` calls the same vtable `+0x4c` and then an extra vtable `+0x54`
+- the same manager `+0x48` factory currently only surfaces in this remote-player creation path and the string-based lookup or fallback path in `0048de70_FUN_0048de70.c`; those sites tighten the boundary around the lead but still do not expose the concrete `+0x54` implementation
+- `004123a0_FUN_004123a0.c` is a tiny standalone wrapper that does nothing except call object vtable `+0x54` with no arguments, which fits a parameterless remote-marking transition much better than an arbitrary data-bearing setter
 - no other direct BFPlayer-like `*player + 0x54` call site has been recovered yet in the current corpus
 - semantic Linux and Mac both implement `BFPlayer::setIsRemote(bool)` as a trivial single-byte store on a late tail field, which fits the WinPC remote-only `+0x54` follow-up much better than the unresolved early identity block
 
 Best current interpretation:
 
-- vtable `+0x54` is a strong candidate for an implicit WinPC “make remote” / `setIsRemote`-like method used only on factory-created remote players
+- vtable `+0x54` is a strong candidate for an implicit WinPC “make remote” / `setIsRemote(true)`-like method used only on factory-created remote players
 
 What is still missing:
 
 - a raw field write or getter that ties that remote-only method to a concrete BFPlayer offset
+- the concrete WinPC implementation behind the remote-only `+0x54` follow-up
 - a consumer-side bridge that ties the exported WinPC tail bytes to the semantic Linux/Mac `isRemote` field rather than another late player-state flag
 
 ### Confirmed WinPC current-player service convergence

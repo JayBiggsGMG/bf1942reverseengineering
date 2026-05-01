@@ -902,7 +902,7 @@
           "set_vehicle_with_inputid": "0x3c"
         },
         "candidate_field": "0x6c",
-        "summary": "FUN_004095b0 compares WinPC BFPlayer-like vtable +0x38 and +0x40 exactly like a getVehicle/getInputId pair, then stores the second argument at +0x6c after successful vehicle validation. Together with FUN_004c20f0 and FUN_004c2320, plus adjacent registration stubs FUN_004c1fa0 (vehicle) and FUN_004c2150 (setVehicleWithInputId), and the matching semantic Linux/Mac BFPlayer::setVehicle(IObject*, int) compare-and-store pattern, this makes +0x6c the best current inputId-like cache candidate without promoting it to confirmed inputId."
+        "summary": "FUN_004095b0 compares WinPC BFPlayer-like vtable +0x38 and +0x40 exactly like a getVehicle/getInputId pair, then stores the second argument at +0x6c after successful vehicle validation. Together with FUN_004c20f0 and FUN_004c2320, plus adjacent registration stubs FUN_004c1fa0 (vehicle) and FUN_004c2150 (setVehicleWithInputId), and the matching semantic Linux/Mac BFPlayer::setVehicle(IObject*, int) compare-and-store pattern, this makes +0x6c the best current inputId-like cache candidate without promoting it to confirmed inputId; no direct current-object wrapper exposing vtable +0x40 has been recovered yet."
       }
     },
     {
@@ -914,6 +914,7 @@
       "payload": {
         "supporting_functions": [
           "FUN_004933d0",
+          "FUN_004123a0",
           "dice::bf::BFPlayer::setIsRemote"
         ],
         "factory_service": "DAT_0097d76c + 0x48",
@@ -921,7 +922,7 @@
           "common_init": "0x4c",
           "remote_only_followup": "0x54"
         },
-        "summary": "In FUN_004933d0, local-player creation calls BFPlayer-like vtable +0x4c only, while remote-player factory creation calls +0x4c and then a unique extra +0x54. Semantic Linux and Mac BFPlayer::setIsRemote are both trivial one-byte tail-field setters, which makes the remote-only WinPC +0x54 follow-up the best current implicit setIsRemote-style lead, but no raw WinPC field offset is exposed yet."
+        "summary": "In FUN_004933d0, local-player creation calls BFPlayer-like vtable +0x4c only, while remote-player factory creation calls +0x4c and then a unique extra +0x54. The same manager +0x48 factory currently only surfaces in FUN_004933d0 and the string-based lookup/fallback path FUN_0048de70, so the behavioral boundary is tighter. FUN_004123a0 further shows that WinPC vtable +0x54 is exposed by a standalone parameterless wrapper, which fits a make-remote or setIsRemote(true)-style transition better than a general setter. The concrete +0x54 implementation and any raw WinPC isRemote field offset remain unrecovered, but semantic Linux and Mac BFPlayer::setIsRemote are both trivial one-byte tail-field setters, which keeps the WinPC +0x54 follow-up as the best current implicit remote-marking lead."
       }
     },
     {
