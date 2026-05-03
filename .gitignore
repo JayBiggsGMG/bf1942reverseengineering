@@ -25,9 +25,17 @@ bfcprt.dll
 bfdist.vlu
 binkw32.dll
 BlackScreen.exe
+BF1942.exe
+BF1942.pid
+bf42plus.ini
+dsound.dll
+dsound.dll.oldversion
+dxgi.dll
 lexiconDS.dat
 mfc70.dll
 msvcr70.dll
+ReShade.log
+reshade.log
 Uninstall.exe
 updatestatus.txt
 
