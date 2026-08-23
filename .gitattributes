@@ -1,0 +1,7 @@
+symbols/README.md text eol=lf
+symbols/seeds/library_seed.json text eol=lf
+symbols/exports/*.csv text eol=lf
+symbols/exports/*.json text eol=lf
+symbols/exports/*.md text eol=lf
+tools/publication/*.py text eol=lf
+tools/symbol_registry/export_confirmed_functions.py text eol=lf

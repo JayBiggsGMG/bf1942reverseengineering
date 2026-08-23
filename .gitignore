@@ -12,6 +12,9 @@ ScreenShots/
 unins/
 
 # Tools and Large Binaries
+build/
+/BFVR/
+/BFVR Stuff/
 tools/ghidra_12.0.4_PUBLIC/
 tools/ghidra_12.0.4_PUBLIC_20260303.zip
 BF1942-Extraction-Readout-Scripts-main/
@@ -19,6 +22,26 @@ BF42_DEBUGGER_tool/
 BF42_LinuxServer1.61/
 BF42_MacClient/
 ghidra_projects/
+
+# Local workspaces, agent state, and publication scratch
+/.codex/
+/.tmp/
+/.vscode/
+/AGENTS.md
+/plan.md
+
+# Root-only game/runtime files and launch helpers
+/*.bat
+/*.bmp
+/*.dat
+/*.dll
+/*.exe
+/*.ico
+/*.ini
+/*.lng
+/*.lnk
+/*.log
+/dxgi.dll.*
 
 # Runtime Dependencies and Executables
 bfcprt.dll
